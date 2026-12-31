@@ -1,0 +1,24 @@
+// swift-tools-version: 5.9
+import PackageDescription
+import AppleProductTypes
+
+let package = Package(
+    name: "Kgene",
+    platforms: [.iOS("16.0")],
+    products: [
+        .iOSApplication(
+            name: "Kgene",
+            targets: ["AppModule"],
+            bundleIdentifier: "app.genetics.interactivebook",
+            displayVersion: "__VERSION__",
+            bundleVersion: "__BUILD__",
+            appIcon: .asset("AppIcon"),
+            accentColor: .presetColor(.purple),
+            supportedDeviceFamilies: [.pad],
+            supportedInterfaceOrientations: [.landscapeLeft, .landscapeRight, .portrait, .portraitUpsideDown]
+        )
+    ],
+    targets: [
+        .executableTarget(name: "AppModule", path: ".", resources: [.copy("Web")])
+    ]
+)

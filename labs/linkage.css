@@ -1,0 +1,67 @@
+.linkage-table td > small {
+  display: block;
+  color: var(--secondary);
+  font-size: 14px;
+  margin-top: 2px;
+  font-weight: 450;
+}
+.linkage-table td > span {
+  display: block;
+  word-spacing: 0.28em;
+  font:
+    600 17px/1.5 Georgia,
+    "Times New Roman",
+    serif;
+}
+.linkage-table td {
+  padding: 6px 5px;
+}
+.band-figure {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.band-figure > div {
+  display: grid;
+  grid-template-columns: 3em repeat(10, minmax(0, 1fr));
+  gap: 4px;
+  text-align: center;
+  align-items: center;
+  font-size: 15px;
+}
+.band-figure span {
+  display: block;
+  color: var(--secondary);
+  border-radius: 5px;
+  line-height: 1.8;
+}
+.band-figure > div:not(:first-child) span {
+  height: 28px;
+}
+.band-figure .candidate {
+  background: var(--mint);
+  color: var(--brand);
+  font-weight: 660;
+}
+.band-figure > div.off {
+  opacity: 0.22;
+}
+@media (max-width: 550px) {
+  .linkage-table td > span {
+    font-size: 15px;
+    word-spacing: 0;
+  }
+  .linkage-table td > small {
+    font-size: 13px;
+  }
+  .linkage-table th,
+  .linkage-table td {
+    font-size: 13px;
+    white-space: normal;
+  }
+  .band-figure > div {
+    gap: 2px;
+    font-size: 13px;
+    grid-template-columns: 2.4em repeat(10, minmax(0, 1fr));
+  }
+}

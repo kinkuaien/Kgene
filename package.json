@@ -1,0 +1,50 @@
+{
+  "name": "kgene",
+  "version": "0.6.0",
+  "private": true,
+  "type": "module",
+  "description": "Kgene 遗传学互动教材，支持本机离线自学",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "check": "tsc --noEmit && node verification/course.mjs",
+    "build": "npm run check && node bin/build.mjs",
+    "build:private": "npm run check && node bin/build.mjs --private",
+    "build:ios": "npm run build:private && node bin/ipad.mjs && bash bin/ipa.sh",
+    "coverage": "node bin/coverage.mjs",
+    "test": "npm run check && node bin/coverage.mjs --check && node --test verification/*.test.mjs",
+    "test:browser": "node verification/browser.mjs",
+    "test:release": "python3 verification/package.py",
+    "serve": "node bin/serve.mjs",
+    "format": "prettier --write 'app/*.{ts,tsx,css}' 'labs/*.{ts,tsx,css}' 'bin/*.{js,mjs,cjs}' 'verification/*.mjs'",
+    "map": "node bin/map.mjs",
+    "restore:slides": "node bin/restore.mjs",
+    "build:ipad:light": "npm run build && node bin/ipad.mjs --public && bash bin/ipa.sh --public",
+    "test:study": "node verification/study.mjs",
+    "test:explorations": "node verification/explorations.mjs && node verification/topic-paths.mjs",
+    "test:illustrations": "node verification/illustrations.mjs",
+    "test:sweep": "node verification/sweep.mjs",
+    "test:accessibility": "node verification/accessibility.mjs --all",
+    "test:reload": "node verification/reload.mjs",
+    "test:ipad": "python3 verification/ipad.py",
+    "archive": "python3 bin/archive.py"
+  },
+  "dependencies": {
+    "idb": "8.0.4",
+    "katex": "0.19.4",
+    "lucide-react": "1.96.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "axe-core": "4.14.1",
+    "esbuild": "0.28.2",
+    "playwright": "1.66.1",
+    "prettier": "3.10.3",
+    "sharp": "0.35.6",
+    "typescript": "7.1.2"
+  }
+}

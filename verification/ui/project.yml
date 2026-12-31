@@ -1,0 +1,41 @@
+name: KgeneValidation
+options:
+  deploymentTarget:
+    iOS: "18.0"
+  generateEmptyDirectories: true
+settings:
+  base:
+    TARGETED_DEVICE_FAMILY: 2
+    SWIFT_VERSION: "5.0"
+    GENERATE_INFOPLIST_FILE: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+targets:
+  ValidationHost:
+    type: application
+    platform: iOS
+    sources: [Host.swift]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.kgene.validationhost
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown"
+  KgeneUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [KgeneUITests.swift]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.kgene.validationtests
+    dependencies:
+      - target: ValidationHost
+schemes:
+  KgeneValidation:
+    build:
+      targets:
+        ValidationHost: all
+        KgeneUITests: [test]
+    test:
+      config: Debug
+      targets:
+        - name: KgeneUITests
+          parallelizable: false

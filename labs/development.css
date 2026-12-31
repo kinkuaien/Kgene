@@ -1,0 +1,31 @@
+.development-draw {
+  min-height: 44px;
+  padding: 8px 12px;
+  font-size: 15px;
+  font-weight: 550;
+  color: var(--brand);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--soft);
+}
+.development-draw:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.development-draw:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 2px;
+}
+.development-table {
+  table-layout: fixed;
+}
+.development-table th,
+.development-table td {
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+@media (hover: hover) {
+  .development-draw:not(:disabled):hover {
+    border-color: var(--brand);
+  }
+}

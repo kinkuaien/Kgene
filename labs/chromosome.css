@@ -1,0 +1,41 @@
+.chromosome-table {
+  table-layout: fixed;
+}
+.chromosome-table thead th:first-child {
+  width: 26%;
+}
+.chromosome-table th,
+.chromosome-table td {
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+  vertical-align: middle;
+}
+.chromosome-table td > button,
+.chromosome-cell {
+  display: grid;
+  align-content: center;
+  gap: 1px;
+  width: 100%;
+  min-height: 62px;
+  border-radius: 9px;
+  font-size: 16px;
+  line-height: 1.5;
+  padding: 5px 2px;
+}
+.chromosome-table td > button[aria-pressed="true"] {
+  outline: 2px solid var(--brand);
+  outline-offset: 1px;
+}
+.chromosome-table td > button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+.chromosome-table td span {
+  font-size: 14px;
+}
+.chromosome-table td > button {
+  padding-inline: 2px;
+}
+.chromosome-table td > button[aria-pressed="true"] b {
+  color: inherit;
+}

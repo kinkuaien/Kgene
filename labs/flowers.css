@@ -1,0 +1,476 @@
+.pea-flower {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.pea-stage {
+  width: 100%;
+  position: relative;
+  padding: 2px 0 4px;
+  --flower: clamp(100px, 9.2vw, 139px);
+}
+.pea-parents {
+  display: grid;
+  grid-template-columns: 1fr 12% 1fr;
+  margin: 0 13%;
+  align-items: center;
+  text-align: center;
+}
+.pea-parents > div {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 3px;
+}
+.pea-parents .pea-flower {
+  width: var(--flower);
+  max-width: 100%;
+}
+.pea-parents > div > span {
+  font-size: 14px;
+  color: var(--secondary);
+  line-height: 1.45;
+}
+.pea-parents b,
+.pea-children b,
+.genotype-list span,
+.punnett b,
+.flower-call b {
+  font-family: Georgia, "Times New Roman", "PingFang SC", serif;
+  font-size: 20px;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  font-weight: 600;
+  margin-left: 3px;
+}
+.pea-cross {
+  font-size: 31px;
+  line-height: 1;
+  color: #8990a5;
+  font-weight: 350;
+}
+.pea-branches {
+  display: block;
+  width: 100%;
+  height: 32px;
+  margin-top: 1px;
+  overflow: visible;
+}
+.pea-children {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 5px;
+  isolation: isolate;
+}
+.pea-children button {
+  justify-self: center;
+  width: 92%;
+  max-width: 155px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1px;
+  border: 1.5px solid transparent;
+  padding: 5px 0 6px;
+}
+.pea-children .pea-flower {
+  max-width: calc(var(--flower) * 0.84);
+  width: 93%;
+}
+.pea-children button:hover {
+  background: #f6f7fb;
+}
+.pea-children button[aria-pressed="true"] {
+  background: #f3f1fe;
+  border-color: #8671d3;
+}
+.pea-children span {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 7px;
+}
+.pea-children b {
+  font-size: 18px;
+  margin-left: 0;
+}
+.pea-children small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.pea-ratio > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.pea-ratio > div:first-child > span {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  color: var(--secondary);
+  white-space: nowrap;
+}
+.pea-ratio > div:first-child i {
+  border-radius: 50%;
+  width: 11px;
+  height: 11px;
+  background: #8053be;
+}
+.pea-ratio > div:first-child span:last-child i {
+  background: #fff;
+  border: 1.5px solid #9099af;
+}
+.pea-ratio > div:first-child b {
+  font-weight: 650;
+  color: var(--ink);
+}
+.pea-line {
+  height: 12px;
+  background: #e6e7ef;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+.pea-line i {
+  height: 100%;
+  display: block;
+  transition: width 0.22s;
+  background: #835bc1;
+}
+.pea-interp {
+  display: flex;
+  gap: 10px 20px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+.pea-interp > span {
+  display: block;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+.pea-interp p {
+  flex: 1 1 380px;
+}
+.punnett-with-result {
+  display: flex;
+  gap: clamp(18px, 3vw, 45px);
+  justify-content: space-evenly;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.punnett {
+  display: grid;
+  grid-template-columns: 55px repeat(2, minmax(64px, 1fr));
+  grid-template-rows: 32px auto auto;
+  gap: 5px;
+  text-align: center;
+  align-items: center;
+  flex: 1 1 250px;
+  max-width: 340px;
+}
+.grid-row {
+  display: contents;
+}
+.punnett > span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.punnett b {
+  font-size: 20px;
+}
+.punnett b.active {
+  color: var(--brand);
+  background: var(--mint);
+  border-radius: 7px;
+}
+.punnett button {
+  padding: 3px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.punnett button[aria-pressed="true"] {
+  border-color: var(--brand);
+  background: var(--soft);
+  box-shadow: 0 0 0 1px var(--brand) inset;
+}
+.punnett button .pea-flower {
+  width: 75px;
+  max-width: 100%;
+}
+.genotype-list {
+  flex: 1 1 130px;
+  display: grid;
+  gap: 5px;
+  font-size: 15px;
+}
+.genotype-list > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.genotype-list > p {
+  font-size: 14px;
+  color: var(--muted);
+}
+.genotype-list > p:nth-of-type(2) {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.genotype-list strong {
+  color: var(--brand);
+  font-size: 20px;
+}
+.genotype-list > small {
+  font-size: 14px;
+  color: var(--muted);
+}
+.locus-view {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  padding: 18px 4px;
+  border-radius: 14px;
+  background: #f8f8fc;
+}
+.homologs {
+  display: flex;
+  gap: 12px;
+}
+.homologs button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 0;
+  min-width: 48px;
+}
+.homologs button span {
+  font-size: 14px;
+  color: var(--muted);
+}
+.homologs button i {
+  width: 25px;
+  height: 165px;
+  position: relative;
+  border-radius: 20px;
+  display: block;
+  background: #9177d7;
+  box-shadow: inset -3px 2px 3px #42318722;
+}
+.homologs button:last-child i {
+  background: #5eae96;
+}
+.homologs i:after {
+  position: absolute;
+  content: "";
+  inset: 32% -1px auto;
+  height: 9px;
+  border-inline: 5px solid #f8f8fc;
+  border-radius: 50%;
+  background: #0002;
+}
+.homologs i strong {
+  position: absolute;
+  top: 60%;
+  left: -9px;
+  display: block;
+  width: 43px;
+  color: #fff;
+  background: var(--brand);
+  border-radius: 7px;
+  font:
+    600 22px/1.45 Georgia,
+    serif;
+}
+.homologs button:last-child strong {
+  background: #16735f;
+}
+.locus-arrow {
+  color: var(--muted);
+  font-size: 28px;
+}
+.flower-call {
+  width: 43%;
+  max-width: 190px;
+  text-align: center;
+}
+.flower-call b {
+  font-size: 17px;
+}
+@media (max-width: 1050px) {
+  .pea-stage {
+    --flower: 94px;
+  }
+  .pea-children span {
+    gap: 4px;
+  }
+  .pea-interp > span {
+    font-size: 15px;
+  }
+  .pea-children b {
+    font-size: 17px;
+  }
+}
+@media (max-width: 750px) {
+  .pea-stage {
+    --flower: 105px;
+  }
+  .pea-parents {
+    margin: 0 8%;
+  }
+  .pea-children button {
+    width: 94%;
+  }
+  .pea-children span {
+    font-size: 16px;
+  }
+  .pea-interp {
+    gap: 8px;
+  }
+}
+@media (max-width: 490px) {
+  .pea-stage {
+    --flower: 89px;
+  }
+  .pea-parents b {
+    font-size: 18px;
+  }
+  .pea-children span {
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+  .pea-children small {
+    font-size: 12px;
+  }
+  .pea-branches {
+    height: 25px;
+  }
+  .pea-children b {
+    font-size: 16px;
+  }
+  .pea-parents span {
+    font-size: 13px;
+  }
+  .pea-parents .pea-cross {
+    font-size: 24px;
+  }
+}
+
+.punnett button.excluded {
+  position: relative;
+  border-style: dashed;
+  background: #f3f4f9;
+}
+.punnett button.excluded svg {
+  opacity: 0.45;
+}
+.punnett button.excluded:after {
+  content: "";
+  background: #986451;
+  height: 2px;
+  position: absolute;
+  width: 90%;
+  transform: rotate(-30deg);
+}
+.genotype-list b {
+  font-variant-numeric: tabular-nums;
+}
+.pea-children button[aria-pressed="true"] .pea-flower {
+  transform: translateY(-1px);
+}
+
+.theory-line {
+  display: grid;
+  grid-template-columns: minmax(64px, 6em) 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.theory-line .pea-flower {
+  display: block;
+  max-width: 89px;
+  margin: 0 auto;
+}
+.theory-line > b {
+  font-size: 15px;
+}
+.flower-field {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 7px;
+}
+.flower-field > div {
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.3;
+}
+.flower-field svg {
+  max-width: 68px;
+  margin: auto;
+}
+@media (max-width: 600px) {
+  .flower-field {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .theory-line {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 5px 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .punnett-with-result {
+    gap: 12px;
+  }
+  .punnett button .pea-flower {
+    width: 65px;
+  }
+  .genotype-list {
+    flex-basis: 100%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: center;
+    text-align: center;
+    gap: 5px;
+  }
+  .genotype-list > div {
+    flex-direction: column;
+    background: var(--wash);
+    padding: 6px 2px;
+    gap: 2px;
+    border-radius: 7px;
+  }
+  .genotype-list > p:first-of-type {
+    grid-column: 1/-1;
+    text-align: left;
+  }
+  .genotype-list > p:nth-of-type(2) {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    grid-column: 1/3;
+    text-align: left;
+  }
+  .genotype-list > small {
+    grid-column: 1/-1;
+    text-align: left;
+    font-size: 13px;
+  }
+  .genotype-list strong {
+    font-size: 18px;
+    justify-self: center;
+  }
+}

@@ -1,0 +1,63 @@
+.regulation-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 530px;
+  align-self: center;
+  background: #f8f9fc;
+  border-radius: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.regulation-result {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.regulation-result strong {
+  color: var(--ink);
+  font-weight: 630;
+}
+.regulation-exons {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+}
+.regulation-exons button {
+  min-height: 48px;
+  display: grid;
+  gap: 2px;
+  place-content: center;
+  background: #fff;
+  color: #5d6680;
+  font-size: 16px;
+  border: 1px dashed currentColor;
+  border-radius: 8px;
+  padding: 4px 0;
+  line-height: 1.45;
+}
+.regulation-exons button[aria-pressed="true"] {
+  background: #e2f4ed;
+  color: #16735f;
+  border-style: solid;
+}
+.regulation-exons button:focus-visible {
+  outline: 3px solid #5944b5;
+  outline-offset: 2px;
+}
+.regulation-exons small {
+  font-size: 13px;
+  color: inherit;
+}
+.regulation-matrix {
+  table-layout: fixed;
+}
+.regulation-matrix td,
+.regulation-matrix th {
+  overflow-wrap: anywhere;
+  font-size: 16px;
+}
+.regulation-matrix [aria-current="true"] {
+  outline: 2px solid #5944b5;
+  outline-offset: -3px;
+  font-weight: 630;
+  background: #eeeafb;
+}

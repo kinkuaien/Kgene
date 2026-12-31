@@ -1,0 +1,2342 @@
+{
+  "books": {
+    "zh": {
+      "title": "《遗传学》第 4 版",
+      "count": 526,
+      "sizes": [
+        103467474
+      ]
+    },
+    "en": {
+      "title": "Principles of Genetics · 7th ed.",
+      "count": 650,
+      "sizes": [
+        43003127
+      ]
+    },
+    "guide": {
+      "title": "《现代遗传学学习引导》",
+      "count": 288,
+      "sizes": [
+        42749908,
+        64759034
+      ]
+    }
+  },
+  "guide": [
+    {
+      "title": "遗传学导论",
+      "page": 1,
+      "pdf": 15
+    },
+    {
+      "title": "遗传学三大基本定律",
+      "page": 9,
+      "pdf": 25
+    },
+    {
+      "title": "性别决定与伴性遗传",
+      "page": 25,
+      "pdf": 47
+    },
+    {
+      "title": "数量性状与多基因遗传",
+      "page": 33,
+      "pdf": 63
+    },
+    {
+      "title": "核外遗传分析",
+      "page": 41,
+      "pdf": 74
+    },
+    {
+      "title": "染色体畸变",
+      "page": 48,
+      "pdf": 86
+    },
+    {
+      "title": "遗传图的制作和基因定位",
+      "page": 56,
+      "pdf": 105
+    },
+    {
+      "title": "基因的分子基础与遗传学中心法则",
+      "page": 73,
+      "pdf": 127
+    },
+    {
+      "title": "基因表达调控及表观遗传学",
+      "page": 88,
+      "pdf": 154
+    },
+    {
+      "title": "基因突变和表观遗传变异",
+      "page": 100,
+      "pdf": 179
+    },
+    {
+      "title": "遗传重组",
+      "page": 114,
+      "pdf": 204
+    },
+    {
+      "title": "基因组研究",
+      "page": 125,
+      "pdf": 228
+    },
+    {
+      "title": "发育的遗传控制",
+      "page": 139,
+      "pdf": 249
+    },
+    {
+      "title": "群体基因结构和进化遗传学",
+      "page": 148,
+      "pdf": 264
+    }
+  ],
+  "units": {
+    "C01-U01": {
+      "guide": 1,
+      "zh": {
+        "chapter": 1,
+        "title": "遗传与变异",
+        "page": 7,
+        "pdf": 19,
+        "question": "豌豆亲子间既有相似之处又有花色差异，怎样理解遗传和变异？",
+        "background": false
+      },
+      "en": {
+        "chapter": 3,
+        "title": "Monohybrid crosses: the principles of dominance and segregation",
+        "page": 42,
+        "pdf": 64,
+        "question": "看隐性等位基因为何在紫花亲本中不显现，却能让子代开出白花。",
+        "background": false
+      }
+    },
+    "C01-U02": {
+      "guide": 1,
+      "zh": {
+        "chapter": 2,
+        "title": "孟德尔假设",
+        "page": 11,
+        "pdf": 23,
+        "question": "粉花后代再现红花和白花，怎样用遗传因子的分离来解释？",
+        "background": false
+      },
+      "en": {
+        "chapter": 1,
+        "title": "Mendel: genes and the rules of inheritance",
+        "page": 2,
+        "pdf": 24,
+        "question": "复习遗传因子的分离，想想哪一代的花色能检验融合说。",
+        "background": true
+      }
+    },
+    "C01-U03": {
+      "guide": 1,
+      "zh": {
+        "chapter": 3,
+        "title": "遗传的染色体学说",
+        "page": 54,
+        "pdf": 66,
+        "question": "两个遗传因子常常一起传递，它们在染色体上的位置可能有何关系？",
+        "background": false
+      },
+      "en": {
+        "chapter": 7,
+        "title": "Crossing over as a measure of genetic distance",
+        "page": 139,
+        "pdf": 161,
+        "question": "看短区间内的重组率怎样反映两个基因在染色体上的相对距离。",
+        "background": false
+      }
+    },
+    "C01-U04": {
+      "guide": 8,
+      "zh": {
+        "chapter": 5,
+        "title": "生化突变型与一个基因一个酶假说",
+        "page": 103,
+        "pdf": 115,
+        "question": "同样缺少紫色色素，是否可能源于不同酶的功能缺陷？",
+        "background": false
+      },
+      "en": {
+        "chapter": 12,
+        "title": "Beadle and Tatum: one gene–one enzyme",
+        "page": 284,
+        "pdf": 306,
+        "question": "从基因与酶的关系看，为什么不同基因的缺陷都可能导致白花？",
+        "background": false
+      }
+    },
+    "C01-U05": {
+      "guide": 1,
+      "zh": {
+        "chapter": 19,
+        "title": "群体中的遗传平衡",
+        "page": 479,
+        "pdf": 491,
+        "question": "复习等位基因频率，比较统计紫花植株与统计紫花等位基因时的分母。",
+        "background": true
+      },
+      "en": {
+        "chapter": 1,
+        "title": "Levels Of Genetic Analysis",
+        "page": 11,
+        "pdf": 33,
+        "question": "从细胞、家系到群体，研究同一花色时分别该比较什么？",
+        "background": false
+      }
+    },
+    "C02-U01": {
+      "guide": 2,
+      "zh": {
+        "chapter": 2,
+        "title": "基因型和表型",
+        "page": 13,
+        "pdf": 25,
+        "question": "同样开紫花的纯合子和杂合子，能传给后代的等位基因有何不同？",
+        "background": false
+      },
+      "en": {
+        "chapter": 4,
+        "title": "Gene Action: From Genotype to Phenotype",
+        "page": 69,
+        "pdf": 91,
+        "question": "比较纯合与杂合的紫花豌豆，想想为什么相同的表型可以对应不同基因型。",
+        "background": false
+      }
+    },
+    "C02-U02": {
+      "guide": 2,
+      "zh": {
+        "chapter": 2,
+        "title": "分离现象",
+        "page": 10,
+        "pdf": 22,
+        "question": "比较豌豆子一代和子二代，皱褶种子重新出现说明了什么？",
+        "background": false
+      },
+      "en": {
+        "chapter": 3,
+        "title": "Mendel’s experimental organism, the garden pea",
+        "page": 41,
+        "pdf": 63,
+        "question": "看豌豆的自交特性怎样帮助孟德尔辨认性状稳定的纯系。",
+        "background": false
+      }
+    },
+    "C02-U03": {
+      "guide": 2,
+      "zh": {
+        "chapter": 2,
+        "title": "孟德尔假设的验证",
+        "page": 13,
+        "pdf": 25,
+        "question": "子二代平滑种子中，为什么预期有三分之二是杂合子？",
+        "background": false
+      },
+      "en": {
+        "chapter": 3,
+        "title": "Monohybrid crosses: the principles of dominance and segregation",
+        "page": 42,
+        "pdf": 64,
+        "question": "在单因子杂交中，显隐性关系改变时，等位基因的分离概率会跟着改变吗？",
+        "background": false
+      }
+    },
+    "C02-U04": {
+      "guide": 2,
+      "zh": {
+        "chapter": 2,
+        "title": "两对性状的自由组合",
+        "page": 16,
+        "pdf": 28,
+        "question": "两对性状各自都符合三比一，为什么还要核对四种组合的比例？",
+        "background": false
+      },
+      "en": {
+        "chapter": 3,
+        "title": "Dihybrid crosses: the principle of independent assortment",
+        "page": 44,
+        "pdf": 66,
+        "question": "找出独立分配的前提。两对基因都在一条染色体上时，还能直接把概率相乘吗？",
+        "background": false
+      }
+    },
+    "C02-U05": {
+      "guide": 2,
+      "zh": {
+        "chapter": 2,
+        "title": "二项式展开",
+        "page": 25,
+        "pdf": 37,
+        "question": "四个子代中恰有两个表现隐性性状，二项式系数代表几种排列？",
+        "background": false
+      },
+      "en": {
+        "chapter": 3,
+        "title": "The probability method",
+        "page": 47,
+        "pdf": 69,
+        "question": "四个子代中至少一个表现隐性性状，为什么用补集比逐种相加更简便？",
+        "background": false
+      }
+    },
+    "C02-U06": {
+      "guide": 2,
+      "zh": {
+        "chapter": 2,
+        "title": "用卡平方来测定适合度",
+        "page": 28,
+        "pdf": 40,
+        "question": "同样比期望数多五株，为什么期望数小的一类对卡方值贡献更大？",
+        "background": false
+      },
+      "en": {
+        "chapter": 3,
+        "title": "The chi-square test",
+        "page": 49,
+        "pdf": 71,
+        "question": "如果观察比例不变，样本量增加一倍，卡方统计量怎样变化？",
+        "background": false
+      }
+    },
+    "C02-U07": {
+      "guide": 2,
+      "zh": {
+        "chapter": 2,
+        "title": "常染色体隐性遗传",
+        "page": 33,
+        "pdf": 45,
+        "question": "常染色体隐性性状完全外显时，系谱中哪些未表现者必为携带者？",
+        "background": false
+      },
+      "en": {
+        "chapter": 3,
+        "title": "Making Predictions from Pedigrees",
+        "page": 56,
+        "pdf": 78,
+        "question": "看哪些亲属的表型能让你断定，家系中某人虽未患病却一定是携带者。",
+        "background": false
+      }
+    },
+    "C02-U08": {
+      "guide": 2,
+      "zh": {
+        "chapter": 2,
+        "title": "分离比实现的条件",
+        "page": 15,
+        "pdf": 27,
+        "question": "若某一基因型的存活率偏低，三比一的表型比还能成立吗？",
+        "background": false
+      },
+      "en": {
+        "chapter": 3,
+        "title": "Testing Genetic Hypotheses",
+        "page": 48,
+        "pdf": 70,
+        "question": "复习遗传假设检验，想想样本增大能否消除漏记某类后代造成的偏差。",
+        "background": true
+      }
+    },
+    "C03-U01": {
+      "guide": 2,
+      "zh": {
+        "chapter": 4,
+        "title": "显隐性可随所依据的标准而更改",
+        "page": 65,
+        "pdf": 77,
+        "question": "对同一个杂合子，按外形和按酶活性判断的显性关系会相同吗？",
+        "background": false
+      },
+      "en": {
+        "chapter": 4,
+        "title": "Incomplete dominance and codominance",
+        "page": 63,
+        "pdf": 85,
+        "question": "杂合子表型居中和两种亲本产物都能辨认，分别属于哪种显性关系？",
+        "background": false
+      }
+    },
+    "C03-U02": {
+      "guide": 2,
+      "zh": {
+        "chapter": 4,
+        "title": "ABO血型",
+        "page": 69,
+        "pdf": 81,
+        "question": "在常见的ABO血型模型中，怎样的亲本组合可能有四种血型的子女？",
+        "background": false
+      },
+      "en": {
+        "chapter": 4,
+        "title": "Multiple alleles",
+        "page": 64,
+        "pdf": 86,
+        "question": "A型和B型双亲各须携带哪些等位基因，子代才可能出现四种血型？",
+        "background": false
+      }
+    },
+    "C03-U03": {
+      "guide": 2,
+      "zh": {
+        "chapter": 4,
+        "title": "非等位基因间的相互作用",
+        "page": 76,
+        "pdf": 88,
+        "question": "从9∶3∶3∶1变成9∶6∶1时，哪两类合并成了同一种表型？",
+        "background": false
+      },
+      "en": {
+        "chapter": 4,
+        "title": "Going from Pathways to Phenotypic Ratios",
+        "page": 75,
+        "pdf": 97,
+        "question": "看两种基因产物都必需时，九比三比三比一怎样合并成九比七。",
+        "background": false
+      }
+    },
+    "C03-U04": {
+      "guide": 2,
+      "zh": {
+        "chapter": 5,
+        "title": "位置效应与顺反子",
+        "page": 106,
+        "pdf": 118,
+        "question": "两个隐性突变能够互补，通常提示它们分属几个顺反子？",
+        "background": false
+      },
+      "en": {
+        "chapter": 4,
+        "title": "Testing gene mutations for allelism",
+        "page": 65,
+        "pdf": 87,
+        "question": "对照两种突变亲本，想想杂合后代从各亲本取得了哪一份正常功能。",
+        "background": false
+      }
+    },
+    "C03-U05": {
+      "guide": 2,
+      "zh": {
+        "chapter": 4,
+        "title": "表现度和外显率",
+        "page": 61,
+        "pdf": 73,
+        "question": "同一基因型中，有斑个体的比例和斑点深浅各反映什么？",
+        "background": false
+      },
+      "en": {
+        "chapter": 4,
+        "title": "Penetrance and expressivity",
+        "page": 70,
+        "pdf": 92,
+        "question": "外显率为 100% 时，同一基因型的个体在表现程度上仍能有多大差别？",
+        "background": false
+      }
+    },
+    "C03-U06": {
+      "guide": 4,
+      "zh": {
+        "chapter": 4,
+        "title": "性状的多基因决定",
+        "page": 59,
+        "pdf": 71,
+        "question": "复习多基因效应，想想不同的等位基因组合为何能带来相同株高。",
+        "background": true
+      },
+      "en": {
+        "chapter": 19,
+        "title": "Multiple genes influence quantitative traits",
+        "page": 512,
+        "pdf": 534,
+        "question": "复习多位点效应的叠加，想想单靠加性效应能否解释正反交差异。",
+        "background": true
+      }
+    },
+    "C04-U01": {
+      "guide": 2,
+      "zh": {
+        "chapter": 3,
+        "title": "遗传的染色体学说",
+        "page": 54,
+        "pdf": 66,
+        "question": "对照同源染色体的分离，想想复制后每个配子为何仍只得到一份等位基因。",
+        "background": false
+      },
+      "en": {
+        "chapter": 5,
+        "title": "The chromosomal basis of Mendel’s principles of segregation and independent assortment",
+        "page": 94,
+        "pdf": 116,
+        "question": "区分第一次和第二次减数分裂。等位基因的分离与两对染色体的独立取向怎样对应？",
+        "background": false
+      }
+    },
+    "C04-U02": {
+      "guide": 3,
+      "zh": {
+        "chapter": 3,
+        "title": "减数分裂",
+        "page": 45,
+        "pdf": 57,
+        "question": "同源染色体和姐妹染色单体各在哪一轮分开，哪一轮使倍性减半？",
+        "background": false
+      },
+      "en": {
+        "chapter": 2,
+        "title": "Meiosis II and the outcomes of meiosis",
+        "page": 31,
+        "pdf": 53,
+        "question": "比较减数第一次和第二次分裂中分开的对象，哪一次让染色体组数减半？",
+        "background": false
+      }
+    },
+    "C04-U03": {
+      "guide": 3,
+      "zh": {
+        "chapter": 6,
+        "title": "遗传的染色体学说的直接证明",
+        "page": 130,
+        "pdf": 142,
+        "question": "例外白眼雌蝇的性染色体组成，怎样支持白眼基因位于X染色体上？",
+        "background": false
+      },
+      "en": {
+        "chapter": 5,
+        "title": "Nondisjunction as proof of the chromosome theory",
+        "page": 92,
+        "pdf": 114,
+        "question": "看不分离产生的例外果蝇中，眼色怎样与X染色体的亲本来源对应。",
+        "background": false
+      }
+    },
+    "C04-U04": {
+      "guide": 3,
+      "zh": {
+        "chapter": 6,
+        "title": "基因与性指数",
+        "page": 139,
+        "pdf": 151,
+        "question": "同是XXY核型，为什么果蝇和人的性别判断会不同？",
+        "background": false
+      },
+      "en": {
+        "chapter": 5,
+        "title": "Sex Chromosomes and Sex Determination",
+        "page": 99,
+        "pdf": 121,
+        "question": "比较人和果蝇的性别决定依据，想想同为XXY为何性别不同。",
+        "background": false
+      }
+    },
+    "C04-U05": {
+      "guide": 3,
+      "zh": {
+        "chapter": 2,
+        "title": "X连锁隐性遗传",
+        "page": 35,
+        "pdf": 47,
+        "question": "计算伴X隐性性状的出现概率时，已知是儿子会怎样改变分母？",
+        "background": false
+      },
+      "en": {
+        "chapter": 5,
+        "title": "Calculating the Risk for Hemophilia",
+        "page": 99,
+        "pdf": 121,
+        "question": "只看儿子与看全部子女时，患血友病的男孩所占比例为何不同？",
+        "background": false
+      }
+    },
+    "C04-U06": {
+      "guide": 3,
+      "zh": {
+        "chapter": 15,
+        "title": "染色质结构与组蛋白修饰",
+        "page": 392,
+        "pdf": 404,
+        "question": "复习染色质与基因沉默，想想雌猫的X染色体失活为何会留下成片色斑。",
+        "background": true
+      },
+      "en": {
+        "chapter": 5,
+        "title": "Inactivation of X-linked genes in female mammals",
+        "page": 103,
+        "pdf": 125,
+        "question": "如果两个相邻细胞继承了相同的 X 失活状态，能否据此断定它们一定来自同一个祖细胞？",
+        "background": false
+      }
+    },
+    "C05-U01": {
+      "guide": 2,
+      "zh": {
+        "chapter": 7,
+        "title": "连锁",
+        "page": 145,
+        "pdf": 157,
+        "question": "比较相引相与相斥相，A和B在哪一种排列中位于同一条染色体上？",
+        "background": false
+      },
+      "en": {
+        "chapter": 7,
+        "title": "Early evidence for linkage and recombination",
+        "page": 134,
+        "pdf": 156,
+        "question": "同样是双杂合子，为什么相引相和相斥相对应的亲本型组合不同？",
+        "background": false
+      }
+    },
+    "C05-U02": {
+      "guide": 2,
+      "zh": {
+        "chapter": 7,
+        "title": "交换",
+        "page": 147,
+        "pdf": 159,
+        "question": "玉米的性状组合改变时，染色体上的可见标志是否也换了搭配？",
+        "background": false
+      },
+      "en": {
+        "chapter": 7,
+        "title": "Evidence that crossing over causes recombination",
+        "page": 137,
+        "pdf": 159,
+        "question": "看染色体上的可见标志与性状标记怎样共同为片段交换提供证据。",
+        "background": false
+      }
+    },
+    "C05-U03": {
+      "guide": 7,
+      "zh": {
+        "chapter": 7,
+        "title": "重组率与交换率",
+        "page": 157,
+        "pdf": 169,
+        "question": "同一条染色单体在两个标记间交换两次，为什么可能仍显为亲本型？",
+        "background": false
+      },
+      "en": {
+        "chapter": 7,
+        "title": "Recombination mapping with a two-point testcross",
+        "page": 140,
+        "pdf": 162,
+        "question": "看两类重组后代为何都要计入重组率，再想双交换何时会被漏掉。",
+        "background": false
+      }
+    },
+    "C05-U04": {
+      "guide": 7,
+      "zh": {
+        "chapter": 7,
+        "title": "三点试验与基因直线排列",
+        "page": 152,
+        "pdf": 164,
+        "question": "比较双交换型与最接近的亲本型，哪一个标记的亲本来源不同？",
+        "background": false
+      },
+      "en": {
+        "chapter": 7,
+        "title": "Recombination mapping with a three-point testcross",
+        "page": 140,
+        "pdf": 162,
+        "question": "双交换为什么可能让两端标记恢复亲本组合，却要在两段图距里各计一次？",
+        "background": false
+      }
+    },
+    "C05-U05": {
+      "guide": 7,
+      "zh": {
+        "chapter": 7,
+        "title": "三点试验与基因直线排列",
+        "page": 152,
+        "pdf": 164,
+        "question": "以两区间独立为基准，双交换实测数低于期望数意味着哪种干涉？",
+        "background": false
+      },
+      "en": {
+        "chapter": 7,
+        "title": "Recombination mapping with a three-point testcross",
+        "page": 140,
+        "pdf": 162,
+        "question": "复习三点测交，看双交换实测数与独立期望数之比怎样反映干涉。",
+        "background": true
+      }
+    },
+    "C05-U06": {
+      "guide": 7,
+      "zh": {
+        "chapter": 14,
+        "title": "物理图谱",
+        "page": 348,
+        "pdf": 360,
+        "question": "同为五厘摩的区间，为什么在物理图上可能相差许多碱基对？",
+        "background": false
+      },
+      "en": {
+        "chapter": 7,
+        "title": "Genetic distance and physical distance",
+        "page": 147,
+        "pdf": 169,
+        "question": "区分 cM 和 bp。某区域每百万碱基对发生的交换较少时，遗传图上这段会怎样变化？",
+        "background": false
+      }
+    },
+    "C05-U07": {
+      "guide": 7,
+      "zh": {
+        "chapter": 7,
+        "title": "连锁图",
+        "page": 156,
+        "pdf": 168,
+        "question": "核对三点连锁图时，双交换对相邻两段图距和两端重组率各有何贡献？",
+        "background": false
+      },
+      "en": {
+        "chapter": 7,
+        "title": "Using a Genetic Map to Predict the Outcome of a Cross",
+        "page": 144,
+        "pdf": 166,
+        "question": "由遗传图推算单交换型比例时，两段重组率为何都要扣除双交换率？",
+        "background": false
+      }
+    },
+    "C06-U01": {
+      "guide": 6,
+      "zh": {
+        "chapter": 10,
+        "title": "染色体畸变的研究材料和研究方法",
+        "page": 228,
+        "pdf": 240,
+        "question": "染色体总数正常时，同源染色体短臂上的哪些带纹差异能提示缺失？",
+        "background": false
+      },
+      "en": {
+        "chapter": 6,
+        "title": "The human karyotype",
+        "page": 112,
+        "pdf": 134,
+        "question": "普通核型图能分辨的最小变化受什么限制？试举一种看不到的变异。",
+        "background": false
+      }
+    },
+    "C06-U02": {
+      "guide": 6,
+      "zh": {
+        "chapter": 10,
+        "title": "重复",
+        "page": 234,
+        "pdf": 246,
+        "question": "棒眼果蝇的重复区段总份数相同，排列方式为何仍会影响眼形？",
+        "background": false
+      },
+      "en": {
+        "chapter": 6,
+        "title": "Deletions and duplications of chromosome segments",
+        "page": 122,
+        "pdf": 144,
+        "question": "复习重复区段的排列方向。串联重复与反向重复在带纹顺序上有什么区别？",
+        "background": true
+      }
+    },
+    "C06-U03": {
+      "guide": 6,
+      "zh": {
+        "chapter": 10,
+        "title": "缺失",
+        "page": 232,
+        "pdf": 244,
+        "question": "比较假显性与单倍剂量不足，缺失后剩下的那份基因有何不同？",
+        "background": false
+      },
+      "en": {
+        "chapter": 6,
+        "title": "Deletions and duplications of chromosome segments",
+        "page": 122,
+        "pdf": 144,
+        "question": "复习区段缺失，区分隐性等位基因的显露和正常基因剂量不足。",
+        "background": true
+      }
+    },
+    "C06-U04": {
+      "guide": 6,
+      "zh": {
+        "chapter": 10,
+        "title": "倒位",
+        "page": 238,
+        "pdf": 250,
+        "question": "倒位区内的交换产物能否存活，会怎样影响观察到的重组率？",
+        "background": false
+      },
+      "en": {
+        "chapter": 7,
+        "title": "Suppression of recombination by inversions",
+        "page": 152,
+        "pdf": 174,
+        "question": "看倒位区发生交换后，为什么存活后代中仍可能很少见到重组型。",
+        "background": false
+      }
+    },
+    "C06-U05": {
+      "guide": 6,
+      "zh": {
+        "chapter": 10,
+        "title": "易位",
+        "page": 235,
+        "pdf": 247,
+        "question": "比较相互易位杂合体的交替分离与相邻分离，哪种能保全各区段？",
+        "background": false
+      },
+      "en": {
+        "chapter": 6,
+        "title": "Translocations",
+        "page": 125,
+        "pdf": 147,
+        "question": "平衡易位携带者的遗传信息齐全，为什么配子却可能多一段、少一段？",
+        "background": false
+      }
+    },
+    "C06-U06": {
+      "guide": 6,
+      "zh": {
+        "chapter": 10,
+        "title": "异源多倍体",
+        "page": 248,
+        "pdf": 260,
+        "question": "普通小麦的染色体基本数是七，为什么一个配子却有二十一条染色体？",
+        "background": false
+      },
+      "en": {
+        "chapter": 6,
+        "title": "Fertile polyploids",
+        "page": 115,
+        "pdf": 137,
+        "question": "复习可育多倍体的染色体配对，为什么普通小麦的配子含三个基本组？",
+        "background": true
+      }
+    },
+    "C06-U07": {
+      "guide": 6,
+      "zh": {
+        "chapter": 10,
+        "title": "人类的非整倍体",
+        "page": 253,
+        "pdf": 265,
+        "question": "有46条染色体的人，为什么仍可能有三份21号染色体长臂？",
+        "background": false
+      },
+      "en": {
+        "chapter": 6,
+        "title": "Compound chromosomes and robertsonian translocations",
+        "page": 126,
+        "pdf": 148,
+        "question": "如何分别记录染色体的条数和长臂的拷贝数？先用纸笔画出两条长臂融合后的情形。",
+        "background": false
+      }
+    },
+    "C07-U01": {
+      "guide": 7,
+      "zh": {
+        "chapter": 8,
+        "title": "细菌和病毒在遗传学研究中的地位",
+        "page": 176,
+        "pdf": 188,
+        "question": "复习单倍体的遗传标记，想想同一克隆的多个个体为何可能只代表一次变异。",
+        "background": true
+      },
+      "en": {
+        "chapter": 8,
+        "title": "The Genetics of Bacteria",
+        "page": 167,
+        "pdf": 189,
+        "question": "复习遗传标记的含义。某个标记未被记录，与明确记录为阴性，有什么区别？",
+        "background": true
+      }
+    },
+    "C07-U02": {
+      "guide": 7,
+      "zh": {
+        "chapter": 5,
+        "title": "DNA是遗传物质的直接证据",
+        "page": 83,
+        "pdf": 95,
+        "question": "从转化的遗传证据看，性状一时改变和新性状稳定遗传有何区别？",
+        "background": false
+      },
+      "en": {
+        "chapter": 8,
+        "title": "Transformation",
+        "page": 171,
+        "pdf": 193,
+        "question": "区分暂时的表型变化与可遗传的转化，哪种证据能说明差异会延续？",
+        "background": false
+      }
+    },
+    "C07-U03": {
+      "guide": 7,
+      "zh": {
+        "chapter": 8,
+        "title": "F因子与接合",
+        "page": 179,
+        "pdf": 191,
+        "question": "比较F因子与主染色体的遗传来源，想想两者的谱系为何可能不同。",
+        "background": false
+      },
+      "en": {
+        "chapter": 8,
+        "title": "Conjugation",
+        "page": 173,
+        "pdf": 195,
+        "question": "思考接合为何可能使质粒标记与主要染色体具有不同的谱系历史。",
+        "background": false
+      }
+    },
+    "C07-U04": {
+      "guide": 7,
+      "zh": {
+        "chapter": 8,
+        "title": "高频重组与中断杂交技术",
+        "page": 180,
+        "pdf": 192,
+        "question": "同一张环形时间图换个起点反向读，标记的相邻关系会改变吗？",
+        "background": false
+      },
+      "en": {
+        "chapter": 8,
+        "title": "Using conjugation to map E. coli genes",
+        "page": 175,
+        "pdf": 197,
+        "question": "在同一张环形图上，沿两个方向读出的区间长度之和表示什么？",
+        "background": false
+      }
+    },
+    "C07-U05": {
+      "guide": 7,
+      "zh": {
+        "chapter": 8,
+        "title": "转导",
+        "page": 193,
+        "pdf": 205,
+        "question": "比较普遍性转导与局限性转导，哪一种只涉及特定区域的标记？",
+        "background": false
+      },
+      "en": {
+        "chapter": 8,
+        "title": "Transduction",
+        "page": 180,
+        "pdf": 202,
+        "question": "比较以不同标记为条件时，共转导比例的分子和分母分别是什么。",
+        "background": false
+      }
+    },
+    "C07-U06": {
+      "guide": 7,
+      "zh": {
+        "chapter": 8,
+        "title": "噬菌体的基因重组",
+        "page": 190,
+        "pdf": 202,
+        "question": "外侧标记仍是亲本组合时，中间标记能否揭示重组？",
+        "background": false
+      },
+      "en": {
+        "chapter": 8,
+        "title": "Bacteriophage lambda",
+        "page": 164,
+        "pdf": 186,
+        "question": "复习λ噬菌体的裂解与溶原，想想生命周期图能否说明两个标记连锁。",
+        "background": true
+      }
+    },
+    "C08-U01": {
+      "guide": 8,
+      "zh": {
+        "chapter": 5,
+        "title": "DNA是遗传物质的直接证据",
+        "page": 83,
+        "pdf": 95,
+        "question": "哪类证据既能说明新性状可以遗传，又能指出转化因子是DNA？",
+        "background": false
+      },
+      "en": {
+        "chapter": 9,
+        "title": "Proof that DNA mediates transformation",
+        "page": 190,
+        "pdf": 212,
+        "question": "看哪些证据能把转化带来的可遗传性状变化归因于DNA。",
+        "background": false
+      }
+    },
+    "C08-U02": {
+      "guide": 8,
+      "zh": {
+        "chapter": 5,
+        "title": "遗传物质是DNA（或RNA）",
+        "page": 82,
+        "pdf": 94,
+        "question": "烟草花叶病毒子代的外壳类型跟随亲代的RNA还是亲代的外壳？",
+        "background": false
+      },
+      "en": {
+        "chapter": 9,
+        "title": "Proof that RNA stores the genetic information in some viruses",
+        "page": 193,
+        "pdf": 215,
+        "question": "对照烟草花叶病毒的RNA与蛋白质外壳，哪一方决定子代外壳的类型？",
+        "background": false
+      }
+    },
+    "C08-U03": {
+      "guide": 8,
+      "zh": {
+        "chapter": 5,
+        "title": "DNA的模型",
+        "page": 89,
+        "pdf": 101,
+        "question": "从互补配对看，腺嘌呤和胸腺嘧啶在双链中等量，在单链中也等量吗？",
+        "background": false
+      },
+      "en": {
+        "chapter": 9,
+        "title": "DNA structure: the double helix",
+        "page": 195,
+        "pdf": 217,
+        "question": "看碱基互补和两链反向平行分别怎样限定另一条链的写法。",
+        "background": false
+      }
+    },
+    "C08-U04": {
+      "guide": 8,
+      "zh": {
+        "chapter": 15,
+        "title": "转运RNA与反密码子",
+        "page": 364,
+        "pdf": 376,
+        "question": "以转运RNA为例，分辨链内配对的茎和露出反密码子的环。",
+        "background": false
+      },
+      "en": {
+        "chapter": 12,
+        "title": "TRANSFER RNAs",
+        "page": 292,
+        "pdf": 314,
+        "question": "对比 RNA 的二级结构与整体空间构象。为什么三叶草图和 L 形图能表示同一分子？",
+        "background": false
+      }
+    },
+    "C08-U05": {
+      "guide": 9,
+      "zh": {
+        "chapter": 14,
+        "title": "真核生物染色体包装方式",
+        "page": 330,
+        "pdf": 342,
+        "question": "比较染色质折叠前后两点的空间距离与其间的碱基对数。",
+        "background": false
+      },
+      "en": {
+        "chapter": 9,
+        "title": "Packaging of chromatin in eukaryotic chromosomes",
+        "page": 207,
+        "pdf": 229,
+        "question": "从核小体读到染色质。DNA 被压缩时，哪些层次会改变基因的可接近性？",
+        "background": false
+      }
+    },
+    "C08-U06": {
+      "guide": 8,
+      "zh": {
+        "chapter": 3,
+        "title": "染色体",
+        "page": 40,
+        "pdf": 52,
+        "question": "复习染色体结构，比较着丝粒在分离中的作用与端粒对末端的保护。",
+        "background": true
+      },
+      "en": {
+        "chapter": 9,
+        "title": "Centromeres",
+        "page": 211,
+        "pdf": 233,
+        "question": "为什么不含着丝粒的染色体片段即使已经复制，也可能在分裂中丢失？",
+        "background": false
+      }
+    },
+    "C09-U01": {
+      "guide": 8,
+      "zh": {
+        "chapter": 5,
+        "title": "DNA的复制",
+        "page": 91,
+        "pdf": 103,
+        "question": "第二代同时出现中间带和轻带，为什么能区分半保留复制与分散复制？",
+        "background": false
+      },
+      "en": {
+        "chapter": 10,
+        "title": "Semiconservative replication of DNA molecules",
+        "page": 218,
+        "pdf": 240,
+        "question": "比较半保留与分散复制的预期，为什么第二代的轻带能区分两者？",
+        "background": false
+      }
+    },
+    "C09-U02": {
+      "guide": 8,
+      "zh": {
+        "chapter": 5,
+        "title": "DNA的复制",
+        "page": 91,
+        "pdf": 103,
+        "question": "把两条模板链的方向与复制叉前进方向对照，哪一侧对应冈崎片段？",
+        "background": false
+      },
+      "en": {
+        "chapter": 10,
+        "title": "Continuous synthesis of one strand; discontinuous synthesis of the other strand",
+        "page": 228,
+        "pdf": 250,
+        "question": "两条新链都从5′向3′延伸，为何在同一复制叉上只有一条能连续合成？",
+        "background": false
+      }
+    },
+    "C09-U03": {
+      "guide": 8,
+      "zh": {
+        "chapter": 15,
+        "title": "RNA转录和RNA聚合酶",
+        "page": 361,
+        "pdf": 373,
+        "question": "模板链和编码链中，哪一条与初生RNA同向，哪一条与它互补？",
+        "background": false
+      },
+      "en": {
+        "chapter": 11,
+        "title": "General features of RNA synthesis",
+        "page": 257,
+        "pdf": 279,
+        "question": "对照初始转录本和成熟 RNA，哪些部分在加工后不再保留？",
+        "background": false
+      }
+    },
+    "C09-U04": {
+      "guide": 8,
+      "zh": {
+        "chapter": 15,
+        "title": "信使RNA与密码子",
+        "page": 363,
+        "pdf": 375,
+        "question": "比较读框错开一个和三个碱基时，下游密码子的分组有何不同。",
+        "background": false
+      },
+      "en": {
+        "chapter": 12,
+        "title": "Deciphering the code",
+        "page": 302,
+        "pdf": 324,
+        "question": "确定密码子的长度与确定它指定哪种氨基酸，各需要什么证据？",
+        "background": false
+      }
+    },
+    "C09-U05": {
+      "guide": 8,
+      "zh": {
+        "chapter": 15,
+        "title": "蛋白质的生物合成",
+        "page": 368,
+        "pdf": 380,
+        "question": "肽键刚形成而核糖体尚未移位时，携带肽链的转运RNA在哪个位点？",
+        "background": false
+      },
+      "en": {
+        "chapter": 12,
+        "title": "Polypeptide chain elongation",
+        "page": 298,
+        "pdf": 320,
+        "question": "把 A、P、E 三个位置按一枚转运 RNA 在延伸过程中的移动顺序排好。",
+        "background": false
+      }
+    },
+    "C09-U06": {
+      "guide": 8,
+      "zh": {
+        "chapter": 15,
+        "title": "中心法则",
+        "page": 356,
+        "pdf": 368,
+        "question": "比较逆转录与蛋白质调节转录，哪一种传递了序列信息？",
+        "background": false
+      },
+      "en": {
+        "chapter": 11,
+        "title": "Transfer of Genetic Information: The Central Dogma",
+        "page": 253,
+        "pdf": 275,
+        "question": "转录本没有对应的蛋白质产物时，怎样判断它是否仍承担细胞功能？",
+        "background": false
+      }
+    },
+    "C10-U01": {
+      "guide": 10,
+      "zh": {
+        "chapter": 11,
+        "title": "基因突变概述",
+        "page": 261,
+        "pdf": 273,
+        "question": "比较体细胞突变与生殖系突变，分清哪些改变能传给下一代个体。",
+        "background": false
+      },
+      "en": {
+        "chapter": 13,
+        "title": "Somatic and germinal mutations",
+        "page": 314,
+        "pdf": 336,
+        "question": "看突变所在的细胞谱系怎样限定它能传给哪些细胞或个体。",
+        "background": false
+      }
+    },
+    "C10-U02": {
+      "guide": 10,
+      "zh": {
+        "chapter": 11,
+        "title": "基因突变与氨基酸顺序",
+        "page": 280,
+        "pdf": 292,
+        "question": "一次碱基替换为何既可归为转换，又可在翻译层面归为同义突变？",
+        "background": false
+      },
+      "en": {
+        "chapter": 13,
+        "title": "Single base-pair changes and frameshift mutations",
+        "page": 317,
+        "pdf": 339,
+        "question": "比较转换与同义突变的判据，一个看碱基类别，另一个看什么？",
+        "background": false
+      }
+    },
+    "C10-U03": {
+      "guide": 10,
+      "zh": {
+        "chapter": 11,
+        "title": "自发突变",
+        "page": 270,
+        "pdf": 282,
+        "question": "复习自发突变，想想一个异常碱基为何未必留下稳定的序列改变。",
+        "background": true
+      },
+      "en": {
+        "chapter": 13,
+        "title": "The Molecular Basis of Mutation",
+        "page": 317,
+        "pdf": 339,
+        "question": "比较 DNA 损伤和稳定突变。一次复制以后，两条子代双链的序列一定相同吗？",
+        "background": false
+      }
+    },
+    "C10-U04": {
+      "guide": 10,
+      "zh": {
+        "chapter": 12,
+        "title": "错配修复",
+        "page": 304,
+        "pdf": 316,
+        "question": "相互错配的两个碱基都正常，为什么还需要区分新链和旧链？",
+        "background": false
+      },
+      "en": {
+        "chapter": 13,
+        "title": "Excision repair",
+        "page": 333,
+        "pdf": 355,
+        "question": "比较两类切除修复，哪种先移除单个碱基，哪种移除一段核苷酸？",
+        "background": false
+      }
+    },
+    "C10-U05": {
+      "guide": 10,
+      "zh": {
+        "chapter": 12,
+        "title": "DNA损伤修复缺陷与人类疾病",
+        "page": 306,
+        "pdf": 318,
+        "question": "修复基因的缺陷为什么可能让许多其他位点也逐渐积累变异？",
+        "background": false
+      },
+      "en": {
+        "chapter": 13,
+        "title": "Inherited human diseases with defects in DNA repair",
+        "page": 336,
+        "pdf": 358,
+        "question": "看修复能力下降为何能让许多原本正常的位点更容易积累突变。",
+        "background": false
+      }
+    },
+    "C10-U06": {
+      "guide": 11,
+      "zh": {
+        "chapter": 12,
+        "title": "遗传重组的分子基础",
+        "page": 289,
+        "pdf": 301,
+        "question": "局部序列发生改变时，怎样从两侧标记的组合判断有无交换？",
+        "background": false
+      },
+      "en": {
+        "chapter": 13,
+        "title": "Recombination: cleavage and rejoining of DNA molecules",
+        "page": 338,
+        "pdf": 360,
+        "question": "看同源重组中间体的不同结局，想想两侧标记是否一定交换。",
+        "background": false
+      }
+    },
+    "C10-U07": {
+      "guide": 10,
+      "zh": {
+        "chapter": 5,
+        "title": "位置效应与顺反子",
+        "page": 106,
+        "pdf": 118,
+        "question": "比较互补与基因内重组，哪种证据能划分基因的功能单位？",
+        "background": false
+      },
+      "en": {
+        "chapter": 13,
+        "title": "Assigning Mutations to Genes by the Complementation Test",
+        "page": 329,
+        "pdf": 351,
+        "question": "想想两种突变能互补时，为什么不必假定已经重组出正常等位基因。",
+        "background": false
+      }
+    },
+    "C11-U01": {
+      "guide": 9,
+      "zh": {
+        "chapter": 15,
+        "title": "大肠杆菌乳糖操纵子",
+        "page": 372,
+        "pdf": 384,
+        "question": "同一细胞中有两份操纵子，操纵序列和阻遏蛋白的作用范围有何不同？",
+        "background": false
+      },
+      "en": {
+        "chapter": 17,
+        "title": "Protein-DNA interactions that control transcription of the lac operon",
+        "page": 472,
+        "pdf": 494,
+        "question": "比较操纵序列突变与阻遏蛋白缺陷，哪一种只影响同一拷贝上的基因？",
+        "background": false
+      }
+    },
+    "C11-U02": {
+      "guide": 9,
+      "zh": {
+        "chapter": 15,
+        "title": "大肠杆菌色氨酸衰减作用",
+        "page": 374,
+        "pdf": 386,
+        "question": "色氨酸操纵子的阻遏作用与衰减作用分别影响转录的哪个阶段？",
+        "background": false
+      },
+      "en": {
+        "chapter": 17,
+        "title": "Attenuation",
+        "page": 475,
+        "pdf": 497,
+        "question": "对照乳糖操纵子的起始调控，看色氨酸操纵子为何还要考虑转录衰减。",
+        "background": false
+      }
+    },
+    "C11-U03": {
+      "guide": 9,
+      "zh": {
+        "chapter": 15,
+        "title": "真核生物的基因转录与翻译",
+        "page": 376,
+        "pdf": 388,
+        "question": "同一基因在两种组织中的蛋白产量不同，仅凭转录本数量能解释吗？",
+        "background": false
+      },
+      "en": {
+        "chapter": 18,
+        "title": "Dimensions of eukaryotic gene regulation",
+        "page": 485,
+        "pdf": 507,
+        "question": "两种组织中信使RNA一样多，蛋白量却不同，还应考虑哪些调控环节？",
+        "background": false
+      }
+    },
+    "C11-U04": {
+      "guide": 9,
+      "zh": {
+        "chapter": 15,
+        "title": "RNA干扰",
+        "page": 397,
+        "pdf": 409,
+        "question": "小RNA引起沉默时，靶转录本的数量和每份模板的翻译产量各有何变化？",
+        "background": false
+      },
+      "en": {
+        "chapter": 18,
+        "title": "RNAi PATHWAYS",
+        "page": 494,
+        "pdf": 516,
+        "question": "小RNA使蛋白产量下降时，怎样区分模板减少与翻译效率降低？",
+        "background": false
+      }
+    },
+    "C11-U05": {
+      "guide": 9,
+      "zh": {
+        "chapter": 15,
+        "title": "表观遗传调控",
+        "page": 391,
+        "pdf": 403,
+        "question": "比较染色质状态和 DNA 序列，想想哪一种变化能在细胞分裂后延续。",
+        "background": false
+      },
+      "en": {
+        "chapter": 18,
+        "title": "Euchromatin and heterochromatin",
+        "page": 498,
+        "pdf": 520,
+        "question": "复习常染色质和异染色质的区别，再想眼色斑块为何能沿细胞谱系延续。",
+        "background": true
+      }
+    },
+    "C11-U06": {
+      "guide": 9,
+      "zh": {
+        "chapter": 15,
+        "title": "DNA甲基化与基因组印记",
+        "page": 393,
+        "pdf": 405,
+        "question": "每个CpG位点都处于半甲基化状态时，带标记的目标胞嘧啶占几成？",
+        "background": false
+      },
+      "en": {
+        "chapter": 18,
+        "title": "DNA methylation",
+        "page": 500,
+        "pdf": 522,
+        "question": "一个CpG位点只有旧链保留甲基，按双链位点和按胞嘧啶计数有何不同？",
+        "background": false
+      }
+    },
+    "C11-U07": {
+      "guide": 9,
+      "zh": {
+        "chapter": 15,
+        "title": "染色质结构与组蛋白修饰",
+        "page": 392,
+        "pdf": 404,
+        "question": "复习核小体组成，某种组蛋白变体减少能否证明核小体总数减少？",
+        "background": true
+      },
+      "en": {
+        "chapter": 18,
+        "title": "Chromatin remodeling",
+        "page": 499,
+        "pdf": 521,
+        "question": "复习染色质重塑。若核小体数量不变，只在 DNA 上改变位置，会影响哪些结合位点？",
+        "background": true
+      }
+    },
+    "C11-U08": {
+      "guide": 9,
+      "zh": {
+        "chapter": 15,
+        "title": "lncRNA与基因表达调控",
+        "page": 399,
+        "pdf": 411,
+        "question": "长链非编码RNA所在的位置和结合的蛋白，能提示哪些调控功能？",
+        "background": false
+      },
+      "en": {
+        "chapter": 11,
+        "title": "Five types of RNA molecules",
+        "page": 254,
+        "pdf": 276,
+        "question": "复习RNA的基本类型，从结合对象看转运RNA与核糖体RNA的分工。",
+        "background": true
+      }
+    },
+    "C11-U09": {
+      "guide": 9,
+      "zh": {
+        "chapter": 15,
+        "title": "DNA甲基化与基因组印记",
+        "page": 393,
+        "pdf": 405,
+        "question": "复习印记对亲本来源的依赖，再比较副突变中另一个等位基因的作用。",
+        "background": true
+      },
+      "en": {
+        "chapter": 18,
+        "title": "Imprinting",
+        "page": 502,
+        "pdf": 524,
+        "question": "复习基因组印记。为什么携带相同等位基因的正反交子代可能表达不同拷贝？",
+        "background": true
+      }
+    },
+    "C12-U01": {
+      "guide": 11,
+      "zh": {
+        "chapter": 12,
+        "title": "反转录转座和反转录转座子",
+        "page": 298,
+        "pdf": 310,
+        "question": "区分两类转座时，为什么有无RNA中间体比拷贝数变化更可靠？",
+        "background": false
+      },
+      "en": {
+        "chapter": 13,
+        "title": "Transposon insertion mutations",
+        "page": 318,
+        "pdf": 340,
+        "question": "复习转座插入，为什么拷贝变多不能证明新拷贝以RNA为模板？",
+        "background": true
+      }
+    },
+    "C12-U02": {
+      "guide": 11,
+      "zh": {
+        "chapter": 12,
+        "title": "反转录转座和反转录转座子",
+        "page": 298,
+        "pdf": 310,
+        "question": "判断逆转座元件能否自主转座，应该看末端重复还是编码能力？",
+        "background": false
+      },
+      "en": {
+        "chapter": 15,
+        "title": "Repeated sequences in the human genome",
+        "page": 390,
+        "pdf": 412,
+        "question": "复习人类基因组中的散在重复，想想判断元件自主性为何要看编码能力。",
+        "background": true
+      }
+    },
+    "C12-U03": {
+      "guide": 11,
+      "zh": {
+        "chapter": 12,
+        "title": "复合转座子的结构",
+        "page": 293,
+        "pdf": 305,
+        "question": "比较复制型转座与重复序列间的重组，两者对元件拷贝数有何影响？",
+        "background": false
+      },
+      "en": {
+        "chapter": 8,
+        "title": "Plasmids and episomes",
+        "page": 177,
+        "pdf": 199,
+        "question": "复习附加体的整合，想想两段DNA相连能否用已有重复间的重组解释。",
+        "background": true
+      }
+    },
+    "C12-U04": {
+      "guide": 11,
+      "zh": {
+        "chapter": 12,
+        "title": "真核生物中的转座因子",
+        "page": 294,
+        "pdf": 306,
+        "question": "玉米籽粒上紫斑的大小与数目，哪一项更能提示显色恢复的早晚？",
+        "background": false
+      },
+      "en": {
+        "chapter": 16,
+        "title": "T-DNA and transposon insertions",
+        "page": 445,
+        "pdf": 467,
+        "question": "复习转座插入对基因功能的影响，再想玉米色斑大小与功能恢复早晚的关系。",
+        "background": true
+      }
+    },
+    "C12-U05": {
+      "guide": 11,
+      "zh": {
+        "chapter": 12,
+        "title": "转座的遗传效应和进化意义",
+        "page": 300,
+        "pdf": 312,
+        "question": "转座元件失去移动能力后，留下的重复序列为何仍可能引起区段缺失？",
+        "background": false
+      },
+      "en": {
+        "chapter": 13,
+        "title": "Recombination: cleavage and rejoining of DNA molecules",
+        "page": 338,
+        "pdf": 360,
+        "question": "复习同源重组，为什么不能再移动的转座元件仍可能促成区段缺失？",
+        "background": true
+      }
+    },
+    "C13-U01": {
+      "guide": 12,
+      "zh": {
+        "chapter": 14,
+        "title": "割裂基因",
+        "page": 331,
+        "pdf": 343,
+        "question": "比较成熟转录本与基因组的对应区段，哪些间隔可能是内含子？",
+        "background": false
+      },
+      "en": {
+        "chapter": 11,
+        "title": "Evidence for introns",
+        "page": 270,
+        "pdf": 292,
+        "question": "看成熟RNA与基因组分段对应的现象怎样为内含子的存在提供证据。",
+        "background": false
+      }
+    },
+    "C13-U02": {
+      "guide": 12,
+      "zh": {
+        "chapter": 14,
+        "title": "基因家族与基因超家族",
+        "page": 333,
+        "pdf": 345,
+        "question": "复习基因家族的形成，想想不同物种的基因为何也可能是旁系同源。",
+        "background": true
+      },
+      "en": {
+        "chapter": 15,
+        "title": "Comparative genomics: a way to study evolution",
+        "page": 408,
+        "pdf": 430,
+        "question": "复习比较基因组学，区分基因复制与物种分化在基因树上留下的分叉。",
+        "background": true
+      }
+    },
+    "C13-U03": {
+      "guide": 12,
+      "zh": {
+        "chapter": 15,
+        "title": "可变剪接",
+        "page": 389,
+        "pdf": 401,
+        "question": "同一基因的外显子有多种组合，为什么转录本种数未必等于蛋白质种数？",
+        "background": false
+      },
+      "en": {
+        "chapter": 18,
+        "title": "Alternate splicing of RNA",
+        "page": 486,
+        "pdf": 508,
+        "question": "看外显子的不同组合怎样增加转录本种类，再想蛋白质种数是否同步增加。",
+        "background": false
+      }
+    },
+    "C13-U04": {
+      "guide": 12,
+      "zh": {
+        "chapter": 14,
+        "title": "人类基因组常见的遗传变异",
+        "page": 344,
+        "pdf": 356,
+        "question": "片段多出十二个碱基对，能否仅凭长度区分短重复扩增和其他插入？",
+        "background": false
+      },
+      "en": {
+        "chapter": 16,
+        "title": "DNA profiling",
+        "page": 431,
+        "pdf": 453,
+        "question": "复习DNA指纹中的长度多态性，想想片段变长能否证明短重复次数增加。",
+        "background": true
+      }
+    },
+    "C13-U05": {
+      "guide": 12,
+      "zh": {
+        "chapter": 16,
+        "title": "定位克隆",
+        "page": 414,
+        "pdf": 426,
+        "question": "有相同性状的同胞共享一段染色体，能把候选基因限定在哪个范围？",
+        "background": false
+      },
+      "en": {
+        "chapter": 15,
+        "title": "Map-based cloning of genes",
+        "page": 387,
+        "pdf": 409,
+        "question": "复习连锁定位，想想候选区间内的两个变异为何还要分清亲本来源。",
+        "background": true
+      }
+    },
+    "C13-U06": {
+      "guide": 12,
+      "zh": {
+        "chapter": 14,
+        "title": "ENCODE 计划与染色质接触",
+        "page": 352,
+        "pdf": 364,
+        "question": "结合图 14-28，接触记录和染色质的线性位置各回答什么问题？",
+        "background": true
+      },
+      "en": {
+        "chapter": 9,
+        "title": "Packaging of chromatin in eukaryotic chromosomes",
+        "page": 207,
+        "pdf": 229,
+        "question": "从染色质折叠出发，解释接触图上两个远距离区段为什么偶尔会靠近。",
+        "background": true
+      }
+    },
+    "C13-U07": {
+      "guide": 9,
+      "zh": {
+        "chapter": 15,
+        "title": "DNA甲基化与基因组印记",
+        "page": 393,
+        "pdf": 405,
+        "question": "同一印记区段缺失时，为什么要看缺失的是父源拷贝还是母源拷贝？",
+        "background": false
+      },
+      "en": {
+        "chapter": 18,
+        "title": "Imprinting",
+        "page": 502,
+        "pdf": 524,
+        "question": "看印记区同一段缺失来自父方或母方时，仍能表达的基因为何可能不同。",
+        "background": false
+      }
+    },
+    "C13-U08": {
+      "guide": 12,
+      "zh": {
+        "chapter": 14,
+        "title": "后基因组时代",
+        "page": 351,
+        "pdf": 363,
+        "question": "对照转录组与蛋白质组，某种转录本增多时相应的蛋白量一定增加吗？",
+        "background": false
+      },
+      "en": {
+        "chapter": 15,
+        "title": "RNA and Protein Assays of Genome Functions",
+        "page": 397,
+        "pdf": 419,
+        "question": "比较转录本和蛋白质的丰度，想想前者加倍时后者为何可能保持不变。",
+        "background": false
+      }
+    },
+    "C14-U01": {
+      "guide": 4,
+      "zh": {
+        "chapter": 9,
+        "title": "数量性状的多基因假说",
+        "page": 199,
+        "pdf": 211,
+        "question": "多个位点的效应相加时，为什么中等身高对应的基因型组合更多？",
+        "background": false
+      },
+      "en": {
+        "chapter": 19,
+        "title": "Multiple genes influence quantitative traits",
+        "page": 512,
+        "pdf": 534,
+        "question": "不考虑环境，两个效应相等的独立位点在子二代能产生几个表型等级？",
+        "background": false
+      }
+    },
+    "C14-U02": {
+      "guide": 4,
+      "zh": {
+        "chapter": 9,
+        "title": "方差",
+        "page": 206,
+        "pdf": 218,
+        "question": "复习方差，想想果重分布变宽为何还不足以判定参与分离的位点数。",
+        "background": true
+      },
+      "en": {
+        "chapter": 19,
+        "title": "The multiple factor hypothesis",
+        "page": 518,
+        "pdf": 540,
+        "question": "复习多因子假说，想想用一端的极端表型频率估计位点数需要哪些假设。",
+        "background": true
+      }
+    },
+    "C14-U03": {
+      "guide": 4,
+      "zh": {
+        "chapter": 9,
+        "title": "遗传率",
+        "page": 207,
+        "pdf": 219,
+        "question": "预测选择响应时，为什么要从全部遗传方差中单独看加性方差？",
+        "background": false
+      },
+      "en": {
+        "chapter": 19,
+        "title": "Artificial selection",
+        "page": 522,
+        "pdf": 544,
+        "question": "比较选择差和选择响应，想想为何预测子代均值变化要用狭义遗传率。",
+        "background": false
+      }
+    },
+    "C14-U04": {
+      "guide": 4,
+      "zh": {
+        "chapter": 9,
+        "title": "数量性状与质量性状的关系",
+        "page": 202,
+        "pdf": 214,
+        "question": "复习数量性状与质量性状的关系，想想阈值如何把连续的易患性分成两类。",
+        "background": true
+      },
+      "en": {
+        "chapter": 19,
+        "title": "Threshold traits",
+        "page": 514,
+        "pdf": 536,
+        "question": "复习阈值性状，想想患病比例对应易患性分布曲线下的哪块面积。",
+        "background": true
+      }
+    },
+    "C14-U05": {
+      "guide": 4,
+      "zh": {
+        "chapter": 9,
+        "title": "对遗传率的几点说明",
+        "page": 214,
+        "pdf": 226,
+        "question": "复习遗传率的适用范围，想想双生子同病率能否代表患者子女的发病概率。",
+        "background": true
+      },
+      "en": {
+        "chapter": 19,
+        "title": "Interpreting correlations between relatives",
+        "page": 533,
+        "pdf": 555,
+        "question": "复习亲属间的相关性。同住的亲属表型相似时，能排除哪些环境因素？",
+        "background": true
+      }
+    },
+    "C14-U06": {
+      "guide": 4,
+      "zh": {
+        "chapter": 14,
+        "title": "遗传图谱和分子遗传标记",
+        "page": 346,
+        "pdf": 358,
+        "question": "复习遗传标记与连锁，想想重组为何能缩小影响果重的候选区间。",
+        "background": true
+      },
+      "en": {
+        "chapter": 19,
+        "title": "Quantitative trait loci",
+        "page": 523,
+        "pdf": 545,
+        "question": "看标记与数量性状的连锁能限定多大区间，重组又怎样帮助缩小范围。",
+        "background": false
+      }
+    },
+    "C14-U07": {
+      "guide": 4,
+      "zh": {
+        "chapter": 16,
+        "title": "全基因组关联分析",
+        "page": 420,
+        "pdf": 432,
+        "question": "解释全基因组关联图中的一个峰时，为什么要考虑检验总次数？",
+        "background": false
+      },
+      "en": {
+        "chapter": 19,
+        "title": "Genome-wide association studies of human diseases",
+        "page": 526,
+        "pdf": 548,
+        "question": "复习全基因组关联研究，为什么曼哈顿图上相邻的高点未必是独立信号？",
+        "background": true
+      }
+    },
+    "C14-U08": {
+      "guide": 4,
+      "zh": {
+        "chapter": 16,
+        "title": "复杂疾病",
+        "page": 416,
+        "pdf": 428,
+        "question": "复习复杂疾病的遗传和环境因素，想想群体风险能否直接预测个人结局。",
+        "background": true
+      },
+      "en": {
+        "chapter": 19,
+        "title": "Cardiovascular Disease: A Combination of Genetic and Environmental Factors",
+        "page": 511,
+        "pdf": 533,
+        "question": "从心血管病复习遗传与环境的共同作用，想想哮喘遗传评分可能遗漏什么。",
+        "background": false
+      }
+    },
+    "C15-U01": {
+      "guide": 5,
+      "zh": {
+        "chapter": 13,
+        "title": "细胞质遗传",
+        "page": 310,
+        "pdf": 322,
+        "question": "正反交结果不同时，怎样区分卵中暂存的母源产物与可遗传的胞质因子？",
+        "background": false
+      },
+      "en": {
+        "chapter": 15,
+        "title": "The genomes of mitochondria and chloroplasts",
+        "page": 404,
+        "pdf": 426,
+        "question": "复习细胞器基因组，区分卵中能传下去的核外DNA与暂存的母源产物。",
+        "background": true
+      }
+    },
+    "C15-U02": {
+      "guide": 5,
+      "zh": {
+        "chapter": 13,
+        "title": "高等植物叶绿体的遗传",
+        "page": 311,
+        "pdf": 323,
+        "question": "紫茉莉同一花斑枝的后代叶色不同，与卵中叶绿体的组成有何关系？",
+        "background": false
+      },
+      "en": {
+        "chapter": 15,
+        "title": "The genomes of mitochondria and chloroplasts",
+        "page": 404,
+        "pdf": 426,
+        "question": "复习叶绿体基因组，想想紫茉莉卵中两类质体的比例怎样影响幼苗叶色。",
+        "background": true
+      }
+    },
+    "C15-U03": {
+      "guide": 5,
+      "zh": {
+        "chapter": 13,
+        "title": "真菌类线粒体的遗传",
+        "page": 313,
+        "pdf": 325,
+        "question": "比较真菌的缓慢生长型和小菌落型，哪些遗传特点提示线粒体的作用？",
+        "background": false
+      },
+      "en": {
+        "chapter": 2,
+        "title": "Saccharomyces cerevisiae, baker’s yeast",
+        "page": 32,
+        "pdf": 54,
+        "question": "复习酵母生活史，四分体中核基因的二比二分离能否套用于线粒体标记？",
+        "background": true
+      }
+    },
+    "C15-U04": {
+      "guide": 5,
+      "zh": {
+        "chapter": 14,
+        "title": "真核生物的线粒体基因组和叶绿体基因组",
+        "page": 328,
+        "pdf": 340,
+        "question": "比较线粒体与叶绿体的基因组，想想它们为何都离不开核基因。",
+        "background": false
+      },
+      "en": {
+        "chapter": 15,
+        "title": "The genomes of mitochondria and chloroplasts",
+        "page": 404,
+        "pdf": 426,
+        "question": "对照两种细胞器的基因组，哪些共同特征支持内共生学说？",
+        "background": false
+      }
+    },
+    "C15-U05": {
+      "guide": 5,
+      "zh": {
+        "chapter": 13,
+        "title": "核质互作与禾谷类作物的雄性不育",
+        "page": 320,
+        "pdf": 332,
+        "question": "不育胞质相同的两株水稻，核内恢复基因的差异怎样影响花粉育性？",
+        "background": false
+      },
+      "en": {
+        "chapter": 15,
+        "title": "The genomes of mitochondria and chloroplasts",
+        "page": 404,
+        "pdf": 426,
+        "question": "复习核基因与线粒体基因的分工，为什么相同的胞质可对应不同育性？",
+        "background": true
+      }
+    },
+    "C15-U06": {
+      "guide": 5,
+      "zh": {
+        "chapter": 13,
+        "title": "人类线粒体遗传与机制",
+        "page": 315,
+        "pdf": 327,
+        "question": "同一母亲的子女带有同一种线粒体变异，变异拷贝所占比例也会相同吗？",
+        "background": false
+      },
+      "en": {
+        "chapter": 15,
+        "title": "The genomes of mitochondria and chloroplasts",
+        "page": 404,
+        "pdf": 426,
+        "question": "复习线粒体基因组，同一种变异在各组织中的拷贝比例一定相同吗？",
+        "background": true
+      }
+    },
+    "C15-U07": {
+      "guide": 5,
+      "zh": {
+        "chapter": 13,
+        "title": "持久的母性影响",
+        "page": 309,
+        "pdf": 321,
+        "question": "判断幼螺的旋向时，为什么要回看产卵者的基因型？",
+        "background": false
+      },
+      "en": {
+        "chapter": 3,
+        "title": "Monohybrid crosses: the principles of dominance and segregation",
+        "page": 42,
+        "pdf": 64,
+        "question": "复习核基因分离，区分决定幼螺旋向的母本基因型和幼螺自己的基因型。",
+        "background": true
+      }
+    },
+    "C15-U08": {
+      "guide": 13,
+      "zh": {
+        "chapter": 17,
+        "title": "果蝇胚胎早期发育的关键调控基因",
+        "page": 430,
+        "pdf": 442,
+        "question": "比较果蝇胚胎前后两端的母源信号，想想最早的位置差异来自哪里。",
+        "background": false
+      },
+      "en": {
+        "chapter": 18,
+        "title": "Cytoplasmic control of messenger RNA stability",
+        "page": 486,
+        "pdf": 508,
+        "question": "复习信使RNA的稳定性，母源转录本消失与合子开始转录必须同步吗？",
+        "background": true
+      }
+    },
+    "C16-U01": {
+      "guide": 13,
+      "zh": {
+        "chapter": 17,
+        "title": "卵裂",
+        "page": 425,
+        "pdf": 437,
+        "question": "胚胎总体积近乎不变时，卵裂球数目和平均体积有什么关系？",
+        "background": false
+      },
+      "en": {
+        "chapter": 2,
+        "title": "Mitosis",
+        "page": 24,
+        "pdf": 46,
+        "question": "复习有丝分裂，想想卵裂时细胞数翻倍为何不要求胚胎体积也翻倍。",
+        "background": true
+      }
+    },
+    "C16-U02": {
+      "guide": 13,
+      "zh": {
+        "chapter": 17,
+        "title": "细胞分化",
+        "page": 428,
+        "pdf": 440,
+        "question": "细胞命运已经确定时，为什么仍可能看不到分化后的专门结构？",
+        "background": false
+      },
+      "en": {
+        "chapter": 18,
+        "title": "Dimensions of eukaryotic gene regulation",
+        "page": 485,
+        "pdf": 507,
+        "question": "复习基因表达的时序，肌肉特有蛋白出现时，细胞命运是否才刚决定？",
+        "background": true
+      }
+    },
+    "C16-U03": {
+      "guide": 13,
+      "zh": {
+        "chapter": 17,
+        "title": "图式形成",
+        "page": 425,
+        "pdf": 437,
+        "question": "复习图式形成，比较同一信号梯度下不同响应阈值对应的表达边界。",
+        "background": true
+      },
+      "en": {
+        "chapter": 18,
+        "title": "Proteins involved in the control of transcription: transcription factors",
+        "page": 491,
+        "pdf": 513,
+        "question": "复习转录因子的作用，想想靶基因响应阈值不同会怎样改变表达边界。",
+        "background": true
+      }
+    },
+    "C16-U04": {
+      "guide": 13,
+      "zh": {
+        "chapter": 17,
+        "title": "果蝇胚胎早期发育的关键调控基因",
+        "page": 430,
+        "pdf": 442,
+        "question": "连续缺段、隔段缺失和每段局部缺失，分别提示哪一层分节调控异常？",
+        "background": false
+      },
+      "en": {
+        "chapter": 18,
+        "title": "DNA sequences involved in the control of transcription",
+        "page": 490,
+        "pdf": 512,
+        "question": "复习转录调控序列，想想同一基因的不同调控区如何分别影响体节条纹。",
+        "background": true
+      }
+    },
+    "C16-U05": {
+      "guide": 13,
+      "zh": {
+        "chapter": 17,
+        "title": "果蝇胚胎早期发育的关键调控基因",
+        "page": 430,
+        "pdf": 442,
+        "question": "果蝇第三胸节长出翅时，怎样区分体节数目变化与体节身份改变？",
+        "background": false
+      },
+      "en": {
+        "chapter": 18,
+        "title": "Proteins involved in the control of transcription: transcription factors",
+        "page": 491,
+        "pdf": 513,
+        "question": "复习转录因子的作用，想想体节数不变时Hox表达异常能怎样改变体节身份。",
+        "background": true
+      }
+    },
+    "C16-U06": {
+      "guide": 13,
+      "zh": {
+        "chapter": 17,
+        "title": "植物花器官的发育与ABC模型",
+        "page": 438,
+        "pdf": 450,
+        "question": "第二轮花器官由花瓣变成萼片，按ABC模型应少了哪一类调控功能？",
+        "background": false
+      },
+      "en": {
+        "chapter": 18,
+        "title": "Chromatin remodeling",
+        "page": 499,
+        "pdf": 521,
+        "question": "复习染色质重塑，想想花器官基因的表达差异怎样在细胞分裂后维持。",
+        "background": true
+      }
+    },
+    "C16-U07": {
+      "guide": 13,
+      "zh": {
+        "chapter": 17,
+        "title": "细胞分化",
+        "page": 428,
+        "pdf": 440,
+        "question": "复习细胞分化，想想邻近细胞的信号怎样影响线虫锚细胞的命运选择。",
+        "background": true
+      },
+      "en": {
+        "chapter": 18,
+        "title": "Induction of Transcriptional Activity by Environmental and Biological Factors",
+        "page": 487,
+        "pdf": 509,
+        "question": "复习信号对转录的调控，想想相邻细胞间的微小差异怎样被反馈放大。",
+        "background": true
+      }
+    },
+    "C16-U08": {
+      "guide": 13,
+      "zh": {
+        "chapter": 17,
+        "title": "发育突变体分析与基因功能预测",
+        "page": 437,
+        "pdf": 449,
+        "question": "复习发育突变体的表型，区分一个调控基因对眼发育的必要性和充分性。",
+        "background": true
+      },
+      "en": {
+        "chapter": 15,
+        "title": "Comparative genomics: a way to study evolution",
+        "page": 408,
+        "pdf": 430,
+        "question": "复习比较基因组学，想想眼发育调控因子保守为何不等于眼的形态相同。",
+        "background": true
+      }
+    },
+    "C17-U01": {
+      "guide": 14,
+      "zh": {
+        "chapter": 19,
+        "title": "群体中的遗传平衡",
+        "page": 479,
+        "pdf": 491,
+        "question": "复习等位基因频率，想想合并两个种群时为何要考虑各自的基因拷贝数。",
+        "background": true
+      },
+      "en": {
+        "chapter": 20,
+        "title": "Estimating allele frequencies",
+        "page": 542,
+        "pdf": 564,
+        "question": "估计等位基因A的频率时，一个Aa个体给A拷贝数和总拷贝数各贡献多少？",
+        "background": false
+      }
+    },
+    "C17-U02": {
+      "guide": 14,
+      "zh": {
+        "chapter": 19,
+        "title": "群体中的遗传平衡",
+        "page": 479,
+        "pdf": 491,
+        "question": "随机交配下，隐性等位基因为什么不会仅因杂合子表现显性而逐代减少？",
+        "background": false
+      },
+      "en": {
+        "chapter": 20,
+        "title": "Relating genotype frequencies to allele frequencies: the Hardy–Weinberg principle",
+        "page": 543,
+        "pdf": 565,
+        "question": "看随机交配下杂合子的两种来源，想想显性为何不会让等位基因越传越多。",
+        "background": false
+      }
+    },
+    "C17-U03": {
+      "guide": 14,
+      "zh": {
+        "chapter": 6,
+        "title": "果蝇的伴性遗传",
+        "page": 127,
+        "pdf": 139,
+        "question": "复习果蝇的伴X遗传，比较雌雄子代的X染色体各来自哪一方。",
+        "background": true
+      },
+      "en": {
+        "chapter": 5,
+        "title": "Sex-Linked Genes In Humans",
+        "page": 97,
+        "pdf": 119,
+        "question": "复习X连锁遗传，比较父母两方的等位基因频率怎样影响儿子和女儿。",
+        "background": true
+      }
+    },
+    "C17-U04": {
+      "guide": 14,
+      "zh": {
+        "chapter": 19,
+        "title": "遗传漂变",
+        "page": 489,
+        "pdf": 501,
+        "question": "建群个体越少，一种低频等位基因为何越容易偶然丢失？",
+        "background": false
+      },
+      "en": {
+        "chapter": 20,
+        "title": "The effects of population size",
+        "page": 553,
+        "pdf": 575,
+        "question": "比较大小群体中的频率波动，想想为何小岛上的常见变异未必有利。",
+        "background": false
+      }
+    },
+    "C17-U05": {
+      "guide": 14,
+      "zh": {
+        "chapter": 19,
+        "title": "选择与群体的基因频率",
+        "page": 483,
+        "pdf": 495,
+        "question": "杂合子具有最高适合度时，选择为何能让两种等位基因长期共存？",
+        "background": false
+      },
+      "en": {
+        "chapter": 20,
+        "title": "Balancing selection",
+        "page": 555,
+        "pdf": 577,
+        "question": "当两类纯合子的适合度都低于杂合子时，选择为何有利于维持多态性？",
+        "background": false
+      }
+    },
+    "C17-U06": {
+      "guide": 14,
+      "zh": {
+        "chapter": 19,
+        "title": "分子进化",
+        "page": 472,
+        "pdf": 484,
+        "question": "复习分子进化，想想不同片段的共享变异为何可能指向不同的最近共同祖先。",
+        "background": true
+      },
+      "en": {
+        "chapter": 7,
+        "title": "Evolutionary significance of recombination",
+        "page": 151,
+        "pdf": 173,
+        "question": "复习重组的演化意义，想想同一条染色体上不同片段为何能追溯到不同祖先。",
+        "background": true
+      }
+    },
+    "C17-U07": {
+      "guide": 14,
+      "zh": {
+        "chapter": 19,
+        "title": "隔离的几种方式",
+        "page": 493,
+        "pdf": 505,
+        "question": "比较合子形成前后的隔离，想想偶有交配为何仍可能很少发生基因交流。",
+        "background": false
+      },
+      "en": {
+        "chapter": 6,
+        "title": "Sterile polyploids",
+        "page": 114,
+        "pdf": 136,
+        "question": "以多倍体不育复习染色体配对，想想为什么能产生杂种仍可能存在生殖隔离。",
+        "background": true
+      }
+    },
+    "C17-U08": {
+      "guide": 14,
+      "zh": {
+        "chapter": 19,
+        "title": "新种形成的两种形式",
+        "page": 494,
+        "pdf": 506,
+        "question": "复习物种分化，想想分支后的基因交流为何会使局部基因树偏离物种树。",
+        "background": true
+      },
+      "en": {
+        "chapter": 15,
+        "title": "Paleogenomics",
+        "page": 409,
+        "pdf": 431,
+        "question": "复习古基因组比较，想想仅凭一段共享序列能否区分渐渗和祖先变异的保留。",
+        "background": true
+      }
+    }
+  }
+}
