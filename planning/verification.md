@@ -29,6 +29,17 @@
 - `npm run archive` 和 `npm run test:release -- --rebuild` 检查版本、摘要、许可证、清单和压缩包。另建全新目录，从源码归档离线安装依赖并测试，恢复本机个人版原图，站点、轻量 HTML 与个人 HTML 逐字节一致。源码和站点用本机 Gitleaks 8.30.1 检查，未发现泄漏。
 - 纯公开构建不依赖课本或课件原图。公开发行和本地复现的范围见[工程维护](../CONTRIBUTING.md)。完整复测需先按 README 准备四份旧版 HTML 的环境变量和 `BOOK_DIR`。仅网页可执行 `npm run test:release -- --web-only --rebuild`。
 
+## 首次公开发行
+
+从 [2e88c44](https://github.com/kinkuaien/Kgene/commit/2e88c44a1b2626af098ec9af490c74c40f391794) 的干净源码重新生成公开版，完成 `npm run test:release -- --public --rebuild` 和 `npm run test:browser -- --light`。发布前在本机检查 Git 提交、源码、许可证、安装包内部文件、元数据和发布说明。正式版非草稿、非预发布，版本标签对应上述提交。
+
+从 [GitHub Release](https://github.com/kinkuaien/Kgene/releases/tag/v0.6.0) 匿名下载两个附件，重定向后均返回 HTTP 200，逐字节与发布前一致。Chrome 和 WebKit 断网打开下载的 HTML，按 README 从专题搜索进入 14.2，切换环境对照，核对第 71 页提示及 2.17、2.10、−0.20 三种结果，完成推演后进入同法练习，刷新后恢复未写完的分数。没有发起外站请求。
+
+| 附件 | 字节 | SHA-256 |
+| --- | ---: | --- |
+| Kgene v0.6.0.html | 3,750,789 | `8aeef3484f45ea3afc578a38d9e3a686e3524621549e7b6c16d059ee5a1b79e6` |
+| Kgene v0.6.0.ipa | 1,588,162 | `f05e8a1fd9da26e7fcf43783f913c38cd847464beaf06f150ff1947dad01fff4` |
+
 ## 历史记录 · Kgene v0.5.0
 
 2026 年 12 月 30 日在 macOS 上验证。所有课程内容、进度测试、课件处理和构建检查均在本机完成。浏览器与原生网页检查使用隔离的临时记录。上版出现 iPad 模拟器安装超时，本版分别记录网页、安装包与未测的设备范围。
