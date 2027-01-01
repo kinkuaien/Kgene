@@ -4,6 +4,36 @@ import { serve } from "../bin/serve.mjs";
 import { release } from "../bin/content.mjs";
 import { pathToFileURL } from "node:url";
 const served = await serve();
+// Exercise the exact gap between first DOM commit and deferred React effects.
+// The initial chapter must not replace a newer link or close a dialog the
+// reader opened as soon as the controls appeared.
+async function firstInteraction(browser, base) {
+  for (const action of ["navigate", "open"]) {
+    const p = await browser.newPage({ serviceWorkers: "block", locale: "zh-CN" });
+    try {
+      await p.addInitScript((action) => {
+        const observer = new MutationObserver(() => {
+          if (document.querySelector(".learning")?.dataset.path !== "#/C05-U04/2") return;
+          observer.disconnect();
+          if (action === "navigate") location.hash = "#/C02-U03/1/fig2";
+          else document.querySelector(".chapter-topics").click();
+        });
+        observer.observe(document, { childList: true, subtree: true });
+      }, action);
+      await p.goto(base + "#/C05-U04/2");
+      if (action === "navigate") {
+        await p.locator('.learning[data-path="#/C02-U03/1/fig2"] #figure-2 .rd-square').waitFor();
+        assert.equal(new URL(p.url()).hash, "#/C02-U03/1/fig2");
+      } else {
+        const filter = p.locator("dialog[open]").getByLabel("检索章节");
+        await filter.waitFor();
+        assert.equal(await filter.inputValue(), "C05");
+      }
+    } finally {
+      await p.close();
+    }
+  }
+}
 try {
   for (const engine of [chromium, webkit]) {
     const browser = await engine.launch(
@@ -83,6 +113,8 @@ try {
         }
         console.log(engine.name(), base.slice(0, 5), "快速刷新 6 次通过，损坏与旧窗口暂存各 1 次通过。");
         await ctx.close();
+        await firstInteraction(browser, base);
+        console.log(engine.name(), base.slice(0, 5), "首次显示时立即打开图解和本章专题通过。");
       }
     } finally {
       await browser.close();

@@ -15,6 +15,7 @@ export type Drill = {
   guide?: Point[];
   // Only shown with the full solution. Use derived data from this draw.
   proof?: Frame;
+  stepFigures?: Frame[];
   sketch?: Sketch;
   // Numeric values in the answer box's units and the reasoning to check.
   pitfalls?: [number, string][];

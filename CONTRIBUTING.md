@@ -10,6 +10,8 @@ Node.js、TypeScript、React、KaTeX 和 esbuild 构成离线站点与单文件�
 
 `app/explorations.ts` 注册专题，按单元和专题的固定标识查询。`app/explore-kit.ts` 定义条件取值、结果和引用。各章模型在 `app/explore-NN.ts`，跨章补充整理在 `app/explore-core.ts`、`app/explore-comparisons.ts`、`app/explore-calculations.ts` 和 `app/explore-tables.ts`。`app/explore-view.tsx` 复用原图解和练习组件，`app/explore-chart.tsx` 与 `app/sketch-view.tsx` 按当前条件显示曲线和专用图。`app/source-notes.ts` 集中维护课件对照、相关例题及书页核算。`app/books.tsx` 订阅当前课本关联，文件选择与学习记录隔离。运行 `npm run coverage` 从正式注册表生成[逐章核对表](planning/coverage.md)，`npm test` 校验内容一致性。
 
+正文段落的图解由 `labs/reading-index.ts` 注册，`labs/read-kit.ts` 定义图形与读数，`labs/reading-shapes.tsx` 负责读图交互，`labs/reading-figure.tsx` 管理折叠、同节比较与练习入口。`app/figure-practice.ts` 把具体图解和原例、专题、变式的稳定标识相连。`app/pauses.ts` 注册原例自查，`app/pause-view.tsx` 也复用计算专题的试算题。`app/replay.ts` 根据本题数据组织结果与易错点，`app/replay-view.tsx` 展示复算、区间图和上一题的已知条件。复查补充的计算专题与图解应用分别在 `app/explore-review-*.ts`、`app/explore-reading-*.ts`。
+
 安装依赖后用 `npm run build` 与 `npm run serve` 检查轻量站点。版本来自 `package.json`，显示名来自 `project.json`。发行构建、私有原页恢复和测试条件以 README 为准。管理文件保留在实际源码根目录，个人资料和构建目录不进入源码归档。
 
 按任务选读 [README.md](README.md)、[planning/authoring.md](planning/authoring.md)、[planning/design.md](planning/design.md)、[planning/verification.md](planning/verification.md)。现状由代码与测试核实，目标以已确认需求为准。出现差异记为待确认，不把推断写成承诺。
@@ -25,6 +27,8 @@ K03 为全部 304 个换数入口补独立核对中间步骤的能力。复用�
 K04 的验收按三层进行。先按章节对照资料、现有讲解及题型，再检查每节有探究和各个条件组合的结果、边界、图表及判分。最后核对旧学习记录、两种浏览器、离线与公开发行包。实际范围见[核对表](planning/coverage.md)，复测证据见[验证记录](planning/verification.md)。原书不可读的版次与设备安装另记，不推断结果。
 
 K05 按第 18 章课件的五节组织。新增正文与练习见 `course/C18.json`，演示、讲解图与计算在 `labs/application*`，题图、起步题与随堂变式在 `app/*-application.ts`，专题在 `app/explore-18*.ts`。验收按 38 页核对页序、定义、原图和复算口径，再验证 5 节讲解、5 组对照、20 道例题、15 道随堂题、18 个换数入口、32 个检查点、旧题顺序与个人原页的兼容。第 18 章离线操作与旧站升级用 `npm run test:chapter18 -- --full`，本机输入见 [README](README.md)。
+
+K06 参照第 18 章，把读图操作放到前 17 章相应的知识讲解中。逐节核查正文公式、原例、专题与换数题。验收要走遍参数组合，独立复算新增题型，核对问题条件、分母、单位、反例与跳转目标。逐项检查 `npm run test:figures`、`npm run test:figure-links`、`npm run test:illustrations`、`npm run test:explorations` 与 `npm run test:reading-record -- --full`。旧版实抽结果、章节顺序、进度及成绩不能因图解和自查而改写。输入、工具和范围见[使用与构建](README.md)及[验证记录](planning/verification.md)。
 
 在隔离环境从本目录执行 `npm test`。用合成题检查分离与定位练习判分，再离线重开核对进度。禁止分发原课件。
 
@@ -154,3 +158,23 @@ WebKit 在 v0.5.0 迁移样本的分步练习中偶发空白输入。展开后�
 ### F-019 · 2027-01-01 · K05-R · 已恢复
 
 首次单独推送标签时，zsh 把变量后紧随的冒号和字母当作变量修饰符，本地源引用无法匹配。主分支已成功同步，远端尚无本版标签。回查本地标签、远端分支和发布记录后，使用完整的显式标签引用单独推送。远端标签与已验证提交一致。使用变量构造引用时用花括号界定变量名，避免歧义。
+
+### ADR-008 · 2027-01-01 · 已采用 · K06
+
+正文中的问题需与具体段落、公式和后续练习相连。逐幅嵌入完整实验面板会增加浏览成本并重复存储参数。沿用第 18 章段内图的形式，用小型纯函数产生图形、读数与理由，复用现有题图、控件与判分。图解地址使用小节与段落号。图解对照和自查只做临时操作，原例推演、专题和换数题继续按各自的键保存。公开构建不新增网络服务或依赖。若撤下一幅图，同步调整注册、关联题和核对表。失效图解地址降级到该节讲解，不删除学习记录。
+
+### F-020 · 2027-01-01 · K06-D、M · 已修复
+
+窄屏实测发现局部图块与固定对照宽度不一致。axe-core 首轮还报告读屏名称与可见文字不符、浅色底上的小字对比度不足。将可见的名称加入按钮读屏名，加深文字，收紧长轴标签，折行并为分数保留完整的行盒。第 2 章条件概率的附加条件保持同组，第 17 章选择模型先列平均适合度。复查覆盖 320 像素、大字号和两种引擎。检查项目见 `verification/reading-figures.mjs`、`sweep.mjs` 和 `accessibility.mjs`。
+
+### F-021 · 2027-01-01 · K06-Q、R · 已修复
+
+同节新增的专题公式会把正文挤出首位。按小节号查公式时，优先返回该节正文，普通关键词仍按相关度。复算图增加步骤选择后，原先的测试把当前步骤和图内选中项一起计数。现在分别校验步骤与读数。WKWebView 里展开试算提示后，先等到解法按钮出现再点。旧题指纹同时发现第 17 章重复改写了练习的一句解法，改回旧文并在推演前解释平均适合度。保持历史摘要不变，另核对第一章亲本每次各传一份的两处修订。
+
+### F-022 · 2027-01-01 · K06-R · 环境中断
+
+浏览器并发验收期间出现导航和切换超时，其中一次本机进入睡眠，GitHub 只读请求同时返回 EOF。恢复后分开运行，保持原有断言。单文件记录、课本关联、专题与应用内页分别记结果，单项失败不因外层命令结束而判成功。速查的局部溢出另在 320 像素窗口复现并修正。恢复后仍有固定位置的超时，另查 F-023。复测入口见[验证记录](planning/verification.md)。
+
+### F-023 · 2027-01-01 · K06-R · 已修复
+
+两个构建的 WebKit 读档后都停留在 5.4。首次出现正文时立即跳转，观察到新地址的 hashchange 已触发，随后启动的 replaceState 又把地址改回刚才的章节。启动定位与导航监听改在第一次绘制前同步完成，若启动期间地址变化则采用最新有效地址。保留阅读、课件与练习原有的记录格式。用 `verification/reload.mjs` 在两个引擎的站点和单文件中立即打开图解、专题弹窗，防止重新引入启动覆盖。

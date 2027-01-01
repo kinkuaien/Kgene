@@ -284,14 +284,64 @@ async function flow(browser, width) {
     await p.close();
   }
 }
+async function checkFormulaCards(items) {
+  const $ = (s) => document.querySelector(s);
+  const ticks = () => new Promise((r) => setTimeout(r, 0));
+  const outside = [];
+  let count = 0;
+  const input = $("dialog[open] input[type=search]");
+  const put = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+  for (const [title, boundary, key] of items) {
+    put.call(input, title);
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    let card = null;
+    for (let j = 0; j < 120 && !card; j++) {
+      await ticks();
+      card = [...document.querySelectorAll("dialog[open] .lookup")].find(
+        (el) => el.querySelector("h3").textContent === title,
+      );
+    }
+    if (!card) throw Error(key + " 按原题名查不到公式");
+    if (!card.querySelector("math") || card.querySelector(".katex-error")) throw Error(key + " 算式不完整");
+    const btn = (label) => [...card.querySelectorAll("button")].find((b) => b.textContent.trim() === label);
+    if (!btn("互动演示") || !btn("分步推演") || !btn("换数练习")) throw Error(key + " 链接缺失");
+    if (btn("查看适用条件")) btn("查看适用条件").click();
+    await ticks();
+    await document.fonts.ready;
+    if (!card.textContent.includes(boundary)) throw Error(key + " 未显示边界");
+    const eq = card.querySelector(".formula");
+    if (eq.scrollWidth - eq.clientWidth > 2) outside.push([key, eq.scrollWidth - eq.clientWidth]);
+    count++;
+  }
+  return { count, outside };
+}
+async function findEveryCalculation(browser, width) {
+  const page = await open(browser, width, url + "#/C01-U01/0");
+  try {
+    const items = quantitative.map((item) => [item.title, item.boundary, item.key]);
+    await page.locator(".chapter-topics").click();
+    const d = dialog(page);
+    await btn(d, "公式速查").click();
+    await d.getByLabel("检索章节").selectOption("");
+    const result = await page.evaluate(checkFormulaCards, items);
+    assert.equal(result.count, items.length);
+    assert.deepEqual(result.outside, [], "公式速查不应需要横向滚动");
+    console.log(width, result.count, "个计算专题逐题检索、公式、适用条件与三个学习入口通过");
+  } finally {
+    await page.close();
+  }
+}
+
 try {
   for (const engine of [chromium, webkit]) {
     if (args.has("--chrome") && engine !== chromium) continue;
+    if (args.has("--webkit") && engine !== webkit) continue;
     const b = await engine.launch(
       engine === chromium ? { channel: process.env.CHROME_CHANNEL || "chrome" } : {},
     );
     try {
       for (const w of engine === chromium ? [1366, 320] : [390, 1024]) await flow(b, w);
+      await findEveryCalculation(b, engine === webkit ? 320 : 390);
     } finally {
       await b.close();
     }

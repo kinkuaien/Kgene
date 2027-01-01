@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { type Target } from "./course.ts";
 
 export function anchor(t: Target) {
+  if (t.figure != null) return "figure-" + t.figure;
   if (t.term != null) return "term-" + t.term;
   if (t.summary) return "summary";
   if (t.block != null) return "section-" + t.block;
@@ -12,6 +13,7 @@ export function readTarget(id: string, key: string): Target {
   const base = { id, tab: "知识讲解" } as const;
   if (key === "summary") return { ...base, summary: true };
   if (key.startsWith("term-")) return { ...base, term: Number(key.slice(5)) };
+  if (key.startsWith("figure-")) return { ...base, figure: Number(key.slice(7)) };
   if (key.startsWith("section-")) return { ...base, block: Number(key.slice(8)) };
   return base;
 }
@@ -23,7 +25,9 @@ export function useReading(nav: Target, onRead: (t: Target) => void) {
   useEffect(() => {
     const root = paper.current!;
     const scroll = root.closest<HTMLElement>(".scroll")!;
-    const stops = [...root.querySelectorAll<HTMLElement>('[id^="section-"], [id^="term-"], #summary')];
+    const stops = [
+      ...root.querySelectorAll<HTMLElement>('[id^="section-"], [id^="figure-"], [id^="term-"], #summary'),
+    ];
     const start = stops.find((e) => e.id === anchor(nav));
     let timer: number | undefined;
     let pending = false;
@@ -35,6 +39,7 @@ export function useReading(nav: Target, onRead: (t: Target) => void) {
       if (scroll.scrollTop > 3) {
         for (const el of stops) {
           if (el.getBoundingClientRect().top > top) break;
+          if (el.dataset.collapsed === "true") continue;
           key = el.id;
         }
         if (scroll.scrollHeight - scroll.scrollTop - scroll.clientHeight < 3) key = "summary";

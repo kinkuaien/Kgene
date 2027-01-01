@@ -1,5 +1,7 @@
 import { chromium } from "playwright";
 import { serve } from "../bin/serve.mjs";
+import { inlineModels } from "../labs/reading-index.ts";
+import { reviewTopics } from "../app/explorations.ts";
 import { getContent } from "../bin/content.mjs";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
@@ -47,7 +49,16 @@ try {
     u.map((_, i) => k + "-U" + String(i + 1).padStart(2, "0")),
   );
   const cases = within.length ? within : all ? ids : ids.filter((_, i) => i % 6 === 0);
+  const extras = all
+    ? [
+        ...[...inlineModels.keys()].map((k) => k.replace("/", "/1/fig")),
+        ...reviewTopics.map((t) => t.key.replace("/", "/2/")),
+        "C13-U05/2/drill",
+        "C02-U06/2/drill/example",
+      ]
+    : [];
   const others = [
+    ...extras,
     "C01-U01/2/drill",
     "C05-U04/2/drill",
     "C02-U05/1",
@@ -108,7 +119,31 @@ try {
     await page.waitForFunction((h) => document.querySelector(".learning")?.dataset.path === h, dest);
     if (key === "C14-U02/2") await page.locator(".tomato summary").click();
     await audit(key);
-    if (key.startsWith("C18-") && key.includes("/1/")) {
+    if (key.includes("/1/fig") && !key.startsWith("C18-")) {
+      const target = page.locator("#figure-" + key.split("fig")[1]);
+      await target.locator(".rd-buttons button").first().click();
+      const axis = target.locator(".rd-controls > *").first();
+      if (await axis.locator("input").count()) {
+        const input = axis.locator("input");
+        await input.press((await input.inputValue()) === (await input.getAttribute("max")) ? "Home" : "End");
+      } else await axis.locator("button[aria-pressed=false]").first().click();
+      await target.locator(".rd-original").waitFor();
+      const mark = target.locator(".rd-current .rd-canvas button");
+      if (await mark.count()) await mark.first().click();
+      await audit(key + "-固定对照");
+      if (key.startsWith("C02-U03/")) {
+        await target.locator(".rd-close").click();
+        await target.locator(".rd-closed").waitFor();
+        await audit(key + "-收起图解");
+        await target.locator(".rd-closed").click();
+        await target.locator(".rd-original").waitFor();
+        const next = target.locator(".rd-more");
+        if (await next.count()) {
+          await next.click();
+          await audit(key + "-接着练");
+        }
+      }
+    } else if (key.startsWith("C18-") && key.includes("/1/")) {
       const figure = page.locator(".kg18-inline");
       await figure.locator(".seg button").nth(1).click();
       await audit(key + "-改条件");
@@ -138,6 +173,12 @@ try {
       await page.locator(".walk-guide .primary").click();
       await page.locator(".data-figure button").last().click();
       await audit(key + "-点选");
+      if (await page.locator(".try-step").count()) {
+        await page.locator(".try-links button").click();
+        await audit(key + "-试推提示");
+        await page.locator(".try-links button").click();
+        await audit(key + "-试推解答");
+      }
       if (key === "C01-U04/2" || key === "C16-U06/2") {
         await page.locator(".walk-guide .text").click();
         await page.locator(".change-condition summary").click();
@@ -164,6 +205,12 @@ try {
       await page.getByRole("button", { name: "查看解法" }).click();
       await page.locator(".proof button").last().click();
       await audit(key + "-复算");
+      await page.locator(".replay-steps button").nth(1).click();
+      await audit(key + "-回看步骤");
+      if (key.startsWith("C13-U05/")) {
+        await page.locator(".interval-map button").first().click();
+        await audit(key + "-对齐");
+      }
     }
   }
   if (!within.length) {

@@ -776,10 +776,22 @@ details[open] > summary svg.lucide-chevron-down {
 .formula .katex-display {
   margin: 0.3em 0;
   text-align: center;
-  min-width: max-content;
+  min-width: min-content;
 }
 .formula .katex-display > .katex {
-  white-space: nowrap;
+  white-space: normal;
+}
+.formula .katex-display > .katex > .katex-html {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.38em 0;
+}
+@media (max-width: 420px) {
+  .formula .katex-display > .katex {
+    font-size: 1.08em;
+  }
 }
 .formula.inline .katex {
   font-size: 1.09em;

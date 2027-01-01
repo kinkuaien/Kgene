@@ -461,3 +461,92 @@ test("新增课件的中英文检索别名和第 18 章小节号对应正确", (
     }
   }
 });
+
+import { inlineTitles } from "../labs/reading-index.ts";
+test("讲解图解能逐幅检索、定位、导出和续读。非法图号停在本节", () => {
+  const { search, describePlace } = m.exports;
+  const hits = search("", "互动图解");
+  assert.equal(hits.length, inlineTitles.size);
+  assert.deepEqual(new Set(hits.map((h) => h.title)), new Set(inlineTitles.values()));
+  for (const [key, title] of inlineTitles) {
+    const [id, num] = key.split("/");
+    const t = { id, tab: "知识讲解", figure: Number(num) };
+    assert.equal(address(t), "#/" + id + "/1/fig" + num);
+    assert.deepEqual(locationFor(address(t)), t);
+    assert.equal(describePlace(t), "互动图解 · " + title);
+    assert.deepEqual(search(title, "互动图解").find((h) => h.title === title)?.target, t);
+    const saved = copy(remember(initial(), t, 12));
+    assert.deepEqual(resume(saved, id), t);
+    assert.deepEqual(resume(saved, id, "知识讲解"), t);
+    assert.deepEqual(saved.responses, {});
+    assert.deepEqual(saved.drills, {});
+  }
+  assert.deepEqual(locationFor("#/C01-U01/1/fig999"), { id: "C01-U01", tab: "知识讲解" });
+  assert.deepEqual(locationFor("#/C01-U01/1/fig3/0"), { id: "C01-U01", tab: "知识讲解" });
+  assert.deepEqual(locationFor("#/C01-U01/2/fig3"), { id: "C01-U01", tab: "例题推演" });
+});
+
+test("公式速查按节号查询先列本节正文公式，再列同节专题公式", () => {
+  const { search, numOf } = m.exports;
+  const entries = search("", "公式速查");
+  for (const { id } of units) {
+    const expected = entries.filter((x) => x.target.id === id);
+    if (!expected.length) continue;
+    const result = search(numOf(id), "公式速查", id.slice(0, 3));
+    assert.deepEqual(
+      result.slice(0, expected.length).map((x) => address(x.target)),
+      expected.map((x) => address(x.target)),
+      id,
+    );
+  }
+  const hits = search("5.4", "公式速查");
+  assert.equal(hits[0].title, "每一区都计入双交换");
+  assert(hits.some((x) => x.target.topic === "C05-U04/x-order-bias"));
+});
+
+import { inlineTitles as allDiagramTitles } from "../labs/reading-index.ts";
+import { practiceByFigure, practiceAfterFigure } from "../app/figure-practice.ts";
+import { drillKey as readExerciseKey, hasDrill as registeredExercise } from "../app/drills.ts";
+import { studyByKey as topicLinks } from "../app/explorations.ts";
+
+test("接着练的目标都能回读，专题与配套题成对出现，跨节链接标明去向", () => {
+  const chapters = new Set();
+  const used = new Set();
+  for (const [key, picks] of Object.entries(practiceByFigure)) {
+    assert(allDiagramTitles.has(key), key);
+    const [id, k] = key.split("/");
+    const links = practiceAfterFigure(id, Number(k));
+    assert(picks.length === 1 || picks.length === 2);
+    assert.deepEqual(
+      links.map((x) => x.key),
+      picks,
+    );
+    const unique = new Set();
+    for (const branch of links) {
+      const { key: target, title, example, practice } = branch;
+      const lesson = target.split("/")[0];
+      const item = topicLinks.get(target);
+      assert(title.trim() && (example || practice), key);
+      if (lesson !== id) assert(title.startsWith("第 " + m.exports.numOf(lesson) + " 节 · "));
+      assert.equal(!!example, !!item || target === lesson + "/walk");
+      if (item) assert.equal(!!practice, item.kind === "numeric");
+      if (practice) {
+        assert(registeredExercise(readExerciseKey(practice)), key);
+        if (!target.endsWith("/walk")) assert.equal(readExerciseKey(practice), target);
+      }
+      for (const t of [example, practice].filter(Boolean)) {
+        assert.equal(t.id, lesson);
+        assert.equal(t.tab, "例题推演");
+        const h = address(t);
+        assert(!unique.has(h), key + " " + h);
+        unique.add(h);
+        assert.equal(address(locationFor(h)), h, key + " " + h);
+      }
+    }
+    chapters.add(key.slice(0, 3));
+    used.add(key);
+  }
+  assert.equal(chapters.size, 18);
+  for (const [key] of allDiagramTitles) assert(used.has(key), key + " 缺少对应的推演或练习");
+  assert.deepEqual(practiceAfterFigure("C01-U01", 99), []);
+});

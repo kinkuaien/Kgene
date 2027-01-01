@@ -39,6 +39,7 @@ function fixture(t, index) {
       first: q.figure.title,
       result: q.result,
       decision: q.check?.answer,
+      firstTry: q.guide?.[0],
       answer: t.kind === "numeric" ? answerLabel(q) : null,
     },
     slides: t.refs.slides ?? [],
@@ -90,7 +91,7 @@ async function runInPage({ items, extended }) {
     if (/undefined|NaN|Infinity|\[object Object\]|待补|�|这页暂时无法显示/.test(root.innerText))
       issues.add(location.hash + " " + part + " 文字异常");
     for (const el of all(
-      ".scroll,.learning,.study,.study-tabs,.study-pick,.study-live,.study-observe,.study-plot,.range-axis,.choice-axis,.choice-axis button,.curve-field,.curve-endpoints,.walk-timeline,.step-frame,.study .walk-board,.study .walk-actions,.study .walk-guide,.study .data-figure,.study .figure-matrix,.study .strip-cells,.study .figure-tree,.study .data-figure button,.study .warm-option,.study .warm-up,.study .walk-row,.study .study-recap,.study .topic-explanation,.study .topic-reader,.study .topic-actions,.study .topic-reader button,.topic-worked,.study .study-sketch,.study .study-draft,.drill .topic-back,.drill .proof",
+      ".scroll,.learning,.study,.study-tabs,.study-pick,.study-live,.study-observe,.study-plot,.range-axis,.choice-axis,.choice-axis button,.curve-field,.curve-endpoints,.walk-timeline,.step-frame,.study .walk-board,.study .walk-actions,.study .walk-guide,.study .data-figure,.study .figure-matrix,.study .strip-cells,.study .figure-tree,.study .data-figure button,.study .warm-option,.study .warm-up,.study .walk-row,.study .study-recap,.study .topic-explanation,.study .topic-reader,.study .topic-actions,.study .topic-reader button,.topic-worked,.study .study-sketch,.study .study-draft,.drill .topic-back,.drill .proof,.try-step,.try-links,.try-input,.try-response,.try-options button",
     )) {
       if (!el.clientWidth || el.scrollWidth <= el.clientWidth + 3) continue;
       issues.add(
@@ -207,7 +208,19 @@ async function runInPage({ items, extended }) {
         await click(options[t.q.decision]);
         check($(".warm-reason")?.dataset.okay === "true", "正解未确认");
         counts.checks++;
-      } else await click($(".study-hint summary"));
+      } else {
+        const p = t.q.firstTry;
+        check($(".try-step")?.dataset.status === "editing" && !$(".try-response"), "专题自查初始状态");
+        await click($(".try-links button"));
+        check($(".try-response") && !$(".study-outcome"), "提示未显示或结论泄露");
+        if (p.kind === "choice") await click(all(".try-options button")[p.answer]);
+        else {
+          await emit($(".try-input input"), p.answer);
+          await click($(".try-input button"));
+        }
+        check($(".try-step").dataset.status === "right" && !$(".study-outcome"), "当前条件下的专题试算");
+        await click($(".study-hint summary"));
+      }
       inspect("题设");
       for (let j = 1; j <= t.q.count; j++) {
         await click($(".next-stage"));

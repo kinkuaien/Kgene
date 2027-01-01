@@ -697,7 +697,7 @@ export const topics15: Topic[] = [
   }),
   numeric({
     key: "C15-U06/x-threshold-tail",
-    title: "分配波动与越过阈值的概率",
+    title: "有放回抽样时越过阈值的概率",
     intro:
       "用带标记的圆点表示混合群体中的一类拷贝。每条分支独立得到 n 个点，平均标记比例仍为 p，各分支实际比例却不尽相同。越阈概率要把符合条件的所有份数的概率加起来。",
     boundary:

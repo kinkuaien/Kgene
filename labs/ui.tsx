@@ -13,7 +13,14 @@ export const ink = "#242742",
   grid = "#dce0ec";
 export type Children = { children: ReactNode };
 export function MathLine({ value, small = false }: { value: string; small?: boolean }) {
-  const markup = katex.renderToString(value, {
+  // Keep an end condition together. KaTeX still owns the MathML and all
+  // fraction/script boxes. Only display equations gain soft line breaks.
+  const source = small
+    ? value
+    : value
+        .replace(/\\quad\s*(\([^()]{1,36}\))$/, "\\quad{$1}")
+        .replace(/\\q?quad(?![a-zA-Z])/g, "\\allowbreak$&");
+  const markup = katex.renderToString(source, {
     strict: false,
     throwOnError: false,
     trust: false,

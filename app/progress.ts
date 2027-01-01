@@ -1,3 +1,4 @@
+import { figureTitle } from "../labs/reading-index.ts";
 import { readStudy, studyByKey, type StudyState } from "./explorations.ts";
 import { drillKey, titleForDrill, decodeDrill, type DrillState } from "./drills.ts";
 import { termItems, validMemory, type Memory } from "./cards.ts";
@@ -91,6 +92,7 @@ export function resume(p: Progress, id: string, tab?: Tab): Target {
   return locationFor(entry?.to ?? "") ?? { id };
 }
 export function describePlace(t: Target) {
+  if (t.figure != null) return "互动图解 · " + figureTitle(t.id, t.figure);
   if (t.topic) return (t.tab === "互动演示" ? "专题演示" : "专题推演") + " · " + studyByKey.get(t.topic)!.title;
   if (t.drill) return "换数练习 · " + titleForDrill(drillKey(t));
   if (t.quiz != null) return "随堂练习 · 第 " + (t.quiz + 1) + " 题";

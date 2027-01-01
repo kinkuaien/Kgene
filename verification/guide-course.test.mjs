@@ -1,4 +1,5 @@
 import { test } from "node:test";
+import { oldWording } from "./legacy-draw.mjs";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { buildDrill, decodeDrill, legacyDrillKeys, drillStatus, newDrill } from "../app/drills.ts";
@@ -27,7 +28,7 @@ test("v0.4.0 的 304 种题型和 77,824 组随机数据保持一致", () => {
     for (let k = 0; k < 256; k++) {
       const seed = k === 0 ? 0 : k === 1 ? 0xffffffff : Math.imul(k, 0x9e3779b9) >>> 0;
       const q = buildDrill(key, seed);
-      full.update(JSON.stringify([key, seed, q]));
+      full.update(JSON.stringify([key, seed, oldWording(key, q)]));
       const { guide, ...previous } = q;
       hash.update(JSON.stringify([key, seed, previous]));
       assert.equal(guide.length, points.length, key);

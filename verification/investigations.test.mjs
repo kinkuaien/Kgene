@@ -24,7 +24,14 @@ import {
   trace,
   validSettings,
 } from "../app/explore-kit.ts";
-import { freshStudy, investigations, readStudy, studyByKey, topicsIn } from "../app/explorations.ts";
+import {
+  readingCases,
+  freshStudy,
+  investigations,
+  readStudy,
+  studyByKey,
+  topicsIn,
+} from "../app/explorations.ts";
 import { seeded } from "../labs/math.ts";
 const material = readJSON("planning/sources.json");
 const { books } = readJSON("course/readings.json");
@@ -160,6 +167,7 @@ test("专题按稳定标识归入指定小节，课程、来源和换数入口�
     assert.equal(hasDrill(id), s.kind === "numeric", id);
     if (s.kind === "numeric") {
       text(s.metric, id);
+      text(s.formula, id + " 缺少速查公式");
       assert.ok(
         choicesFor(unit).some((o) => o.key === id && o.topic && o.title === s.title),
         id,
@@ -244,4 +252,23 @@ test("损坏的专题步骤、控件和草稿不能写入学习记录", () => {
     assert.throws(() => readStudy(t.key, { ...first, ...patch }), /专题/);
   assert.throws(() => readStudy("C01-U01/x-unknown", first), /专题/);
   assert.deepEqual(readStudy(t.key, { ...first, answer: 99, steps: ["额外字段"] }), first);
+});
+
+test("图解应用题的正反例和中间步骤可由条件独立检验", () => {
+  for (const item of readingCases) {
+    const values = states(item);
+    const key = item.key;
+    const options = new Set();
+    const answers = new Map();
+    for (const x of values) {
+      const q = item.solve(x);
+      assert.equal(q.steps.length, q.stepFigures?.length, key);
+      const result = item.kind === "reason" ? q.check.options[q.check.answer] : answerLabel(q);
+      const asked = item.kind === "reason" ? q.prompt + "\n" + q.check.ask : q.prompt;
+      if (answers.has(asked)) assert.equal(result, answers.get(asked), key + " 同一题面给出不同答案");
+      answers.set(asked, result);
+      if (item.kind === "reason") options.add(q.check.answer);
+    }
+    if (item.kind === "reason") assert.equal(options.size, 2, key + " 需要能改变判断的条件");
+  }
 });

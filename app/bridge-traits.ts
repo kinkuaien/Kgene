@@ -430,7 +430,7 @@ export const traitsBridges: Bridges = {
     options: ["F₃ 幼螺自身", "产卵的 F₂ 亲本"],
     answer: 1,
     why: "母源效应使一窝的旋向取决于产卵者。各窝等大时，窝数比例才可直接换成幼螺比例。",
-    practice: "C15-U07/q2",
+    practice: "C15-U07/extension",
   },
   "C15-U08": {
     ask: "估算前端产量时，模板数应乘哪个比例？",

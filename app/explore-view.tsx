@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { MathLine } from "../labs/ui.tsx";
 import { DataFigure } from "./figure.tsx";
+import { TryStep } from "./pause-view.tsx";
 import { Calculation } from "./calculation.tsx";
 import { BookFile, ReadingNote } from "./books.tsx";
 import { readingNotes } from "./source-notes.ts";
@@ -400,10 +401,13 @@ function Worked({ item, state, save, go }: StudyProps) {
               ("check" in q ? (
                 <Judgment check={q.check} value={state.guess} onChoose={(guess) => save({ guess })} />
               ) : (
-                <details className="study-hint">
-                  <summary>先想一想</summary>
-                  <p>{q.hint}</p>
-                </details>
+                <>
+                  <TryStep key={item.key + ":" + state.example.join(",")} label="先试一步" point={q.guide[0]} />
+                  <details className="study-hint">
+                    <summary>先想一想</summary>
+                    <p>{q.hint}</p>
+                  </details>
+                </>
               ))}
             <div aria-live="polite" aria-atomic="true">
               {at > 0 && !done && (

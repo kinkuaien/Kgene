@@ -54,9 +54,47 @@ export function startGuide(points: Point[]): GuideState {
 export function usedGuide(g?: GuideState) {
   return g?.items.some((a) => a.text.trim() !== "" || a.mode !== "edit") ?? false;
 }
+// A terminating value exactly halfway between adjacent labels can make
+// toFixed round a binary approximation in the opposite direction. Show the
+// extra digit and the conventional rounding, keeping the original tolerance
+// for graded attempts and pre-existing drafts.
+export function pointRounding(p: Point) {
+  if (p.kind !== "number" || !p.digits) return;
+  const scaled = Math.abs(p.answer) * 10 ** p.digits;
+  if (Math.abs(scaled - Math.floor(scaled) - 0.5) > 8 * Number.EPSILON * scaled) return;
+  const rounded = (Math.sign(p.answer) * (Math.floor(scaled) + 1)) / 10 ** p.digits;
+  return { exact: p.answer.toFixed(p.digits + 1), decimal: rounded.toFixed(p.digits) };
+}
+export function pointReason(p: Point) {
+  const round = pointRounding(p);
+  if (!round || p.kind !== "number") return p.why;
+  const old = p.answer.toFixed(p.digits);
+  return p.why.replace("≈ " + old, "≈ " + round.decimal).replace("约为 " + old, "约为 " + round.decimal);
+}
+export function pointFormat(p: Point) {
+  if (p.kind !== "number") return "";
+  return (
+    (p.unit === "%" ? "填百分号前的数，" : "") +
+    (p.digits ? "可填分数，或保留 " + p.digits + " 位小数" : "填整数") +
+    "。"
+  );
+}
+export function roundingNote(p: Point) {
+  const round = pointRounding(p);
+  if (!round || p.kind !== "number") return "";
+  return (
+    "原值 " +
+    round.exact +
+    " 恰好在两个近似数中间。保留 " +
+    p.digits +
+    " 位小数，按四舍五入写作 " +
+    round.decimal +
+    "。核对时允许末位半个单位的误差。"
+  );
+}
 export function displayPoint(p: Point) {
   if (p.kind === "choice") return p.options[p.answer];
-  const decimal = p.answer.toFixed(p.digits);
+  const decimal = pointRounding(p)?.decimal ?? p.answer.toFixed(p.digits);
   const label = decimal + (p.unit === "%" ? "%" : p.unit ? " " + p.unit : "");
   if (!isRounded(p)) return label;
   // Prefer a short exact fraction when the decimal alone would make

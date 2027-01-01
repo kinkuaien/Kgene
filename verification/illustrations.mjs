@@ -8,6 +8,8 @@ import { getContent } from "../bin/content.mjs";
 import { backup, dismiss, importRecord } from "./learning-record.mjs";
 import { buildDrill, choicesFor, drillIds, drillKeys, workedKey } from "../app/drills.ts";
 import { conditions } from "../app/conditions.ts";
+import { pauses } from "../app/pauses.ts";
+import { replay } from "../app/replay.ts";
 import { stories } from "../app/stories.ts";
 import { bridges } from "../app/bridges.ts";
 import { comparisons } from "../labs/comparisons.ts";
@@ -23,6 +25,7 @@ const lessons = drillIds.map((id) => {
   const worked = workedKey(id);
   return {
     id,
+    pause: pauses.get(id),
     steps: unit.worked.steps,
     answer: unit.worked.answer,
     comparison: comparisons[id],
@@ -48,6 +51,9 @@ async function renderTests({ lessons, extended }) {
     trials: 0,
     examples: 0,
     frames: 0,
+    pauses: 0,
+    replays: 0,
+    matchedDraws: 0,
     inspect: 0,
     types: 0,
     links: 0,
@@ -92,7 +98,7 @@ async function renderTests({ lessons, extended }) {
     const html = $(".learning").innerText;
     if (/undefined|NaN|Infinity|这页暂时无法显示|\[object Object\]/.test(html)) issues.push([part, "文本异常"]);
     for (const el of all(
-      ".learning,.paper,.experiment,.chart,.contrast-side,.contrast-diagram,.contrast-legend,.compare-panel,.walk,.walk-guide,.walk-board,.walk-timeline,.kind-current,.kind-options,.data-figure,.strip-cells,.drill,.drill .feedback,.entry,.figure-tree,.figure-values,.figure-matrix,.warm-up,.data-figure button,.warm-option,.kind-line,.drill-result,.proof,.drill .walk-row,.guide-panel,.guide-board,.guide-response,.guide-number,.guide-options,.guide-notes,.guide-question,.guide-actions,.final-response",
+      ".learning,.paper,.experiment,.chart,.contrast-side,.contrast-diagram,.contrast-legend,.compare-panel,.walk,.walk-guide,.walk-board,.walk-timeline,.kind-current,.kind-options,.data-figure,.strip-cells,.drill,.drill .feedback,.entry,.figure-tree,.figure-values,.figure-matrix,.warm-up,.data-figure button,.warm-option,.kind-line,.drill-result,.proof,.drill .walk-row,.guide-panel,.guide-board,.guide-response,.guide-number,.guide-options,.guide-notes,.guide-question,.guide-actions,.final-response,.try-step,.try-input,.try-options button,.try-response,.replay-top,.replay-steps,.replay-info,.compare-givens,.compare-givens table",
     )) {
       if (!el.clientWidth || el.scrollWidth <= el.clientWidth + 2) continue;
       const note = [part, el.className, el.scrollWidth, el.clientWidth, el.textContent.trim().slice(0, 28)];
@@ -194,6 +200,35 @@ async function renderTests({ lessons, extended }) {
       expect(all(".walk-timeline button")[i].getAttribute("aria-current") === "step", "步数不一致");
       if (i) expect(row()?.textContent === u.steps[i - 1], "步骤不一致");
       expect(!$(".conclusion"), "提前揭晓");
+      expect(!!$(".try-step") === (i === u.pause.after), "自查步骤不符");
+      if (i === u.pause.after) {
+        const p = u.pause.point;
+        const state = () => $(".try-step").dataset.status;
+        expect(state() === "editing" && !$(".try-response"), "试推提前揭晓");
+        const answer = async (correct) => {
+          if (p.kind === "choice") return click(all(".try-options button")[correct ? p.answer : 1 - p.answer]);
+          await fill($(".try-input input"), correct ? String(p.answer) : "-100000000");
+          await click($(".try-input button"));
+        };
+        if (p.kind === "number") {
+          await fill($(".try-input input"), "1/0");
+          await click($(".try-input button"));
+          expect($(".try-step [role=alert]") && state() === "editing", "无效分数");
+        }
+        await answer(false);
+        expect(state() === "retry" && $(".try-response") && !$(".conclusion"), "自查纠错");
+        inspect();
+        await answer(true);
+        expect(state() === "right" && $(".try-response") && !$(".conclusion"), "自查正确");
+        expect(row().textContent === u.steps[i - 1], "自查改变了进度");
+        inspect();
+        await click($(".try-links button"));
+        await click($(".try-links button"));
+        expect(state() === "editing" && $(".try-response"), "自查提示");
+        await click($(".try-links button"));
+        expect(state() === "shown" && $(".try-response"), "自查解释");
+        count.pauses++;
+      }
       await trace();
       count.frames++;
     }
@@ -297,6 +332,28 @@ async function renderTests({ lessons, extended }) {
       await click(named(".drill", "查看解法"));
       expect(all(".drill .walk-row").length >= 2, "未显示计算过程");
       await trace(".proof .data-figure");
+      const tabs = all(".replay-steps button");
+      expect(
+        tabs.length === item.scenes.length && tabs.at(-1).getAttribute("aria-pressed") === "true",
+        "复算初始图",
+      );
+      for (const [i, x] of item.scenes.entries()) {
+        await click(tabs[i]);
+        expect(
+          tabs[i].getAttribute("aria-pressed") === "true" &&
+            $(".proof .data-figure figcaption").textContent === x.title,
+          "本题数据复算",
+        );
+        if (x.focus)
+          expect(
+            all(".proof .figure-values button").every(
+              (el, k) => el.dataset.mark === String(x.focus.includes(k)),
+            ),
+            "复算条件行",
+          );
+        inspect();
+      }
+      count.replays++;
       inspect();
       await click(named(".drill", "换一组数据"));
       expect(
@@ -307,6 +364,13 @@ async function renderTests({ lessons, extended }) {
         !$(".guide-panel") && !$(".guide-notes") && $(".guide-toggle").textContent === "分步练习",
         "旧步骤带到新题",
       );
+      const diff = $(".compare-givens");
+      expect(diff && !diff.open, "换题对照初始状态");
+      await click(diff.querySelector("summary"));
+      expect(diff.open && diff.querySelector("p").textContent.includes(prompt), "上一题题设");
+      expect(!$(".replay-steps") && !$(".guide-response") && !$(".drill-result"), "对照泄题");
+      inspect();
+      count.matchedDraws++;
       count.types++;
       if (extended && item.quiz != null) {
         await click(named(".drill", "回看随堂第 " + (item.quiz + 1) + " 题"));
@@ -361,8 +425,16 @@ try {
         choices: u.choices.map((item) => {
           const seed = Math.imul(width + drillKeys.indexOf(item.key), 0x9e3779b9) >>> 0;
           data.drills[item.key] = { seed, input: "", submitted: false, revealed: false, when: now };
-          const { guide, prompt } = buildDrill(item.key, seed);
-          return { ...item, prompt, guide };
+          const q = buildDrill(item.key, seed);
+          return {
+            ...item,
+            prompt: q.prompt,
+            guide: q.guide,
+            scenes: replay(q, item.key).map(({ frame }) => ({
+              title: frame.title,
+              focus: "items" in frame ? frame.focus : undefined,
+            })),
+          };
         }),
       }));
       data.updated = now;
@@ -404,6 +476,9 @@ try {
       assert.equal(output.count.conditions, 72);
       assert.equal(output.count.frames, 537);
       assert.equal(output.count.types, drillKeys.length);
+      assert.equal(output.count.pauses, lessons.length);
+      assert.equal(output.count.replays, drillKeys.length);
+      assert.equal(output.count.matchedDraws, drillKeys.length);
       assert.equal(
         output.count.guided,
         drillKeys.reduce(

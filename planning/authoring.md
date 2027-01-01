@@ -51,3 +51,13 @@ type Lesson = {
 axes 使用整数刻度 range 或选项 choose。任意合法的控件组合都应该有意义。保证数字、精度、单位、图和文字与本次数据相符。numeric 的 solve 同时供演示、例题和换数使用。题设用 variant-kit.ts 的图，复算用 frame-kit.ts 的图。guide 给出一至两处有用的中间判断，rows 指向题设图，完整解答至少三步，保留未舍入值用于判分。reason 包含随控件变化的证据、判断题、逐步解释和结论图。图形标注须适合窄屏。边界数据和同组条件下的计算由独立测试复核。
 
 每次修改条件范围、题型或来源后先运行 `npm run coverage`，阅读 [逐章核对表](coverage.md) 的差异。核对表的按章说明集中在 `bin/coverage.mjs`。运行 `npm test` 验证页码、每组条件和注册表，再执行 `npm run build`、`npm run test:explorations` 与 `npm run test:illustrations` 复测。
+
+## 知识讲解里的互动图解
+
+先选读者会犹豫的一步，例如「看的是所有种子还是平滑种子」「交换一次会改变哪两行」。保留讲解原文，图放在该段落之后。第 1 至 17 章用 `labs/read-*.ts`、`read-formula-*.ts` 和 `read-detail.ts` 里的模型，第 18 章保留 `labs/application*` 下的专图。`labs/reading-index.ts` 汇总图题和位置。键的形式为 `C02-U03/2`，末位从 0 开始标记讲解段落，直达地址写成 `#/C02-U03/1/fig2`。调整段落顺序时同步复核图、考点、页码、公式和旧定位。
+
+- 每幅图用一个具体问题作标题，用 `choose` 或 `range` 描述一至两个条件。`show` 只依赖当前条件，返回图、读数和解释。写出谁进入分母、轴的单位、零值和不可判定的情况。读者调一项后应能从图形和文字定位变化。可比较的图保持相同单位、图例与尺度。
+- 先在 `labs/read-kit.ts` 和 `app/frame-kit.ts` 找到合适的图形。新增专图时，同时处理键盘、选中状态、读屏名称、最窄屏幕和大字号。正文公式保留 KaTeX 数学语义，在等式或并列关系间留出换行点。改变一道旧练习前先核对它的种子、题图、答案和草稿。
+- 按解法选择 `app/figure-practice.ts` 中的题目。`/walk` 代表本节原例，专题键可进入推演及相应的计算练习，其余题型键仅打开练习。原例有同法变式时自动提供，避开已有链接。配题时优先选择有独立推理的同法应用，主证据不足的内容可用辨析题比较两个反例。练习按自己的题目参数和记录打开。
+- `app/pause-*.ts` 里的 `after` 是已展示的原例步骤数。只用当前可见的信息设问，`compute` 给单位和保留位数，`predict` 给两个互斥选项。自查不记录分数，计算专题复用第一道 `guide`。新换数题用独立的算式或枚举作验证，尤其检查两种算法碰巧同值、临界舍入和条件改变时的分母。
+- 改动后执行 `npm run coverage`、`npm test` 和 `npm run build`。运行 `npm run test:figures`、`npm run test:figure-links`、`npm run test:illustrations` 和 `npm run test:reading-record`。如改公式，再运行 `npm run test:sweep`。浏览器环境及旧版文件见[构建说明](../README.md)。

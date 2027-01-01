@@ -1,19 +1,23 @@
 import { TopicReading } from "./explore-view.tsx";
-import { ReadingFigure } from "../labs/application-reading.tsx";
+import { FigureInText, type FigureMemory } from "../labs/reading-figure.tsx";
+import { figureTitle, illustratedBlocks } from "../labs/reading-index.ts";
 import { TomatoCheck } from "../labs/tomato-check.tsx";
 import { DrillView } from "./drill-view.tsx";
-import { hasDrill, workedKey, drillKey, drillTarget, lastDrill, keyForVariant } from "./drills.ts";
+import { choicesFor, hasDrill, workedKey, drillKey, drillTarget, lastDrill, keyForVariant } from "./drills.ts";
 import { Walk } from "./walk.tsx";
 import { Seg } from "../labs/ui.tsx";
 import { readTarget, useReading } from "./reading.ts";
 import { accept, byKey, numberHint, sectionTarget, questionTarget, bank } from "./practice.ts";
 import { validAnswer } from "./grading.ts";
-import { useState, type ReactNode } from "react";
+import { useLayoutEffect, useState, type ReactNode } from "react";
 import {
   ArrowRight,
   Check,
   ChevronDown,
   BookOpenText,
+  ChartNoAxesCombined,
+  ChevronsDownUp,
+  ChevronsUpDown,
   List,
   CircleAlert,
   CircleCheck,
@@ -90,9 +94,21 @@ export function Article({
   openSource,
   go,
   readingAt,
-}: LearnProps & { readingAt: (t: Target) => void }) {
+  memory,
+}: LearnProps & { readingAt: (t: Target) => void; memory: FigureMemory }) {
   const a = lessonFor(unit.id);
   const paper = useReading(nav, readingAt);
+  const figures = illustratedBlocks(unit.id);
+  const [folded, fold] = useState<number[]>([]);
+  const someOpen = folded.length < figures.length;
+  function open(block: number) {
+    fold((list) => (list.includes(block) ? list.filter((i) => i !== block) : list));
+  }
+  // An explicit jump reopens only the destination. Reading positions saved
+  // from ordinary scrolling do not change nav or unfold any other diagrams.
+  useLayoutEffect(() => {
+    if (nav.figure != null) open(nav.figure);
+  }, [nav]);
   const exercises = bank.filter((item) => item.id === unit.id);
   return (
     <div className="paper" ref={paper}>
@@ -111,14 +127,36 @@ export function Article({
                 {b.title}
               </option>
             ))}
+            {figures.map((i) => (
+              <option key={"fig" + i} value={"figure-" + i}>
+                图解 · {figureTitle(unit.id, i)}
+              </option>
+            ))}
             <option value="term-0">中英术语</option>
             <option value="summary">本节要点</option>
           </select>
         </label>
+        {figures.length > 0 && (
+          <button className="text" onClick={() => go({ id: unit.id, tab: "知识讲解", figure: figures[0] })}>
+            <ChartNoAxesCombined size={16} /> 本节图解{figures.length > 1 ? " · " + figures.length : ""}
+          </button>
+        )}
         <button className="text" onClick={() => go({ id: unit.id, reading: true })}>
           <BookOpenText size={16} />
           对照课本
         </button>
+        {figures.length > 0 && (
+          <button
+            type="button"
+            className="text alt rd-all"
+            aria-expanded={someOpen}
+            aria-controls={figures.map((i) => "diagram-" + i).join(" ")}
+            onClick={() => fold(someOpen ? figures : [])}
+          >
+            {someOpen ? <ChevronsDownUp size={16} /> : <ChevronsUpDown size={16} />}
+            {someOpen ? "收起图解" : "展开图解"}
+          </button>
+        )}
       </div>
       <p className="lead">{a.intro}</p>
       {a.blocks.map((b, i) => (
@@ -129,7 +167,15 @@ export function Article({
           </div>
           <p>{b.body}</p>
           <Equation block={b} />
-          <ReadingFigure id={unit.id} block={i} />
+          <FigureInText
+            memory={memory}
+            id={unit.id}
+            block={i}
+            go={go}
+            figures={figures}
+            folded={folded.includes(i)}
+            toggle={() => (folded.includes(i) ? open(i) : fold([...folded, i]))}
+          />
           <div className="section-practice">
             {exercises
               .filter((item) => item.section === i)
@@ -189,6 +235,7 @@ export function Cases({
   }
   const practice = () => go(lastDrill(unit.id, p.drills));
   const worked = workedKey(unit.id);
+  const related = choicesFor(unit.id).filter((c) => c.key !== worked);
   return (
     <div className="paper">
       {hasDrill(unit.id) && (
@@ -221,6 +268,19 @@ export function Cases({
             save={save}
             practice={worked ? () => go(drillTarget(worked)) : practice}
           />
+          {level > d.steps.length && related.length > 0 && (
+            <details className="related-exercises">
+              <summary>
+                {worked ? "本节其他换数题" : "按题型选练习"} · {related.length}
+              </summary>
+              {related.map((c) => (
+                <button type="button" className="text" key={c.key} onClick={() => go(drillTarget(c.key))}>
+                  {c.title}
+                  <ArrowRight size={15} />
+                </button>
+              ))}
+            </details>
+          )}
         </section>
       )}
       <button className="text proceed" onClick={() => go({ id: unit.id, tab: "随堂练习" })}>

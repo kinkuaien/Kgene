@@ -4,6 +4,9 @@ import { DataFigure } from "./figure.tsx";
 import { Calculation } from "./calculation.tsx";
 import {
   displayPoint,
+  pointFormat,
+  pointReason,
+  roundingNote,
   isRounded,
   startGuide,
   stateOf,
@@ -178,12 +181,7 @@ export function GuideBoard({ points, diagram, value, persist, finish, returnLabe
                     </button>
                   )}
                 </div>
-                {!ready && (
-                  <small>
-                    {point.unit === "%" ? "填百分号前的数，" : ""}
-                    {point.digits ? "可填分数，或保留 " + point.digits + " 位小数" : "填整数"}。
-                  </small>
-                )}
+                {!ready && <small>{pointFormat(point)}</small>}
               </>
             ) : (
               <div role="group" className="guide-options" aria-label="选择本步做法">
@@ -218,7 +216,8 @@ export function GuideBoard({ points, diagram, value, persist, finish, returnLabe
                   )}
                 </strong>
                 <span>
-                  <Calculation line={point.why} />
+                  <Calculation line={pointReason(point)} />
+                  {roundingNote(point) && <small className="rounding-note">{roundingNote(point)}</small>}
                 </span>
               </div>
             ) : (

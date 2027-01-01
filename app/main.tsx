@@ -1,4 +1,13 @@
-import { Activity, Component, useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  Activity,
+  Component,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { createRoot } from "react-dom/client";
 import {
   ArrowLeft,
@@ -60,6 +69,7 @@ import {
 } from "./storage.ts";
 import { connect, type Offline } from "./offline.ts";
 import { Investigation, TopicBar } from "./explore-view.tsx";
+import type { FigureMemory } from "../labs/reading-figure.tsx";
 import { Article, Cases, Quiz, type LearnProps } from "./learn.tsx";
 import { drillKey, hasDrill, newDrill } from "./drills.ts";
 import { ReadingList } from "./books.tsx";
@@ -286,6 +296,7 @@ function App({ loaded, start, protectedFile }: { loaded: Progress; start: Target
     pos = units.indexOf(unit),
     a = lessonFor(unit.id);
   const tab = nav.tab ?? lessonTabs[0];
+  const diagramMemory = useMemo<FigureMemory>(() => new Map(), [unit.id]);
   const bookmarked = p.saved.includes(unit.id),
     done = p.done.includes(unit.id);
   const prev = units[pos - 1],
@@ -363,14 +374,19 @@ function App({ loaded, start, protectedFile }: { loaded: Progress; start: Target
     };
     m.addEventListener("change", change);
     connect(offline);
-    if (address(start) !== location.hash)
-      try {
-        history.replaceState({}, "", address(start));
-      } catch {}
-    visit(start, true);
     return () => m.removeEventListener("change", change);
   }, []);
-  useEffect(() => {
+  // Commit the first location before the page becomes interactive. A link
+  // followed during startup takes precedence over the saved reading position.
+  useLayoutEffect(() => {
+    const first = locationFor(location.hash) ?? start;
+    if (address(first) !== location.hash)
+      try {
+        history.replaceState({}, "", address(first));
+      } catch {}
+    visit(first, true);
+  }, []);
+  useLayoutEffect(() => {
     const back = () => {
       const t = locationFor(location.hash);
       if (t && location.hash !== ref.current.position) visit(t, true);
@@ -567,10 +583,14 @@ function App({ loaded, start, protectedFile }: { loaded: Progress; start: Target
               </div>
             ) : (
               tab !== "互动演示" && (
-                <div className="learning" key={address(nav)} data-path={address(nav)}>
+                <div
+                  className="learning"
+                  key={tab === "知识讲解" ? unit.id + "/1" : address(nav)}
+                  data-path={address(nav)}
+                >
                   <ErrorBoundary>
                     {tab === "知识讲解" ? (
-                      <Article {...props} readingAt={readingAt} />
+                      <Article {...props} readingAt={readingAt} memory={diagramMemory} />
                     ) : tab === "例题推演" ? (
                       <Cases
                         {...props}

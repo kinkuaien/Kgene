@@ -126,8 +126,10 @@ async function previousDrill(browser, file, version) {
       await p.locator(".drill input").fill(q.answer.toFixed(2));
       await btn(p, "核对答案").click();
       await p.locator(".drill .feedback.right").waitFor();
-      await p.locator(".proof button").last().click();
-      assert.equal(await p.locator(".proof button[aria-pressed=true]").count(), 1);
+      const proof = p.locator(".proof .data-figure");
+      await proof.locator("button").last().click();
+      assert.equal(await proof.locator("button[aria-pressed=true]").count(), 1);
+      assert.equal(await p.locator(".proof .replay-steps button[aria-pressed=true]").textContent(), "结果");
       await next(p, "C05-U04/2");
       assert.equal(await p.locator("#case-draft").inputValue(), "先合并两种双交换");
       assert.equal(await p.locator(".walk-timeline [aria-current=step]").textContent(), "1");

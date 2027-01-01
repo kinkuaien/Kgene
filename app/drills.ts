@@ -50,11 +50,7 @@ for (const source of Object.keys(variants).sort()) {
 for (const [id, { practice }] of Object.entries(bridges)) {
   if (!practice) continue;
   const list = groups.get(id)!;
-  if (typeof practice === "string") {
-    const found = list.find((c) => c.key === practice);
-    if (!found) throw Error("原例题型与本节不符 " + id + " " + practice);
-    found.worked = true;
-  } else {
+  if (typeof practice !== "string") {
     const key = id + "/example";
     generators[key] = practice.make;
     list.push({ key, title: practice.title, worked: true });
@@ -80,6 +76,13 @@ for (const topic of quantitative) {
   if (!group || generators[topic.key]) throw Error("专题题型与课程不符 " + topic.key);
   generators[topic.key] = (r) => topic.solve(draw(topic, r));
   group.push({ key: topic.key, title: topic.title, topic: true });
+}
+// Resolve links once the extension and numeric topic choices exist too.
+for (const [id, { practice }] of Object.entries(bridges)) {
+  if (typeof practice !== "string") continue;
+  const found = groups.get(id)?.find((c) => c.key === practice);
+  if (!found) throw Error("原例题型与本节不符 " + id + " " + practice);
+  found.worked = true;
 }
 export const drillIds = Array.from(groups.keys()).sort();
 export const drillKeys = Object.keys(generators).sort();
@@ -160,15 +163,41 @@ export function drillTip(q: Drill, input: string) {
     return "结果已经很接近。试着保留中间计算的精度，最后一步再按题意舍入。";
   return "";
 }
+// A special draw can make every listed shortcut land on the correct result
+// (or inside the same tolerance). Keep it teachable, then vary the numbers.
+export function allPitfallsMatch(q: Drill) {
+  return !!q.pitfalls?.length && q.pitfalls.every(([x]) => checkDrill(q, String(x)));
+}
+// This particular classroom approximation is introduced for a population
+// fraction of 0.1%–1%. Retain the old generator to reopen saved problems.
+export function applicableDraw(id: string, q: Drill) {
+  if (id !== keyForVariant("C14-U05", 0)) return true;
+  const population = q.guide?.[0];
+  return population?.kind === "number" && population.answer >= 0.001 && population.answer <= 0.01;
+}
 export function newDrill(id: string, when: number, old?: DrillState, random = Math.random): DrillState {
   if (!hasDrill(id)) throw Error("本节暂时没有换数练习。");
   const last = old && buildDrill(id, old.seed);
   let seed = Math.floor(random() * 4294967296) >>> 0;
   // A different seed can yield the very same exercise. Compare the rendered
   // data and avoid repeated prompts even with a deterministic random source.
-  if (last) {
-    for (let i = 0; i < 48 && buildDrill(id, seed).prompt === last.prompt; i++)
-      seed = (seed + 0x9e3779b9) >>> 0;
+  if (last || id === keyForVariant("C14-U05", 0)) {
+    const separate = last && allPitfallsMatch(last);
+    let fallback: number | undefined;
+    for (let i = 0; ; i++) {
+      const next = buildDrill(id, seed);
+      if (next.prompt !== last?.prompt && applicableDraw(id, next)) {
+        if (!separate || !allPitfallsMatch(next)) break;
+        fallback ??= seed;
+      }
+      // A fixed set of known-good seeds also covers a degenerate RNG.
+      if (i >= 64) {
+        if (fallback == null) throw Error("题型没有另一组有效条件");
+        seed = fallback;
+        break;
+      }
+      seed = i < 48 ? (seed + 0x9e3779b9) >>> 0 : i - 48;
+    }
   }
   return { seed, input: "", submitted: false, revealed: false, when };
 }

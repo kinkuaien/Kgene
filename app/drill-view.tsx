@@ -1,4 +1,6 @@
-import { StudySketch } from "./sketch-view.tsx";
+import { drawInsight } from "./replay.ts";
+import { CompareGivens, CompareIntervals, Replay } from "./replay-view.tsx";
+import type { Drill } from "./drill-types.ts";
 import { studyTarget } from "./explorations.ts";
 import { Calculation } from "./calculation.tsx";
 import { GuideBoard } from "./guide-view.tsx";
@@ -8,6 +10,7 @@ import { ArrowRight, Check, ChevronDown, HelpCircle, RefreshCcw, RotateCcw } fro
 import { DataFigure } from "./figure.tsx";
 import {
   answerLabel,
+  applicableDraw,
   drillTip,
   drillTarget,
   choicesFor,
@@ -45,11 +48,13 @@ export function DrillView({
   const [replace, ask] = useState(false);
   const [choosing, expand] = useState(false);
   const [clues, step] = useState(0);
+  const [last, remember] = useState<Pick<Drill, "prompt" | "figure"> & { key: string; next: number }>();
   const entry = useRef<HTMLDivElement>(null);
   if (!state) return <p role="status">正在准备题目…</p>;
   const q = buildDrill(id, state.seed);
   const correct = state.submitted && checkDrill(q, state.input);
   const solution = state.revealed || correct;
+  const insight = solution ? drawInsight(id, q) : undefined;
   const tip = state.submitted ? drillTip(q, state.input) : "";
   function save(change: Partial<DrillState>) {
     const latest = { ...state, ...change, when: Math.max(p.updated + 1, Date.now()) };
@@ -65,7 +70,9 @@ export function DrillView({
       ask(true);
       return;
     }
-    save({ ...newDrill(id, Date.now(), state), guide: undefined });
+    const next = newDrill(id, Date.now(), state);
+    remember(solution ? { key: id, next: next.seed, prompt: q.prompt, figure: q.figure } : undefined);
+    save({ ...next, guide: undefined });
     show(false);
     step(0);
     requestAnimationFrame(() => {
@@ -150,6 +157,19 @@ export function DrillView({
       )}
       <div className="drill-problem" ref={entry}>
         <p className="problem-prompt">{q.prompt}</p>
+        {!applicableDraw(id, q) && (
+          <p className="drill-boundary">
+            <strong>旧题的近似条件</strong>本组频率低于课堂约定的 0.1% 至
+            1%。这里保留旧题的假设，只练平方根换算。换一题后，频率会落在课堂范围内。
+          </p>
+        )}
+        {last && last.key === id && last.next === state.seed && (
+          <CompareGivens key={state.seed} last={last} q={q} />
+        )}
+        {id === "C16-U05" && (
+          <small className="piece-note">图中只截取了同源框的一部分，不能由片段长度推出完整同源框的长度。</small>
+        )}
+        <CompareIntervals id={id} q={q} key={id + ":" + state.seed} />
         {q.guide?.length ? (
           <GuideBoard
             key={state.seed}
@@ -285,13 +305,9 @@ export function DrillView({
                   </p>
                 </div>
               ))}
+              {insight && <p className="draw-insight">{insight}</p>}
             </div>
-            {q.proof && (
-              <div className="proof" role="group" aria-label="按本题数据复算">
-                {q.sketch && <StudySketch data={q.sketch} />}
-                <DataFigure frame={q.proof} key={state.seed} id={id === "C01-U01" ? id : undefined} />
-              </div>
-            )}
+            {q.proof && <Replay q={q} key={state.seed} id={id} />}
           </div>
           <div className="walk-actions">
             <button className="primary" onClick={fresh}>

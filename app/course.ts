@@ -1,3 +1,4 @@
+import { figureTitle, inlineModels } from "../labs/reading-index.ts";
 import { topicsIn, studyByKey, studyTarget } from "./explorations.ts";
 import { hasDrill, choicesFor, drillTarget } from "./drills.ts";
 import rawReadings from "../course/readings.json";
@@ -128,6 +129,7 @@ export type Target = {
   drill?: boolean;
   variation?: number | string;
   topic?: string;
+  figure?: number;
   block?: number;
   term?: number;
   summary?: boolean;
@@ -155,6 +157,10 @@ export function locationFor(h: string): Target | null {
   }
   if (tab === "知识讲解" && key) {
     if (key === "summary") t.summary = true;
+    if (/^fig\d+$/.test(key) && variant == null) {
+      const n = Number(key.slice(3));
+      if (u.blocks[n] && figureTitle(id, n)) t.figure = n;
+    }
     if (/^term[0-9]+$/.test(key) && u.terms[Number(key.slice(4))]) t.term = Number(key.slice(4));
   }
   if (key !== undefined && /^\d+$/.test(key)) {
@@ -180,7 +186,9 @@ export function address(t: Target) {
             ? "summary"
             : t.term != null
               ? "term" + t.term
-              : t.block
+              : t.figure != null
+                ? "fig" + t.figure
+                : t.block
           : undefined;
   return "#/" + t.id + "/" + lessonTabs.indexOf(t.tab ?? lessonTabs[0]) + (key == null ? "" : "/" + key);
 }
@@ -275,6 +283,22 @@ function makeIndex() {
         b.body + " " + (b.symbols ?? "") + " " + (b.formula ?? []).join(" "),
       ),
     );
+    u.blocks.forEach((b, figure) => {
+      const title = figureTitle(id, figure);
+      if (!title) return;
+      const controls =
+        inlineModels
+          .get(id + "/" + figure)
+          ?.axes.flatMap((a) => ("labels" in a ? [a.label, ...a.labels] : [a.label])) ?? [];
+      put(
+        title,
+        name + " · " + b.title,
+        { id, tab: "知识讲解", figure },
+        "图解",
+        ["知识讲解 互动图解 插图", name, b.title, ...controls].join(" "),
+        7,
+      );
+    });
     put(
       "例 " + numOf(id) + "　" + u.title,
       u.worked.question,
@@ -386,7 +410,15 @@ function makeIndex() {
   }
   return rows;
 }
-export const searchModes = ["全部", "公式速查", "找练习", "换数练习", "专题探究", "查课本"] as const;
+export const searchModes = [
+  "全部",
+  "互动图解",
+  "公式速查",
+  "找练习",
+  "换数练习",
+  "专题探究",
+  "查课本",
+] as const;
 export type SearchMode = (typeof searchModes)[number];
 export function search(q: string, mode: SearchMode = "全部", chapter = ""): Hit[] {
   const t = norm(q);
@@ -411,6 +443,7 @@ export function search(q: string, mode: SearchMode = "全部", chapter = ""): Hi
       !(target.topic && studyByKey.get(target.topic)?.formula)
     )
       continue;
+    if (mode === "互动图解" && r.type !== "图解") continue;
     if (mode === "专题探究" && r.type !== "探究") continue;
     if (mode === "找练习" && r.type !== "练习") continue;
     if (mode === "换数练习" && r.type !== "变式") continue;
@@ -418,6 +451,12 @@ export function search(q: string, mode: SearchMode = "全部", chapter = ""): Hi
     // A blank query browses the chosen collection in chapter and lesson order.
     if (!t) {
       results.push({ ...r, score: 1 });
+      continue;
+    }
+    // For an exact lesson number, keep the reading order of that lesson's
+    // formulas. Keyword matches elsewhere still use relevance ranking.
+    if (mode === "公式速查" && t === numOf(target.id)) {
+      results.push({ ...r, score: 200 });
       continue;
     }
     let level = 0;

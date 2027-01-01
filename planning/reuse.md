@@ -75,3 +75,13 @@ GitHub 上检索过 [Caliche Cards](https://github.com/CalicheOrozco/caliche-car
 - [epilab](https://github.com/jdc724/epilab) 有统计教学界面，程序使用 MIT 许可，内容另有条款。检索时未见正式发行或开放的问题与合并请求。现有专题组件支持把同一四格表带到推演、换数和读档，采用它并补上根据入组方式切换分母的交互。
 
 新增模型使用现有 React、TypeScript 与 KaTeX，不增加付费服务、网络请求或运行依赖。用 `npm run test:chapter18` 复测五节，全部条件组合和数值边界由 `npm test` 检查。
+
+## K06 正文图解、推演与练习
+
+2027 年 1 月 1 日以中英文检索 GitHub 的遗传学互动教材、孟德尔棋盘格和群体遗传模拟，对照各仓库说明、技术栈、许可与发布情况。以下项目仅作设计比较，未运行或引入其代码、图片或数据。
+
+- [Genetics](https://github.com/dmccreary/genetics) 用 MkDocs 等工具组织教材，MicroSims 适合按小问题拆分内容。README 标明 CC BY-NC-SA 4.0。它的文档结构与本项目的单文件、进度和打包方式不同。
+- [Genetics Observatory](https://github.com/Meiosis7/genetics-observatory) 采用 TypeScript 和 Vite，[孟德尔实验](https://github.com/wjim116/mendel-experiment) 采用 JavaScript，均标注 MIT。此处还需要跨章节的课件索引、同一组数的分步判分和旧题种子兼容。
+- [Population Genetics Simulations](https://github.com/Huarui-zhou/population-genetics-simulations) 为 Python 项目。检索时未确认可再分发许可，公开单文件也不依赖 Python。
+
+选择沿用 [Kstat](https://github.com/kinkuaien/Kstat) 的观察、推演、练习顺序和本项目第 18 章的段内图解。复用本地的条件控件、题图、KaTeX、判分和恢复机制。补充按讲解段落寻址的图表、题目关系和临时对照。验证使用本项目的 React、Playwright、WebKit 及本机打包工具，无新增运行依赖、外部请求或进度迁移服务。

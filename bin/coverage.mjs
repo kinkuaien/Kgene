@@ -6,7 +6,10 @@ import { pid, uid } from "./map.mjs";
 import { investigations, topicsIn, quantitative } from "../app/explorations.ts";
 import { axisCount, defaults } from "../app/explore-kit.ts";
 import { annotations, readingNotes } from "../app/source-notes.ts";
-import { buildDrill, drillKeys, legacyDrillKeys } from "../app/drills.ts";
+import { practiceAfterFigure, practiceByFigure } from "../app/figure-practice.ts";
+import { pauses } from "../app/pauses.ts";
+import { illustratedBlocks, figureTitle, inlineModels, inlineTitles } from "../labs/reading-index.ts";
+import { buildDrill, choicesFor, drillKeys, legacyDrillKeys } from "../app/drills.ts";
 
 // The chapter focus is editorial. Counts, question names, reader locations and
 // lookup keys below always come from the same registry as the offline book.
@@ -65,6 +68,8 @@ export function report() {
   const totals = [];
   let onlyBooks = 0,
     extraGuides = 0,
+    shownFormulas = 0,
+    nextSteps = 0,
     sourceSteps = 0,
     extraSteps = 0;
   for (const [i, chapter] of sources.entries()) {
@@ -78,12 +83,42 @@ export function report() {
     const base = countBy(legacyDrillKeys, id + "-");
     const slides = new Set();
     const direct = new Set();
+    const drawings = countBy([...inlineTitles.keys()], id + "-");
+    const middle = countBy([...pauses.keys()], id + "-");
     content.push(
       '<a id="' + id + '"></a>',
       "",
       "## " + label,
       "",
       focus[id],
+      "",
+      row(["小节", "知识讲解中的互动图解与课件页", "原例自查", "换数题型"]),
+      row(["---", "---", "---", "---:"]),
+    );
+    for (const [j, u] of lessons.entries()) {
+      const key = uid(id, j);
+      const slots = illustratedBlocks(key);
+      const pause = pauses.get(key);
+      assert.ok(pause && slots.length, key);
+      const entries = slots.map((n) => {
+        if (id !== "C18" && u.blocks[n].formula?.length) shownFormulas++;
+        const links = practiceAfterFigure(key, n);
+        const count = sum(links, (x) => Number(!!x.example) + Number(!!x.practice));
+        nextSteps += count;
+        return (
+          figureTitle(key, n) + "（课 " + u.blocks[n].pages.join("、") + (count ? " · 练 " + count : "") + "）"
+        );
+      });
+      content.push(
+        row([
+          i + 1 + "." + (j + 1) + " " + u.title,
+          entries.join("<br>"),
+          "读完第 " + pause.after + " 步，" + pause.point.ask,
+          choicesFor(key).length,
+        ]),
+      );
+    }
+    content.push(
       "",
       row(["小节", "专题探究", "类型", "推演步数", "对照页"]),
       row(["---", "---", "---", "---:", "---"]),
@@ -131,6 +166,8 @@ export function report() {
       variants.length,
       sum(variants, guideSteps),
       union,
+      drawings.length,
+      middle.length,
     ];
     figures.forEach((v, j) => (totals[j] = (totals[j] ?? 0) + v));
     assert.equal(base.length + numeric.length, variants.length);
@@ -155,6 +192,9 @@ export function report() {
   assert.equal(totals[2], investigations.length);
   assert.equal(totals[3], quantitative.length);
   assert.equal(totals[6], drillKeys.length);
+  assert.equal(totals[9], inlineTitles.size);
+  assert.equal(totals[10], pauses.size);
+  assert.equal(totals[10], totals[1]);
   assert.equal(totals[7], extraGuides + sum(legacyDrillKeys, guideSteps));
   assert.ok(lengths.every((n) => n === 1 || n === 2));
   const conditions = sum(investigations, (t) => t.axes.reduce((n, a) => n * axisCount(a), 1));
@@ -172,6 +212,26 @@ export function report() {
       " 页，再对照《遗传学》第 4 版、Principles of Genetics 第 7 版和《现代遗传学学习引导》的相关章节、例题和章末题。三种书合计 1,464 个 PDF 页，重复文件只计一次。扫描件用文字识别辅助定位，关键表格和疑点回看原页。英文第 6 版文件只有网页占位内容，未用于本表。",
     "",
     "前 17 章初查时记下 196 条候选缺口。第 18 章按后续新增的 38 页课件与课本相关节次另行核对。复查时合并同法题、保留已有入口，另把可独立推演的正向与逆向问题拆开，并补入跨章问题。此表列出已落实的专题及其依据，不按原书题号逐题抄录。历史导入、重复算式和无法还原的数据留作阅读，实验操作与个人诊断不作练习。",
+    "",
+    "在「知识讲解」点「本节图解」，也可在课程搜索里选择「互动图解」。前 17 章共 " +
+      inlineModels.size +
+      " 幅，控件可组成 " +
+      number(sum([...inlineModels.values()], (s) => s.axes.reduce((n, a) => n * axisCount(a), 1))) +
+      " 组条件。加上第 18 章的专图，全书有 " +
+      inlineTitles.size +
+      " 幅。前 17 章的 " +
+      shownFormulas +
+      " 组正文公式都配有图解。全书有 " +
+      Object.keys(practiceByFigure).length +
+      " 幅可点「接着练」，共 " +
+      nextSteps +
+      " 条跳转路径。图题后的「练」表示该图能打开的推演和换数入口数，同一道题可从多幅图进入。",
+    "",
+    "每节原例都有一道可跳过的自查题，共 " +
+      [...pauses.values()].filter((x) => x.point.kind === "number").length +
+      " 处试算、" +
+      [...pauses.values()].filter((x) => x.point.kind === "choice").length +
+      " 处判断。换数题型数按小节去重统计。",
     "",
     "全书 " +
       totals[1] +
@@ -205,7 +265,20 @@ export function report() {
     "",
     "「常规换数」包括随堂、原例和进阶练习等入口。「探究换数」是专题中可计算的部分。「换数合计」为两者之和。「关联页」按章合并讲解和探究引用的课件页，去掉重复项。",
     "",
-    row(["章", "课件页", "小节", "专题", "探究换数", "探究辨析", "常规换数", "换数合计", "检查点", "关联页"]),
+    row([
+      "章",
+      "课件页",
+      "小节",
+      "专题",
+      "探究换数",
+      "探究辨析",
+      "常规换数",
+      "换数合计",
+      "检查点",
+      "关联页",
+      "图解",
+      "原例自查",
+    ]),
     row(["---", ...totals.map(() => "---:")]),
     ...rows,
     row(["合计", ...totals.map(number)]),

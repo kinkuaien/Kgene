@@ -777,7 +777,7 @@ export const topics17: Topic[] = [
     key: "C17-U05/x-weighted-generations",
     title: "从平均贡献分推到下一代合子",
     intro:
-      "同一基因型在群体中有多常见，和每个个体对下一代的平均贡献，是两件事。先把平均贡献分除以最高分，得到相对适合度。用 1 减相对适合度得到选择系数。再按各型频率加权，才能算出下一代拷贝库中 a 的份额。",
+      "同一基因型在群体中有多常见，和每个个体对下一代的平均贡献，是两件事。先把平均贡献分除以最高分，得到相对适合度。用 1 减相对适合度得到选择系数。三种基因型的频率分别乘相对适合度，求和得到第 i 代的平均适合度。用它作分母，算出下一代拷贝库中 a 的份额。",
     boundary:
       "这是无限大群体的纸笔模型。每一轮从随机结合的合子开始，按固定分值加权后再随机结合。即使 aa 本轮贡献为零，Aa 中的 a 仍可进入下一轮，形成新的 aa。",
     task: "选 aa 低分并把分值调到零，逐代查看 a 和 aa。再把低分组改为带 A 的个体，观察零分的后果有何不同。",
@@ -790,7 +790,7 @@ export const topics17: Topic[] = [
     ],
     metric: "目标代中 aa 合子占比",
     formula:
-      "q_{i+1}=\\frac{p_i q_i w_{Aa}+q_i^2 w_{aa}}{p_i^2 w_{AA}+2p_i q_i w_{Aa}+q_i^2 w_{aa}},\\qquad f_{aa,i+1}=q_{i+1}^2",
+      "\\bar w_i=p_i^2 w_{AA}+2p_i q_i w_{Aa}+q_i^2 w_{aa},\\quad q_{i+1}=\\frac{p_i q_i w_{Aa}+q_i^2 w_{aa}}{\\bar w_i},\\quad f_{aa,i+1}=q_{i+1}^2",
     solve: ([t, Q, mode, low]) => {
       const names = ["AA", "Aa", "aa"],
         scores = [

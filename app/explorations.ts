@@ -1,3 +1,15 @@
+import { inheritCases } from "./explore-reading-inherit.ts";
+import { chromCases } from "./explore-reading-chrom.ts";
+import { evidenceCases } from "./explore-reading-evidence.ts";
+import { traitsCases } from "./explore-reading-traits.ts";
+import { genomeCases } from "./explore-reading-genome.ts";
+import { evolutionCases } from "./explore-reading-evolution.ts";
+import { inheritReview } from "./explore-review-inherit.ts";
+import { chromReview } from "./explore-review-chrom.ts";
+import { evidenceReview } from "./explore-review-evidence.ts";
+import { genomeReview } from "./explore-review-genome.ts";
+import { traitsReview } from "./explore-review-traits.ts";
+import { evolutionReview } from "./explore-review-evolution.ts";
 import { topics01 } from "./explore-01.ts";
 import { topics02 } from "./explore-02.ts";
 import { topics03 } from "./explore-03.ts";
@@ -24,6 +36,24 @@ import { calculationTopics } from "./explore-calculations.ts";
 import { coreTopics } from "./explore-core.ts";
 import { defaults, validSettings, type Topic, type NumericTopic } from "./explore-kit.ts";
 import type { Target } from "./course.ts";
+
+export const readingCases: Topic[] = [
+  ...inheritCases,
+  ...chromCases,
+  ...evidenceCases,
+  ...traitsCases,
+  ...genomeCases,
+  ...evolutionCases,
+];
+export const reviewTopics: Topic[] = [
+  ...inheritReview,
+  ...chromReview,
+  ...evidenceReview,
+  ...genomeReview,
+  ...traitsReview,
+  ...evolutionReview,
+  ...readingCases,
+];
 
 // Group by stable lesson and topic keys. The position in a list is never
 // stored in a backup or used as a random seed.
@@ -52,6 +82,7 @@ export const investigations: Topic[] = [
   ...evidence18,
   ...stats18,
   ...topics18,
+  ...reviewTopics,
 ].sort((a, b) => a.key.slice(0, 7).localeCompare(b.key.slice(0, 7)));
 export const studyByKey = new Map<string, Topic>();
 const sections = new Map<string, Topic[]>();

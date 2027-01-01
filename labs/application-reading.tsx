@@ -1,3 +1,4 @@
+import { applicationTitles } from "./reading-index.ts";
 import { useState, type ReactNode } from "react";
 import { ArrowRight, ArrowDown } from "lucide-react";
 import { Seg, green, violet } from "./ui.tsx";
@@ -18,7 +19,7 @@ function QuestionFlow() {
   const a = chemical ? "一过性的叶色差异" : "家系中传递的叶色差异";
   const b = chemical ? "与小分子相互作用的产物" : "与叶色有关的基因";
   return (
-    <Figure title="翻转提问方向">
+    <Figure title={applicationTitles["C18-U01/4"]}>
       <div className="kg18-toggles">
         <Seg
           label="证据来源"
@@ -71,7 +72,7 @@ function ScoreSheet() {
   const heads = ["参照", "甲", "乙", "丙"];
   const values = scores[version];
   return (
-    <Figure title="同一个基因的不同版本，记录会一样吗？">
+    <Figure title={applicationTitles["C18-U02/4"]}>
       <Seg
         label="选择要与参照比较的版本"
         showLabel
@@ -131,7 +132,7 @@ function Transmission() {
     </div>
   );
   return (
-    <Figure title="这一条传递算进分母吗？">
+    <Figure title={applicationTitles["C18-U03/2"]}>
       <Seg
         label="亲本的两条同源染色体"
         showLabel
@@ -182,7 +183,7 @@ function Timeline() {
     ["既往资料", "现在分组", "未来结局"],
   ][design];
   return (
-    <Figure title="第 26 页的三条时间线">
+    <Figure title={applicationTitles["C18-U04/1"]}>
       <Seg
         label="按图中符号切换"
         values={[0, 1, 2]}
@@ -247,7 +248,7 @@ function Splicing() {
     </div>
   );
   return (
-    <Figure title="同一段 DNA，可以读到哪两种转录本？">
+    <Figure title={applicationTitles["C18-U05/3"]}>
       <Seg
         label="切换虚构的计数表"
         showLabel

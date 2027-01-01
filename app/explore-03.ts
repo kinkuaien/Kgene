@@ -345,7 +345,7 @@ export const topics03: Topic[] = [
     key: "C03-U03/x-blank-origin",
     title: "同样是空白，哪些卡其实带有标志版本",
     intro:
-      "有前体时，P 和 Q 能分别显示标志，i 不显示。缺前体时，即使带有 P 或 Q，卡面也会空白。把两个位点交叉列成四格，看两种空白原因在哪里重合。式中 B 指空白，M 指带 P 或 Q。",
+      "有前体时，P 和 Q 能分别显示标志，i 不显示。缺前体时，即使带有 P 或 Q，卡面也会空白。把两个位点交叉列成四格，看两种空白原因在哪里重合。式中 B 指空白，M 指带 P 或 Q。H_ 表示有前体，hh 表示缺前体，ii 表示不带标志版本。",
     boundary:
       "虚构的单一观察渠道。H 只决定前体是否存在，两个位点独立，版本能显示时一定能读到。这里只能利用题设规则解释空白，不能将一个渠道的结果外推到其他渠道。",
     task: "先看 P/i × Q/i 和 Hh × Hh。依次查看空白卡中缺前体的格数和带标志版本的格数，两次为什么相差一格？",
@@ -356,7 +356,7 @@ export const topics03: Topic[] = [
       choose("前体位点", ["Hh × Hh", "Hh × hh", "HH × hh"], 0),
       choose("空白中追查", ["缺前体", "带 P 或 Q"], 1),
     ],
-    formula: String.raw`\begin{aligned} P(B)&=P(hh)+P(H\_)\,P(ii)\\P(hh\mid B)&=\frac{P(hh)}{P(B)}\\P(M\mid B)&=\frac{P(hh)P(M)}{P(B)}\end{aligned}`,
+    formula: String.raw`P(B)=P(hh)+P(H\_)\,P(ii),\quad P(hh\mid B)=\frac{P(hh)}{P(B)},\quad P(M\mid B)=\frac{P(hh)P(M)}{P(B)}`,
     solve: ([marker, gate, query]) => {
       const markPair = marker ? "P/i × i/i" : "P/i × Q/i",
         hPair = ["Hh × Hh", "Hh × hh", "HH × hh"][gate];

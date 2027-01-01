@@ -233,7 +233,13 @@ function Forks({ frame: f }: { frame: Branch }) {
   );
 }
 
-function Values({ frame: f, id, step, guided }: Where & { frame: Chart; guided: boolean }) {
+function Values({
+  frame: f,
+  id,
+  step,
+  guided,
+  barFloor = 0,
+}: Where & { frame: Chart; guided: boolean; barFloor?: number }) {
   const [selected, change] = useState(-1);
   const toggle = (i: number) => change(i === selected ? -1 : i);
   const { items, kind, unit } = f;
@@ -243,7 +249,7 @@ function Values({ frame: f, id, step, guided }: Where & { frame: Chart; guided: 
   const drawn = parts || bars;
   const values = drawn ? items.map((item) => Number(item[1])) : [];
   const sum = values.reduce((n, x) => n + x, 0),
-    max = Math.max(...values, 1e-20);
+    max = Math.max(...values, barFloor, 1e-20);
   const beads =
     parts &&
     sum >= 2 &&
@@ -324,8 +330,10 @@ export function DataFigure({
   id,
   step = 0,
   control,
+  barFloor,
 }: {
   frame: Frame;
+  barFloor?: number;
   id?: string;
   step?: number;
   control?: ReactNode;
@@ -343,7 +351,7 @@ export function DataFigure({
       ) : frame.kind === "tree" ? (
         <Forks frame={frame} />
       ) : (
-        <Values frame={frame} id={id} step={step} guided={!!control} />
+        <Values frame={frame} id={id} step={step} guided={!!control} barFloor={barFloor} />
       )}
     </figure>
   );

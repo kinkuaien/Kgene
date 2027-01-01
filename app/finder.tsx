@@ -1,3 +1,4 @@
+import { figureTitle } from "../labs/reading-index.ts";
 import { studyByKey, studyTarget } from "./explorations.ts";
 import { drillTarget } from "./drills.ts";
 import { bank, questionTarget } from "./practice.ts";
@@ -93,6 +94,11 @@ const FormulaResult = memo(function FormulaResult({ hit, go }: { hit: Hit } & Go
         <button className="text" onClick={() => go(hit.target)}>
           查看讲解 <ArrowRight size={15} />
         </button>
+        {block != null && figureTitle(id, block) && (
+          <button className="text" onClick={() => go({ id, tab: "知识讲解", figure: block })}>
+            看图解 <ArrowRight size={15} />
+          </button>
+        )}
         <button className="text" onClick={() => go({ id, tab: "例题推演" })}>
           看本节例题 <ArrowRight size={15} />
         </button>
@@ -153,7 +159,9 @@ export function Finder({
           ? " 道练习"
           : mode === "查课本"
             ? " 节课本索引"
-            : " 条内容";
+            : mode === "互动图解"
+              ? " 幅互动图解"
+              : " 条内容";
   return (
     <Dialog title="搜索课程" dismiss={close} style="searcher">
       <div className="searchbox">
@@ -174,7 +182,9 @@ export function Finder({
                     ? "输入小节号、关键词或中文 PDF 164"
                     : mode === "专题探究"
                       ? "搜专题、小节号或知识点"
-                      : "搜索中英文术语、例题、练习或页码"
+                      : mode === "互动图解"
+                        ? "搜图名、图中条件或小节号"
+                        : "搜索中英文术语、例题、练习或页码"
           }
           value={q}
           onChange={(e) => {

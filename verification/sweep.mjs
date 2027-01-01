@@ -183,6 +183,13 @@ async function chapter({ lessons, id, extended, geometry, anchors }) {
     if ($$(".section .line-title").length !== u.blocks.length) note("讲解段数");
     for (const btn of $$(".step-tools button")) if (btn.textContent === "全部展开") await click(btn);
     if ($$(".eq-row .katex").length !== u.blocks.flatMap((b) => b.formula ?? []).length) note("未呈现全部公式");
+    // A scrolling formula can be clipped even when the entire page fits.
+    await document.fonts.ready;
+    for (const node of $$(".paper .formula:not(.inline)")) {
+      if (node.scrollWidth > node.clientWidth + 2)
+        note("算式需横向滚动 " + node.querySelector("annotation")?.textContent);
+      if (!node.querySelector("math")) note("缺少可读算式");
+    }
     check();
     context = "例题推演";
     await click($$(".lesson-tabs button")[2]);

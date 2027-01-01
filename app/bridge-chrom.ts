@@ -392,7 +392,7 @@ export const chromBridges: Bridges = {
     options: ["b v +", "b + +"],
     answer: 1,
     why: "互补行在三个座位都取另一种版本。配对时按原表列序逐位核对，图序还要另行推断。",
-    practice: "C05-U07/q1",
+    practice: "C05-U07/x-maize-map",
   },
   "C06-U01": {
     ask: "判断乙是否保留近端应看哪个信号？",

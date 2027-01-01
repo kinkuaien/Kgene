@@ -25,7 +25,6 @@ interface Base {
   formula?: string;
 }
 export type Calculation = Drill & {
-  stepFigures?: Frame[];
   guide: Point[];
   proof: Frame;
   pitfalls: [number, string][];
@@ -63,10 +62,10 @@ export const axisValue = (a: Axis, i: number) => ("labels" in a ? i : a.min + i 
 export const axisIndex = (a: Axis, v: number) => ("labels" in a ? v : (v - a.min) / a.step);
 export const axisLabel = (a: Axis, v: number) =>
   "labels" in a ? a.labels[v] : v + (a.unit === "%" ? "%" : a.unit ? " " + a.unit : "");
-export const defaults = (s: Topic) => s.axes.map((a) => a.start);
+export const defaults = (s: { axes: Axis[] }) => s.axes.map((a) => a.start);
 export const draw = (s: Topic, random: () => number) =>
   s.axes.map((a) => axisValue(a, Math.floor(random() * axisCount(a))));
-export const validSettings = (s: Topic, x: unknown): x is number[] =>
+export const validSettings = (s: { axes: Axis[] }, x: unknown): x is number[] =>
   Array.isArray(x) &&
   x.length === s.axes.length &&
   s.axes.every(

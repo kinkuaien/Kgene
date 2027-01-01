@@ -2,6 +2,8 @@ import { useRef, useState } from "react";
 import { Check, X, ArrowRight, ArrowLeft, CircleCheck, RotateCcw } from "lucide-react";
 import type { Unit } from "./course.ts";
 import { DataFigure } from "./figure.tsx";
+import { pauses } from "./pauses.ts";
+import { TryStep } from "./pause-view.tsx";
 import { stories } from "./stories.ts";
 import { conditions, type Checkpoint } from "./conditions.ts";
 import { bridges } from "./bridges.ts";
@@ -81,6 +83,7 @@ export function Walk({
   const done = level >= end;
   const current = Math.min(level, count);
   const frame = stories[unit.id][current];
+  const pause = pauses.get(unit.id);
   const [confirm, ask] = useState(false);
   const rail = useRef<HTMLDivElement>(null);
   const draftArea = useRef<HTMLTextAreaElement>(null);
@@ -140,6 +143,7 @@ export function Walk({
               </div>
             )}
           </div>
+          {pause && level === pause.after && <TryStep point={pause.point} key={unit.id} />}
           <div className="walk-actions">
             {level > 0 && (
               <button className="walk-back secondary" aria-label="上一步" onClick={() => turn(level - 1)}>
