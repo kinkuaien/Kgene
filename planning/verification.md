@@ -28,6 +28,17 @@
 - 两版 IPA 未签名。macOS WKWebView 读取安装包内网页，核对两种窗口尺寸、重启、原页、固定棋盘格、原例试算和新测交题。此前 iPad 模拟器两次安装超时见 [F-005](../CONTRIBUTING.md)。本轮未验证设备安装、UIKit、系统文件选择器和 PDFKit。
 - 初次运行中的导航中断与超时分别见 [F-022 和 F-023](../CONTRIBUTING.md)。重新运行了受影响的专题检索、单文件旧版合并与原生网页检查。使用同一组断言，未删除失败用例。
 
+### 正式版复核
+
+从 [dab336c](https://github.com/kinkuaien/Kgene/commit/dab336cd22f2c74bb27a9ed55ab41b81f1f64355) 的 359 个公开文件离线安装依赖。依次执行 `npm test`、`npm run build:ipad:light`、`npm run archive`、`npm run test:release -- --public --rebuild`、`npm run test:browser -- --light` 和 `npm run test:reading-record`。核对构建清单和单文件 HTML，两处生成的内容逐字节一致。再检查将要发布的 IPA 内页。对源码、提交、发行说明、附件、包内文件和元数据做本地隐私检查。
+
+核对 [Kgene v0.8.0](https://github.com/kinkuaien/Kgene/releases/tag/v0.8.0) 的标签、正式版状态、中文说明、仓库简介和两项附件。通过公开链接分别下载 HTML 与 IPA，对照本机构建和 GitHub 的 SHA-256。断网用 Chrome 和 WebKit 打开下载的 HTML，比较 2.3 的两种抽样范围，进入换数并恢复未完成的分数，再依次打开 8.1、11.8、5.7、17.5 和第 18 章的图解、专题或练习。检查过程中无外部请求。
+
+| 附件 | 字节 | SHA-256 |
+| --- | ---: | --- |
+| Kgene v0.8.0.html | 4,442,524 | `9ddfbaab634e57b6eb8eebc95664fbe1c35e10435fc18be0a0c4ec2cb3096059` |
+| Kgene v0.8.0.ipa | 1,845,227 | `06c6cc9e8187acad26d67458179684dd4c4f056686e1d7b86821de6ac2bda1cd` |
+
 ## 历史记录 · Kgene v0.7.0
 
 2027 年 1 月 1 日，macOS 27.3.1、Node.js 26.7.0、Python 3.11.9、Xcode 27.3、Chrome 158 与 Playwright WebKit 27.2。使用隔离的合成学习记录。可选材料与复测命令见[使用与构建](../README.md)。
