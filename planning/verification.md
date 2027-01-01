@@ -23,6 +23,15 @@
 
 `npm run archive` 与 `npm run test:release -- --rebuild` 通过。网页资源版本为 `0b40449b70ce`。核对 278 个源码和文档文件、站点归档、证书与签名状态、图标和两版安装包的资源。轻量版 9 项，个人版 1,212 项。1,203 张 WebP 逐张解码，检查偏移、摘要和元数据。用本机缓存从归档离线安装依赖，完成全套检查与个人图页恢复。站点、轻量及个人两版 HTML 均逐字节一致。源码和站点使用本机 Gitleaks 8.30.1 检查，未检出泄漏。
 
+从 [34f615e](https://github.com/kinkuaien/Kgene/commit/34f615e3e30f8da6486ff35d5e539617b401ba0f) 的干净归档执行离线安装、`npm test`、`npm run build:ipad:light`、`npm run archive`、`npm run test:release -- --public --rebuild`、`npm run test:browser -- --light` 和 `npm run test:chapter18`。公开构建未使用任何课本或课件原图。再次核对轻量版的包内页面、签名状态及本机安装包。暂存差异、待推送提交和附件均在本机扫描，公开版保留开源依赖的许可声明。
+
+核对 [v0.7.0](https://github.com/kinkuaien/Kgene/releases/tag/v0.7.0) 的版本标签、正式发布状态、中文更新说明、附件和仓库简介。两项附件均通过 HTTPS 匿名下载，重定向后 HTTP 200，文件摘要与本机发行物和 GitHub 的记录一致。使用下载的 HTML 在 Chrome 与 WebKit 的四种宽度重新检查跨章、五节图解、试算判分和离线重启。
+
+| 附件 | 字节 | SHA-256 |
+| --- | ---: | --- |
+| Kgene v0.7.0.html | 3,895,737 | `4337d70d4035f2f1ad5fc782df3bf83cc9f0786e60ebb8736d038fecdea384b9` |
+| Kgene v0.7.0.ipa | 1,640,414 | `3ed6228ce078b56be3ed27f293abd25274144d8b5d949c79785f5fba863dbf5d` |
+
 ## 历史记录 · Kgene v0.6.0
 
 2026 年 12 月 31 日，在 macOS 27.2.1、Node.js 26.7.0、Python 3.11.9 和 Xcode 27.3 上核验。浏览器使用 Chrome 158 与 Playwright WebKit 27.2，所有学习记录都来自隔离配置中的合成作答。命令的依赖及区别见 [README](../README.md)。网页资源版本为 `d4435ffd265a`。

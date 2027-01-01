@@ -8,10 +8,10 @@ Kgene 是一本可以离线使用的遗传学互动教材。沿用 [Kstat](https
 
 | 正式版 | 使用方法 |
 | --- | --- |
-| [下载离线 HTML](https://github.com/kinkuaien/Kgene/releases/download/v0.6.0/Kgene.v0.6.0.html) | 推荐在电脑上使用。保存文件后用 Chrome 或 Safari 打开，无需安装或首次联网。 |
-| [下载 iPad 未签名 IPA](https://github.com/kinkuaien/Kgene/releases/download/v0.6.0/Kgene.v0.6.0.ipa) | 适用于 iPadOS 16 及以上的 arm64 iPad，需要自行签名后安装。 |
+| [下载离线 HTML](https://github.com/kinkuaien/Kgene/releases/download/v0.7.0/Kgene.v0.7.0.html) | 推荐在电脑上使用。保存文件后用 Chrome 或 Safari 打开，无需安装或首次联网。 |
+| [下载 iPad 未签名 IPA](https://github.com/kinkuaien/Kgene/releases/download/v0.7.0/Kgene.v0.7.0.ipa) | 适用于 iPadOS 16 及以上的 arm64 iPad，需要自行签名后安装。 |
 
-[本版更新说明](https://github.com/kinkuaien/Kgene/releases/tag/v0.6.0) · [按章查题](planning/coverage.md) · [验证记录](planning/verification.md)
+[本版更新说明](https://github.com/kinkuaien/Kgene/releases/tag/v0.7.0) · [按章查题](planning/coverage.md) · [验证记录](planning/verification.md)
 
 **公开版保留全部讲解、互动模型、练习和资料页码。** 课件原图、课本 PDF 与个人记录只在本机使用。课本可从「对照课本」中自行关联。
 
