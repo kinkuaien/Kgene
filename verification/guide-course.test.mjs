@@ -16,10 +16,11 @@ import {
 
 test("v0.4.0 的 304 种题型和 77,824 组随机数据保持一致", () => {
   const hash = createHash("sha256");
-  assert.equal(legacyDrillKeys.length, 304);
+  const originalKeys = legacyDrillKeys.filter((k) => !k.startsWith("C18-"));
+  assert.equal(originalKeys.length, 304);
   const full = createHash("sha256");
   let total = 0;
-  for (const key of legacyDrillKeys) {
+  for (const key of originalKeys) {
     const points = buildDrill(key, 0).guide;
     assert(points?.length === 1 || points?.length === 2, key);
     total += points.length;

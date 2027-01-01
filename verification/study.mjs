@@ -390,9 +390,9 @@ async function visualStudy(p) {
   await scope.selectOption("进阶练习");
   await wait(p, "dialog p[role=status]", "找到 55 种");
   await scope.selectOption("原例同法");
-  await wait(p, "dialog p[role=status]", "找到 83 种");
+  await wait(p, "dialog p[role=status]", "找到 87 种");
   await scope.selectOption("随堂配套");
-  await wait(p, "dialog p[role=status]", "找到 171 种");
+  await wait(p, "dialog p[role=status]", "找到 179 种");
   await scope.selectOption("有草稿");
   await d.getByLabel("检索章节").selectOption("C02");
   assert.equal(await d.locator("[data-match]").count(), 2);
@@ -510,7 +510,7 @@ async function readingAndReview(p, look) {
   await p.locator("#section-2[data-found]").waitFor();
   await openSide(p, "搜索课程");
   await btn(d, "查课本").click();
-  await wait(p, "dialog .subtle", "118 节课本索引");
+  await wait(p, "dialog .subtle", "123 节课本索引");
   await d.getByRole("searchbox").fill("中文 PDF 164");
   await d.locator(".list-item").filter({ hasText: "5.4" }).first().click();
   await wait(p, "dialog", "PDF 第 164 页");
@@ -527,7 +527,7 @@ async function readingAndReview(p, look) {
   await p.locator(".learning").waitFor();
   await openSide(p, "我的学习");
   await capture(p, "overview");
-  assert.equal(await d.locator(".study-chapters button").count(), 17);
+  assert.equal(await d.locator(".study-chapters button").count(), 18);
   await btn(d, /复习到期术语/).click();
   await d.locator(".flash").waitFor();
   assert.equal(await d.locator(".flash b").innerText(), first);

@@ -1,4 +1,5 @@
 import { TopicReading } from "./explore-view.tsx";
+import { ReadingFigure } from "../labs/application-reading.tsx";
 import { TomatoCheck } from "../labs/tomato-check.tsx";
 import { DrillView } from "./drill-view.tsx";
 import { hasDrill, workedKey, drillKey, drillTarget, lastDrill, keyForVariant } from "./drills.ts";
@@ -128,6 +129,7 @@ export function Article({
           </div>
           <p>{b.body}</p>
           <Equation block={b} />
+          <ReadingFigure id={unit.id} block={i} />
           <div className="section-practice">
             {exercises
               .filter((item) => item.section === i)

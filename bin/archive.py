@@ -74,7 +74,10 @@ def sources():
         content = p.read_text(encoding="utf-8")
         if "\0" in content or str(Path.home()) + "/" in content:
             raise ValueError("不应包含二进制文件或本机用户路径 " + key)
-    assert len([name for name in items if name.startswith("course/")]) == 20
+    assert {name for name in items if name.startswith("course/")} == {
+        *(f"course/C{i:02d}.json" for i in range(1, len(PROJECT["chapters"]) + 1)),
+        "course/topics.json", "course/feedback.json", "course/readings.json",
+    }
     return items
 
 

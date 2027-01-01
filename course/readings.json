@@ -2337,6 +2337,101 @@
         "question": "复习古基因组比较，想想仅凭一段共享序列能否区分渐渗和祖先变异的保留。",
         "background": true
       }
+    },
+    "C18-U01": {
+      "guide": 10,
+      "zh": {
+        "chapter": 16,
+        "title": "正向遗传学的优点与局限",
+        "page": 407,
+        "pdf": 419,
+        "question": "如果某种功能有其他成分代偿，从外观差异出发还容易找到它吗？",
+        "background": false
+      },
+      "en": {
+        "chapter": 13,
+        "title": "Assigning Mutations to Genes by the Complementation Test",
+        "page": 329,
+        "pdf": 351,
+        "question": "读互补测验的条件，想想为什么两份隐性改变放在一起后可能恢复原有表型。",
+        "background": false
+      }
+    },
+    "C18-U02": {
+      "guide": 13,
+      "zh": {
+        "chapter": 16,
+        "title": "反向遗传学",
+        "page": 408,
+        "pdf": 420,
+        "question": "在已知研究对象后，为何仍要分开记录不同组织和时期的表型？",
+        "background": false
+      },
+      "en": {
+        "chapter": 16,
+        "title": "Reverse Genetics",
+        "page": 442,
+        "pdf": 464,
+        "question": "沿着从基因到表型的提问方向，区分产物的读数与整个个体的表现。",
+        "background": false
+      }
+    },
+    "C18-U03": {
+      "guide": 7,
+      "zh": {
+        "chapter": 16,
+        "title": "家系连锁分析",
+        "page": 411,
+        "pdf": 423,
+        "question": "比较两个标记的家系图，再到后文核对 LOD 的分子和分母分别对应哪个假设。",
+        "background": false
+      },
+      "en": {
+        "chapter": 7,
+        "title": "Linkage Analysis in Humans",
+        "page": 148,
+        "pdf": 170,
+        "question": "哪些传递能区分亲本的两条同源染色体，哪些只能告诉你个体的表型？",
+        "background": false
+      }
+    },
+    "C18-U04": {
+      "guide": 4,
+      "zh": {
+        "chapter": 16,
+        "title": "关联分析的基本方法",
+        "page": 419,
+        "pdf": 431,
+        "question": "按标记或按结局分组，对风险的计算有什么影响？",
+        "background": false
+      },
+      "en": {
+        "chapter": 19,
+        "title": "Genome-wide Association Studies of Human Diseases",
+        "page": 526,
+        "pdf": 548,
+        "question": "一片相邻的标记都与性状相关，能否单凭关联峰指出因果变异？",
+        "background": false
+      }
+    },
+    "C18-U05": {
+      "guide": 9,
+      "zh": {
+        "chapter": 15,
+        "title": "可变剪接",
+        "page": 389,
+        "pdf": 401,
+        "question": "先读同一基因形成多种转录本的过程，再解释保留一个外显子为何不一定改变 DNA。",
+        "background": true
+      },
+      "en": {
+        "chapter": 16,
+        "title": "Human Gene Therapy",
+        "page": 426,
+        "pdf": 448,
+        "question": "区分作用位置、涉及的细胞与结局证据，看看教材中的案例能回答哪一层问题。",
+        "background": false
+      }
     }
   }
 }

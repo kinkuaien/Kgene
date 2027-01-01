@@ -280,12 +280,12 @@ test("自测不重复、章节均衡、题型和订正状态过滤", () => {
     a.map((u, i) => ({ ...u, id: c + "-U" + (i + 1) })),
   );
   const all = pool(units, {}, "全部题目");
-  assert.equal(all.length, 354);
-  assert.equal(pool(units, {}, "只算数值题").length, 171);
+  assert.equal(all.length, 369);
+  assert.equal(pool(units, {}, "只算数值题").length, 179);
   const wrong = { [all[0].key]: { correct: false }, [all[1].key]: { correct: true } };
-  assert.equal(pool(units, wrong, "未作答").length, 352);
+  assert.equal(pool(units, wrong, "未作答").length, 367);
   assert.deepEqual(pool(units, wrong, "待订正"), [all[0]]);
-  for (const n of [1, 5, 20, 118, 350, 360]) {
+  for (const n of [1, 5, 20, 118, 123, 350, 360, 369, 370]) {
     const res = draw(all, n, seeded(151));
     assert.equal(new Set(res.map((r) => r.key)).size, Math.min(n, all.length));
     assert.equal(new Set(res.map((r) => r.unit.id)).size, Math.min(n, units.length));

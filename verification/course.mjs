@@ -15,7 +15,7 @@ let hintCount = 0,
   exampleValues = 0;
 const index = readJSON("planning/page-index.json");
 const selected = readJSON("planning/plates.json");
-assert.equal(sources.length, 17);
+assert.equal(sources.length, 18);
 assert.equal(project.chapters.length, sources.length);
 assert.equal(readJSON("package.json").name, project.id);
 const lock = readJSON("package-lock.json");
@@ -228,17 +228,17 @@ for (const { title, guide, path, refs } of topics) {
 assert.deepEqual(covered, new Set(numbers));
 assert.equal(fs.readFileSync(mapFile, "utf8"), serializeMap(courseMap()), "请运行 npm run map 后核对页码");
 const expected = {
-  pages: 1408,
-  units: 118,
-  images: 1184,
-  blocks: 511,
-  terms: 453,
-  questions: 354,
-  numbers: 171,
-  activities: 617,
-  formulas: 103,
-  adapted: 34,
-  topics: 17,
+  pages: 1446,
+  units: 123,
+  images: 1203,
+  blocks: 536,
+  terms: 473,
+  questions: 369,
+  numbers: 179,
+  activities: 642,
+  formulas: 115,
+  adapted: 37,
+  topics: 18,
 };
 const actual = {
   pages: sources.reduce((a, s) => a + s.count, 0),

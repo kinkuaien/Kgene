@@ -198,7 +198,7 @@ def main():
         assert digest(PACK) == INDEX["digest"] and PACK.stat().st_size == INDEX["size"]
     assert STAMP in (ROOT / "dist/index.html").read_bytes()
     assert ASSETS["rev"] in (ROOT / "dist/sw.js").read_text()
-    assert len(INDEX["pages"]) == 1184
+    assert len(INDEX["pages"]) == 1203
     assert read("dist/manifest.webmanifest")["name"] == PROJECT["name"]
     notices = (ROOT / "dist/licenses.txt").read_text()
     for dep, version in read("package.json")["dependencies"].items():

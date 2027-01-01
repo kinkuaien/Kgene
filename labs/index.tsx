@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Check, ArrowRight, RotateCcw, ChevronDown } from "lucide-react";
 import type { LearnProps } from "../app/learn.tsx";
 import type { Challenge } from "../app/course.ts";
+import { models as application } from "./application.tsx";
 import { models as intro } from "./intro.tsx";
 import { models as linkage } from "./linkage.tsx";
 import { models as evidence } from "./evidence.tsx";
@@ -24,6 +25,7 @@ export const models: Record<string, () => React.JSX.Element> = {
   ...development,
   ...population,
   ...quantitative,
+  ...application,
 };
 export function Classify({ data }: { data: Challenge }) {
   const { items, groups } = data;

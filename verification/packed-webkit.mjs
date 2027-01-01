@@ -127,7 +127,7 @@ application.run()
     for (const [stage, n] of [
       ["first", 4],
       ["resume", 10],
-      ["portrait", 5],
+      ["portrait", 8],
     ]) {
       const data = JSON.parse(execFileSync(host, [work, stage], { timeout: 65000, encoding: "utf8" }));
       assert.equal(data.stage, stage);

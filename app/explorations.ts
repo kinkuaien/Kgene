@@ -14,6 +14,9 @@ import { topics13 } from "./explore-13.ts";
 import { topics14 } from "./explore-14.ts";
 import { topics15 } from "./explore-15.ts";
 import { topics16 } from "./explore-16.ts";
+import { topics18 } from "./explore-18.ts";
+import { evidence18 } from "./explore-18-evidence.ts";
+import { stats18 } from "./explore-18-stat.ts";
 import { topics17 } from "./explore-17.ts";
 import { tableTopics } from "./explore-tables.ts";
 import { comparisonTopics } from "./explore-comparisons.ts";
@@ -46,6 +49,9 @@ export const investigations: Topic[] = [
   ...topics15,
   ...topics16,
   ...topics17,
+  ...evidence18,
+  ...stats18,
+  ...topics18,
 ].sort((a, b) => a.key.slice(0, 7).localeCompare(b.key.slice(0, 7)));
 export const studyByKey = new Map<string, Topic>();
 const sections = new Map<string, Topic[]>();

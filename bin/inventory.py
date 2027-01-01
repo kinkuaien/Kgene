@@ -11,7 +11,9 @@ def chapter(name):
     return int(m[1]) if m else "〇一二三四五六七八九".index(re.search('第([一二三四五])章',name)[1])
 def decks(directory):
     files = sorted((p for p in Path(directory).iterdir() if p.suffix.lower() in ('.pptx','.pdf') and not p.name.startswith(('~','.'))),key=lambda p: chapter(p.name))
-    if [chapter(f.name) for f in files] != list(range(1,18)): raise ValueError("需要 17 章，按原文件命名")
+    total = len(json.loads((ROOT / "project.json").read_text())["chapters"])
+    if [chapter(f.name) for f in files] != list(range(1, total + 1)):
+        raise ValueError(f"需要 {total} 章，按原文件命名")
     return files
 def paras(root):
     return [''.join(t.text or '' for t in p.iterfind('.//{*}t')) for p in root.iterfind('.//{*}p')]

@@ -114,8 +114,8 @@ async function study(b, url) {
   try {
     const dialog = p.locator("dialog");
     await waitText(p, "h1", "遗传与变异");
-    assert.equal(await p.locator(".chapter-name").count(), 17);
-    assert.equal(await p.locator(".chapter-parts button").count(), 118);
+    assert.equal(await p.locator(".chapter-name").count(), 18);
+    assert.equal(await p.locator(".chapter-parts button").count(), 123);
     await waitText(p, ".controls", "25%");
     await btn(p, "试试 Aa × aa").click();
     await waitText(p, ".controls", "50%");
@@ -148,7 +148,7 @@ async function study(b, url) {
     await p.locator(".feedback.right").waitFor();
     await btn(p, "下一题").click();
     await answer(p, true);
-    await waitText(p, ".progress", "1 / 118");
+    await waitText(p, ".progress", "1 / 123");
     await btn(p, "我的学习").click();
     await btn(dialog, "错题").click();
     await waitText(p, "dialog .list-item", "已订正");
@@ -190,7 +190,7 @@ async function study(b, url) {
     }
     await p.keyboard.press("Control+k");
     await btn(dialog, "公式速查").click();
-    await waitText(p, "dialog .subtle", formulaCount(82));
+    await waitText(p, "dialog .subtle", formulaCount(91));
     await dialog.getByLabel("检索章节").selectOption("C05");
     await waitText(p, "dialog .subtle", formulaCount(14, "C05-"));
     await p.getByRole("searchbox").fill("5.4");
@@ -203,7 +203,7 @@ async function study(b, url) {
     await waitText(p, ".section[data-found]", "每一区都计入双交换");
     await p.keyboard.press("Control+k");
     await btn(dialog, "找练习").click();
-    await waitText(p, "dialog .subtle", "354 道练习");
+    await waitText(p, "dialog .subtle", "369 道练习");
     await dialog.getByLabel("检索章节").selectOption("C05");
     await waitText(p, "dialog .subtle", "21 道练习");
     await p.getByRole("searchbox").fill("5.4");
@@ -225,7 +225,7 @@ async function study(b, url) {
     await verifyReader(p, false);
     await btn(p, "复习与自测").click();
     await btn(dialog, "专题").click();
-    assert.equal(await dialog.locator(".scope option").count(), 17);
+    assert.equal(await dialog.locator(".scope option").count(), 18);
     await dialog.locator(".scope select").selectOption("topic-4");
     await dialog.locator(".topic-guide summary").click();
     await waitText(p, "dialog .topic-guide", "5–8");
@@ -274,7 +274,7 @@ async function study(b, url) {
     assert.equal(Object.keys(saved.responses).length, 8);
     assert(saved.responses["C01-U01/q0"].correct && saved.responses["C01-U01/q0"].tries === 2);
     await p.reload();
-    await waitText(p, ".progress", "1 / 118");
+    await waitText(p, ".progress", "1 / 123");
     await setRoute(p, "C01-U01/0");
     assert.equal(await btn(p, "收藏本节").getAttribute("aria-pressed"), "true");
     await btn(p, "单元笔记").click();
@@ -338,7 +338,7 @@ async function backup(b, url, source) {
     await dismiss(p);
     assert.deepEqual((await save(p)).notes, saved.notes);
     await p.reload();
-    await waitText(p, ".progress", "1 / 118");
+    await waitText(p, ".progress", "1 / 123");
     const other = await open(ctx, url);
     await btn(other, "收藏本节").click();
     await other.waitForFunction(async () => {
@@ -453,7 +453,7 @@ async function localPage(b, full) {
     await p.reload({ timeout: 35000 });
     await waitText(p, "h1", "分离定律");
     assert.equal(await btn(p, "收藏本节").getAttribute("aria-pressed"), "true");
-    console.log(full ? "个人版 17 章首尾选图" : "轻量版无图索引", "文件直开、断网学习、重启读档通过。");
+    console.log(full ? "个人版 18 章首尾选图" : "轻量版无图索引", "文件直开、断网学习、重启读档通过。");
   } finally {
     await ctx.close();
   }
@@ -622,7 +622,7 @@ async function mobile(b, url) {
     await btn(p, "收起目录").tap();
     await btn(p, "搜索课程").tap();
     await btn(dialog, "公式速查").tap();
-    await waitText(p, "dialog .subtle", formulaCount(82));
+    await waitText(p, "dialog .subtle", formulaCount(91));
     assert(await dialog.locator(".dialog-body").evaluate((el) => el.scrollWidth <= el.clientWidth + 2));
     await btn(dialog, "全部").tap();
     await p.getByRole("searchbox").fill("C05-P042");

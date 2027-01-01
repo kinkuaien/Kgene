@@ -24,10 +24,18 @@ const dbPromise = native
         db.createObjectStore("saved");
       },
     }).catch(() => null);
-let source = false,
+// The v0.6.0 pack is a byte-for-byte prefix of the new pack. Its pages
+// stay addressable under their original keys until a verified replacement
+// commits. Never reuse a page merely because it has the same slide number.
+const previousKey = "slides/baec36261e6c39fa2327b14feae1cfdfdf669e9f61fd3c0e39419913e4cca156";
+const previousSize = 147465312;
+const previousIds = Object.entries(packInfo.pages)
+  .filter(([, [from, size]]) => from + size <= previousSize)
+  .map(([id]) => id);
+let source: string | undefined,
   writeLine = Promise.resolve(),
   expected = 0;
-const pageKey = (id: string) => sourceKey + "/" + id;
+const pageKey = (id: string, pack = sourceKey) => pack + "/" + id;
 let backend: "app" | "browser" | "local" | "none" = "none";
 
 // A reload can abort an in-flight IndexedDB transaction, especially behind an
@@ -102,7 +110,10 @@ export async function readProgress() {
         removeCheckpoint(raw);
       } else content = (await db.get("saved", storageKey)) ?? null;
       backend = "browser";
-      if (!portable) source = (await db.get("saved", sourceKey)) === "pages-v1";
+      if (!localEdition) {
+        if ((await db.get("saved", sourceKey)) === "pages-v1") source = sourceKey;
+        else if ((await db.get("saved", previousKey)) === "pages-v1") source = previousKey;
+      }
     } else {
       content = localStorage.getItem(storageKey);
       backend = "local";
@@ -170,20 +181,26 @@ let plateText: string | undefined;
 function localPlates() {
   return (plateText ??= document.getElementById("kgene-plates")!.textContent!);
 }
-export const hasSource = () => !publicOffline && (localEdition || !!source);
+export const usingPrevious = () => source === previousKey;
+export const importedCount = () =>
+  usingPrevious() ? previousIds.length : source ? Object.keys(packInfo.pages).length : 0;
+export const hasSource = (id?: string) =>
+  !publicOffline && (localEdition || (!!source && (!id || !usingPrevious() || previousIds.includes(id))));
 export async function getImage(id: string) {
   if (!Object.hasOwn(packInfo.pages, id)) throw Error("页码不存在");
+  if (!hasSource(id)) throw Error("当前版本尚未导入此页。");
   if (native) return "./pages/" + id + ".webp";
   const [from, length] = packInfo.pages[id];
   const data = portable
     ? localPlates().slice(from, from + length)
     : source
-      ? await (await dbPromise)?.get("saved", pageKey(id))
+      ? await (await dbPromise)?.get("saved", pageKey(id, source))
       : null;
   if (!data || data.length !== length) throw Error("原页缺失，请重新导入本地版本。");
   return "data:image/webp;base64," + data;
 }
 export async function installSource(file: File) {
+  if (localEdition) throw Error("请在网页版管理精选原页。");
   if (!packInfo.size || file.size < packInfo.size || file.size > packInfo.size + 24_000_000)
     throw Error("请选择本版完整的离线 HTML 文件。");
   const last = await file.slice(-256).text(),
@@ -209,21 +226,23 @@ export async function installSource(file: File) {
         tx.store.put(decoder.decode(b.subarray(offset, offset + n)), pageKey(id)),
       ),
       tx.store.put("pages-v1", sourceKey),
+      ...(usingPrevious()
+        ? [...previousIds.map((id) => tx.store.delete(pageKey(id, previousKey))), tx.store.delete(previousKey)]
+        : []),
     ]);
-    source = true;
+    source = sourceKey;
   } catch {
     throw Error("浏览器无法保存这套原页。请检查可用储存空间，或直接在电脑打开离线版。");
   }
 }
 export async function removeSource() {
+  if (localEdition || !source) return;
+  const pack = source,
+    ids = usingPrevious() ? previousIds : Object.keys(packInfo.pages);
   const db = await dbPromise;
   if (db) {
     const tx = db.transaction("saved", "readwrite");
-    await Promise.all([
-      tx.done,
-      ...Object.keys(packInfo.pages).map((id) => tx.store.delete(pageKey(id))),
-      tx.store.delete(sourceKey),
-    ]);
+    await Promise.all([tx.done, ...ids.map((id) => tx.store.delete(pageKey(id, pack))), tx.store.delete(pack)]);
   }
-  source = false;
+  source = undefined;
 }

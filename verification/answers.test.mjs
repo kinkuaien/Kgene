@@ -198,6 +198,16 @@ const recomputed = {
     100 * 0.6 * 0.5 * 0.4,
     (100 * 12) / 500,
   ],
+  C18: [
+    80 * 0.5 * 0.5,
+    (3 * 50 + 7 * 90) / 10,
+    (100 * 4) / (36 + 4),
+    0.5 ** 5,
+    (30 * 40) / (20 * 10),
+    (100 * 30) / 200 - (100 * 24) / 300,
+    (100 * 120) / (120 + 80 + 60 + 40),
+    (300 * 24 - 200 * 30) / 100,
+  ],
 };
 const atlas = getContent();
 for (const [cid, list] of Object.entries(atlas))
@@ -222,5 +232,5 @@ for (const [cid, list] of Object.entries(atlas))
   });
 test("所有章节数值题的预期值均有独立计算", () => {
   assert.deepEqual(Object.keys(recomputed), Object.keys(atlas));
-  assert.equal(Object.values(recomputed).flat().length, 171);
+  assert.equal(Object.values(recomputed).flat().length, 179);
 });

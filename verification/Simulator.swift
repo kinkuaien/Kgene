@@ -62,7 +62,7 @@ extension CourseView.Coordinator {
         }
         await until(()=>$(".learning")&&$(".offline-state")?.textContent.includes("本地课程"),"本地课程启动失败")
         await pause(700)
-        check(all(".chapter-name").length===17&&all(".chapter-parts button").length===118,"目录")
+        check(all(".chapter-name").length===18&&all(".chapter-parts button").length===123,"目录")
         const checks=[]
         if(stage==="first"){
            await until(()=>$(".pea-children"),"首屏花色")
@@ -161,7 +161,7 @@ extension CourseView.Coordinator {
            await until(()=>$(".review-body"),"复习页面")
            const mode=s=>all("dialog button").find(b=>b.textContent.trim()===s).click()
            mode("专题");await pause(150)
-           check(all(".scope option").length===17,"专题数")
+           check(all(".scope option").length===18,"专题数")
            mode("术语翻卡");await until(()=>$(".flash"),"卡片")
            tap(".flash");await until(()=>$(".flash strong"),"翻面")
            tap(".deck-actions .primary")
@@ -173,6 +173,16 @@ extension CourseView.Coordinator {
            tap(".chart .secondary")
            await until(()=>$(".chart").textContent.includes("第 2 组"),"漂变重抽")
            checks.push("reloadScore","review","drift")
+           await visit("C18-U03/0")
+           check(all(".kg18-family button").length===11,"家系图的后代数")
+           all(".experiment .seg button")[1].click()
+           await until(()=>$(".kg18-note")?.textContent.includes("5 人实心"),"标记 B 读图")
+           await visit("C18-U05/1/3")
+           all(".kg18-inline .seg button")[1].click()
+           await until(()=>$(".kg18-inline")?.textContent.includes("24 / 40 = 60%"),"转录本比例")
+           await visit("C18-U05/0")
+           await until(()=>$(".kg18-reading")?.textContent.includes("64.35%"),"历史图复算")
+           checks.push("marker","transcript","counts")
         }
         await pause(400)
         const box=$(".scroll")

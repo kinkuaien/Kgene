@@ -1,3 +1,4 @@
+import { applicationBridges } from "./bridge-application.ts";
 import { inheritBridges } from "./bridge-inherit.ts";
 import { chromBridges } from "./bridge-chrom.ts";
 import { evidenceBridges } from "./bridge-evidence.ts";
@@ -12,4 +13,5 @@ export const bridges: Bridges = {
   ...genomeBridges,
   ...traitsBridges,
   ...evolutionBridges,
+  ...applicationBridges,
 };

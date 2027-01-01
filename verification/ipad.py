@@ -65,7 +65,7 @@ if __name__=="__main__":
             sim("bootstatus",sys_id,seconds=195,silent=True)
             sim("install",sys_id,app,seconds=300)
             data=Path(sim("get_app_container",sys_id,app_id,"data",silent=True))
-            for stage,n in [("first",5),("resume",10),("portrait",5)]:
+            for stage,n in [("first",5),("resume",10),("portrait",8)]:
                 result_path=data/"Documents"/("Kgene-"+stage+".txt")
                 if stage!="first":sim("terminate",sys_id,app_id)
                 sim("launch",sys_id,app_id,"--check-"+stage,seconds=100)

@@ -81,6 +81,24 @@ try {
     "C04-U01/0/x-karyotype",
     "C17-U03/0/x-shared-x",
     "C11-U03/0/x-nested-bars",
+    "C18-U01/1/4",
+    "C18-U02/1/4",
+    "C18-U03/1/2",
+    "C18-U04/1/1",
+    "C18-U05/1/3",
+    "C18-U01/2",
+    "C18-U02/2",
+    "C18-U03/2",
+    "C18-U04/2",
+    "C18-U05/2",
+    "C18-U01/0/x-group-pairs",
+    "C18-U02/0/x-trait-evidence",
+    "C18-U03/0/x-family-lod",
+    "C18-U04/2/x-study-design",
+    "C18-U05/2/x-evidence-level",
+    "C18-U03/2/drill/x-family-lod",
+    "C18-U04/2/drill/x-cohort-ratio",
+    "C18-U05/2/drill/x-rounded-count",
   ];
   for (let key of [...cases, ...(within.length ? [] : others)]) {
     const dest = "#/" + key + (key.includes("/") ? "" : "/0");
@@ -90,7 +108,15 @@ try {
     await page.waitForFunction((h) => document.querySelector(".learning")?.dataset.path === h, dest);
     if (key === "C14-U02/2") await page.locator(".tomato summary").click();
     await audit(key);
-    if (key.includes("/0/x-")) {
+    if (key.startsWith("C18-") && key.includes("/1/")) {
+      const figure = page.locator(".kg18-inline");
+      await figure.locator(".seg button").nth(1).click();
+      await audit(key + "-改条件");
+      if (key.startsWith("C18-U03/")) {
+        await figure.getByRole("button", { name: "相位未知" }).click();
+        await audit(key + "-未知");
+      }
+    } else if (key.includes("/0/x-")) {
       await page.locator(".topic-sources > button").click();
       await audit(key + "-书页");
       if (key.endsWith("/x-variance-estimate")) {

@@ -399,10 +399,10 @@ try {
       console.log(output.issues.slice(0, 6));
       process.exitCode = 1;
     } else {
-      assert.equal(output.count.pairs, 118);
-      assert.equal(output.count.examples, 118);
-      assert.equal(output.count.conditions, 70);
-      assert.equal(output.count.frames, 514);
+      assert.equal(output.count.pairs, 123);
+      assert.equal(output.count.examples, 123);
+      assert.equal(output.count.conditions, 72);
+      assert.equal(output.count.frames, 537);
       assert.equal(output.count.types, drillKeys.length);
       assert.equal(
         output.count.guided,
@@ -411,9 +411,9 @@ try {
           0,
         ),
       );
-      assert.equal(output.count.inspect, 514 + 2 * drillKeys.length);
+      assert.equal(output.count.inspect, 537 + 2 * drillKeys.length);
       assert.equal(output.count.sameMethod, lessons.filter((u) => u.matched).length);
-      assert.equal(output.count.links, extended ? 171 : 0);
+      assert.equal(output.count.links, extended ? 179 : 0);
     }
   }
 } finally {

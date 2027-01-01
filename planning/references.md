@@ -1,6 +1,6 @@
 # 遗传学参考资料
 
-章节按本机 17 份课件排列。第 1 至 13 章同时参照详解思维导图。复习专题中的页码指向本机《重点整理》10 页版、《复习重点合集》22 页版与《考试题库汇总含答案》18 页版，便于对照自己的文件。这些页码和章内课件页码分别计数。
+章节按本机 18 份课件排列。第 1 至 13 章同时参照详解思维导图。复习专题中的页码指向本机《重点整理》10 页版、《复习重点合集》22 页版与《考试题库汇总含答案》18 页版，便于对照自己的文件。这些页码和章内课件页码分别计数。
 
 下面列出知识核对与延伸阅读使用的公开资料。链接仅供查阅，教材运行时不联网加载。例题按课件改编时附有页码，其余为教学情境。涉及个体或疾病的例子用于辨析遗传原理。
 
@@ -149,3 +149,10 @@
 - [巴拿马地峡两侧鼓虾的分化与生殖相容性](https://pubmed.ncbi.nlm.nih.gov/8503007/)及[阿波约火山湖慈鲷群体研究](https://www.nature.com/articles/s41598-018-19266-5)提供群体分化的实例。
 - [尼安德特人与现代人的古 DNA 比较](https://www.genome.gov/27539119/2010-release-complete-neanderthal-genome-sequenced)及[肺鱼与四足动物的系统发育关系](https://www.nature.com/articles/s41586-021-03198-8)用于区分祖先贡献、姐妹群和直接祖先。
 - 平衡假设与频率计算见 [OpenStax，Population Genetics](https://openstax.org/books/biology-2e/pages/19-2-population-genetics)，生殖隔离与物种形成见 [OpenStax，Formation of New Species](https://openstax.org/books/biology-2e/pages/18-2-formation-of-new-species)。
+
+## 第 18 章　现代遗传学的应用
+
+- 正向遗传学从性状找线索，反向遗传学从已知基因问表型。提问方向、互补假设与多种解释见 [NHGRI 定位克隆](https://www.genome.gov/genetics-glossary/Positional-Cloning)、[互补的定义](https://www.ncbi.nlm.nih.gov/books/NBK19726/)、[化学遗传学的比较](https://pubmed.ncbi.nlm.nih.gov/16004561/)与[功能冗余](https://pubmed.ncbi.nlm.nih.gov/22821463/)。
+- 家系标记和重组的判读参见 [NHGRI 遗传作图](https://www.genome.gov/about-genomics/fact-sheets/Genetic-Mapping-Fact-Sheet)。第 22 页按同一批后代的标记型归类。LOD 拓展另用给定相位、可判读的虚构传递记录，参照《遗传学》第 4 版 PDF 第 423 至 425 页。
+- 人群关联、研究设计、风险比和比值比参照 [NHGRI 全基因组关联研究](https://www.genome.gov/about-genomics/fact-sheets/Genome-Wide-Association-Studies-Fact-Sheet)及 CDC 的[分析性研究设计](https://www.cdc.gov/field-epi-manual/php/chapters/design-conduct-analyze-field-studies.html)与[数据解释](https://www.cdc.gov/field-epi-manual/php/chapters/analyze-interpret-data.html)。第 26 页以图中入组箭头和时间顺序为准。统计拓展中的数字供练习判读。
+- 基因治疗的范围、个案与核酸药物的概念，参照 [FDA 分类说明](https://www.fda.gov/vaccines-blood-biologics/cellular-gene-therapy-products/what-gene-therapy)、[EMA 对 ADA 缺陷相关案例的评估](https://www.ema.europa.eu/en/medicines/human/EPAR/strimvelis)、[表皮病例报告](https://pubmed.ncbi.nlm.nih.gov/29144448/)及 [EMA 资料中的剪接机制](https://www.ema.europa.eu/en/documents/product-information/spinraza-epar-product-information_en.pdf#page=8)。第 30 页的项目数只描述课件所引资料，不外推到当前疗效或项目构成。

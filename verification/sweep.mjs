@@ -286,9 +286,9 @@ try {
 }
 for (const r of results) {
   assert.equal(r.issues.length, 0, r.browser + " " + r.width + " 见 " + logdir);
-  assert.equal(r.stats.lessons, 118);
+  assert.equal(r.stats.lessons, 123);
   if (r.extended) {
-    assert.equal(r.stats.exercises, 354);
-    assert.equal(r.stats.materials, 617);
+    assert.equal(r.stats.exercises, 369);
+    assert.equal(r.stats.materials, 642);
   }
 }

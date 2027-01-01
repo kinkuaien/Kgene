@@ -185,12 +185,12 @@ test("Kgene 读取旧版，拒绝其他课程的备份", () => {
   assert.throws(() => copy({ ...p, app: "Kstat" }));
   assert.equal(copy(p).position, old().position);
 });
-test("453 张术语卡可定位到原词，重复点击不跳过复习间隔", () => {
+test("473 张术语卡可定位到原词，重复点击不跳过复习间隔", () => {
   const now = new Date(2026, 10, 1, 23, 55).getTime();
   const tomorrow = new Date(2026, 10, 2, 0, 1).getTime();
   const cards = termItems(units);
-  assert.equal(cards.length, 453);
-  assert.equal(new Set(cards.map((c) => c.key)).size, 453);
+  assert.equal(cards.length, 473);
+  assert.equal(new Set(cards.map((c) => c.key)).size, 473);
   for (const c of cards) {
     const url = address({ id: c.id, tab: "知识讲解", term: c.index });
     assert.equal(locationFor(url).term, c.index);
@@ -204,7 +204,7 @@ test("453 张术语卡可定位到原词，重复点击不跳过复习间隔", (
   const memory = { [cards[0].key]: item, [cards[2].key]: assess(undefined, false, now) };
   assert.deepEqual(selectCards(cards, memory, "待复习", tomorrow), [cards[2]]);
   const today = selectCards(cards, memory, "日常", tomorrow);
-  assert.equal(today.length, 452);
+  assert.equal(today.length, cards.length - 1);
   assert.equal(today[0], cards[2]);
   assert.equal(today[1], cards[1]);
   assert.deepEqual(selectCards(cards, memory, "全部", tomorrow), cards);
@@ -214,7 +214,7 @@ test("453 张术语卡可定位到原词，重复点击不跳过复习间隔", (
 });
 test("每款变式跨设备复现，换题有新数据，成绩不混入随堂练习", () => {
   const p = initial();
-  assert.equal(drillIds.length, 118);
+  assert.equal(drillIds.length, 123);
   for (const id of drillIds) {
     const d = newDrill(id, 42, undefined, seeded(17));
     const q = buildDrill(id, d.seed);
@@ -267,14 +267,14 @@ test("变式和术语记录逐条合并，损坏的数据无法越界或覆盖�
     assert.throws(() => copy({ ...a, drills: { [id]: { ...a.drills[id], ...bad } } }));
   assert.throws(() => copy({ ...a, drills: { __invalid: a.drills[id] } }));
 });
-test("118 节在三本资料中都有可复查的页码，搜索可从书页和文件页反查", () => {
+test("123 节在三本资料中都有可复查的页码，搜索可从书页和文件页反查", () => {
   const { readings, guide, books, search } = m.exports;
   assert.deepEqual(
     Object.keys(readings),
     units.map((u) => u.id),
   );
   assert.equal(guide.length, 14);
-  assert.equal(search("", "查课本").length, 118);
+  assert.equal(search("", "查课本").length, 123);
   assert.equal(search("换数练习").filter((h) => h.type === "变式").length, drillKeys.length);
   for (const u of units) {
     const r = readings[u.id];
@@ -381,8 +381,8 @@ test("专题可从本章目录、公式、课本文件页检索，演示和推�
   assert.equal(all.length, investigations.length);
   assert.equal(new Set(all.map((h) => address(h.target))).size, all.length);
   const equations = search("", "公式速查");
-  assert.equal(equations.filter((h) => h.target.block != null).length, 82);
-  assert.equal(equations.length, 82 + investigations.filter((t) => t.formula).length);
+  assert.equal(equations.filter((h) => h.target.block != null).length, 91);
+  assert.equal(equations.length, 91 + investigations.filter((t) => t.formula).length);
   for (const [i, s] of investigations.entries()) {
     const live = studyTarget(s.key),
       worked = studyTarget(s.key, true);
@@ -441,4 +441,23 @@ test("专题记录连同本次条件、保留的推演和草稿整组恢复，�
   assert.throws(() => copy({ ...previous, studies: [] }), /格式/);
   const [k, t] = Object.entries(a.studies)[0];
   assert.throws(() => copy({ ...a, studies: { [k]: { ...t, level: 99 } } }), /专题/);
+});
+
+test("新增课件的中英文检索别名和第 18 章小节号对应正确", () => {
+  const { search } = m.exports;
+  for (const [n, queries] of [
+    [1, ["顺向遗传学", "chemical genetics", "18.1"]],
+    [2, ["逆向遗传学", "一基因多效", "18.2"]],
+    [3, ["cystic fibrosis", "LOD", "家系分析", "18.3"]],
+    [4, ["GWAS", "队列分析", "OR", "LD", "RR", "RD", "18.4"]],
+    [5, ["ASO", "Spinraza", "nusinersen", "18.5"]],
+  ]) {
+    for (const query of queries) {
+      const hits = search(query, "全部", "C18");
+      assert.ok(
+        hits.some((h) => h.target.id === "C18-U0" + n),
+        query,
+      );
+    }
+  }
 });

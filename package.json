@@ -1,6 +1,6 @@
 {
   "name": "kgene",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "private": true,
   "type": "module",
   "description": "Kgene 遗传学互动教材，支持本机离线自学",
@@ -22,6 +22,7 @@
     "restore:slides": "node bin/restore.mjs",
     "build:ipad:light": "npm run build && node bin/ipad.mjs --public && bash bin/ipa.sh --public",
     "test:study": "node verification/study.mjs",
+    "test:chapter18": "node verification/chapter18.mjs",
     "test:explorations": "node verification/explorations.mjs && node verification/topic-paths.mjs",
     "test:illustrations": "node verification/illustrations.mjs",
     "test:sweep": "node verification/sweep.mjs",

@@ -39,6 +39,8 @@ import {
   exportProgress,
   getImage,
   hasSource,
+  usingPrevious,
+  importedCount,
   installSource,
   localEdition,
   merge,
@@ -506,10 +508,16 @@ export function Preferences({
                 ? "当前是含精选原页的单文件版本。保留此文件即可在电脑上离线打开。"
                 : "联网打开并等到显示「可离线学习」再断网。iPad 可从 Safari 的分享菜单添加到主屏幕。浏览器清理网站数据时可能移除缓存。"}
         </p>
+        {usingPrevious() && (
+          <button className="text" onClick={() => open({ type: "source", page: "C18-P022" })}>
+            <FileText size={16} />
+            更新原页至第 18 章
+          </button>
+        )}
         {!localEdition && hasSource() && (
           <button className="text" onClick={drop}>
             <Trash2 size={16} />
-            {confirm ? "确认仅移除 " + Object.keys(packInfo.pages).length + " 张本机原页" : "移除已导入的原页"}
+            {confirm ? "确认仅移除 " + importedCount() + " 张本机原页" : "移除已导入的原页"}
           </button>
         )}
         {!localEdition && !hasSource() && (
@@ -543,7 +551,8 @@ export function Reader({ start, close, go }: Props & { start: string }) {
     [photo, show] = useState<{ id: string; src: string }>(),
     [note, report] = useState(""),
     [busy, setBusy] = useState(false),
-    [ready, refresh] = useState(hasSource);
+    [revision, refresh] = useState(0);
+  const ready = hasSource(id);
   const scroller = useRef<HTMLDivElement>(null);
   const page = pages.get(id)!;
   const ch = chapterOf(id),
@@ -578,13 +587,13 @@ export function Reader({ start, close, go }: Props & { start: string }) {
     return () => {
       fresh = false;
     };
-  }, [id, available]);
+  }, [id, available, revision]);
   async function load(file: File) {
     setBusy(true);
     report("正在核对课件版本…");
     try {
       await installSource(file);
-      refresh(hasSource());
+      refresh((n) => n + 1);
       report("精选原页已保存在本机。");
     } catch (e) {
       report(e instanceof Error ? e.message : "导入未完成，请检查本机储存空间。");
@@ -691,7 +700,9 @@ export function Reader({ start, close, go }: Props & { start: string }) {
               ? "本页保留页码索引。勾选「只看有图页」可浏览本章精选原页。"
               : publicOffline
                 ? "轻量版保留页码和对应讲解。查看精选原图可打开个人版。"
-                : "课程自带页码和讲解。可从本机个人版 HTML 载入精选原图。"}
+                : usingPrevious()
+                  ? "已导入的旧版原图覆盖前 17 章。选择新版个人版 HTML 可替换原图库并补入第 18 章，学习记录会保留。"
+                  : "课程自带页码和讲解。可从本机个人版 HTML 载入精选原图。"}
           </small>
           {!localEdition && !busy && (
             <div>

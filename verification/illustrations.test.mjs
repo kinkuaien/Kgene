@@ -70,9 +70,9 @@ test("每一节的两组对照、起步问答和图解均对齐，初始帧加�
       matched++;
     } else assert.equal(linked.length, 0, id);
   }
-  assert.equal(n, 514);
+  assert.equal(n, 537);
   assert.equal(kinds.size, 7);
-  assert.equal(matched, 83);
+  assert.equal(matched, 87);
 });
 test("每道定性原例有两种独立的新条件，题面、选项及解释完整", () => {
   assert.deepEqual(
@@ -91,7 +91,7 @@ test("每道定性原例有两种独立的新条件，题面、选项及解释�
       [ex.ask, ...ex.options, ex.why].forEach((s) => checkText(s, id));
     }
   }
-  assert.equal(seen.size, 70);
+  assert.equal(seen.size, 72);
 });
 test("每道随堂数值题都有独立入口，按类记录，概念题不会错误匹配", () => {
   let total = 0;
@@ -120,9 +120,9 @@ test("每道随堂数值题都有独立入口，按类记录，概念题不会�
     });
   }
   assert.deepEqual(allKeys.sort(), drillKeys);
-  assert.equal(total, 171);
+  assert.equal(total, 179);
   assert.equal(Object.keys(extraVariants).length, 55);
-  assert.equal(drillKeys.length, 304 + quantitative.length);
+  assert.equal(drillKeys.length, 312 + quantitative.length);
   assert.equal(
     drillKeys.length,
     26 +
@@ -191,8 +191,8 @@ test("换数提示只在数值与错误模式相符时出现", () => {
 
 test("筛选换数题不会把已看解法、未提交草稿和已答对混在一起", () => {
   for (const [kind, expected] of [
-    ["原例同法", 83],
-    ["随堂配套", 171],
+    ["原例同法", 87],
+    ["随堂配套", 179],
     ["进阶练习", 55],
     ["专题变式", 26],
     ["探究配套", quantitative.length],

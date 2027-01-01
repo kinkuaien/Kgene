@@ -1,3 +1,4 @@
+import { applicationFrames } from "./frames-application.ts";
 import { inheritFrames } from "./frames-inherit.ts";
 import { chromFrames } from "./frames-chrom.ts";
 import { evidenceFrames } from "./frames-evidence.ts";
@@ -12,4 +13,5 @@ export const stories: Stories = {
   ...genomeFrames,
   ...traitsFrames,
   ...evolutionFrames,
+  ...applicationFrames,
 };

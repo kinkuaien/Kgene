@@ -65,3 +65,13 @@ GitHub 上检索过 [Caliche Cards](https://github.com/CalicheOrozco/caliche-car
 | [R/qtl2](https://github.com/rqtl/qtl2/blob/main/R/map_functions.R) | 阅读 GPL-3 项目的作图函数，核对 Haldane 往返尺度。核查时文件对象为 `95a537b67f061e5041764948a56ffad90923c26a`。按公式自行计算并用泊松奇数项复核，没有复制实现或加入 R 环境。 |
 
 沿用 TypeScript 的题图、输入解析、数据抽取和备份接口，新增专题注册、课堂与书页核对提示及条件变更图。通过同一模型生成演示、例题和换数题，考点与题目编号分别保持稳定。资料识别和核页在本机完成。公开版无额外服务、第三方题库、收费接口或资料上传步骤。
+
+## K05 第 18 章
+
+2027-01-01 用中英文在 GitHub 检索遗传学互动教材、家系连锁可视化、四格表与 OR、RR 教学。在 Kstat 和本项目已有的对照、分步图、讲解锚点和变式框架上试做课程例题。下列外部候选只核对公开说明、目录和仓库元数据，未安装或引入外部源码、题库与图像。
+
+- [GeneticsWorkbench](https://github.com/sky-66-sky/GeneticsWorkbench) 介绍 Windows x64 工作台。检索时可见 1 次发布，未识别到开源许可证，未见开放的问题与合并请求。难以直接嵌入离线网页与 iPad。
+- [pedigreejs](https://github.com/CCGE-BOADICEA/pedigreejs) 提供通用家系编辑，采用 GPL-3.0。课堂例图需要的是两个固定家系联动、同型计数和按键点读，直接复用现有的比较面板和按钮即可完成。
+- [epilab](https://github.com/jdc724/epilab) 有统计教学界面，程序使用 MIT 许可，内容另有条款。检索时未见正式发行或开放的问题与合并请求。现有专题组件支持把同一四格表带到推演、换数和读档，采用它并补上根据入组方式切换分母的交互。
+
+新增模型使用现有 React、TypeScript 与 KaTeX，不增加付费服务、网络请求或运行依赖。用 `npm run test:chapter18` 复测五节，全部条件组合和数值边界由 `npm test` 检查。
